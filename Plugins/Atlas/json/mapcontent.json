@@ -819,7 +819,7 @@
   "119": {
     "name": "Indomitable Essence",
     "icon": "EssenceNotable2",
-    "desc": "Contains 3 additional Essence Essences transfer to a random Unique Monster on death",
+    "desc": "Contains 3 additional Essence Packs Essences transfer to a random Unique Monster on death",
     "translates": {
       "french": {
         "name": "Essence indomptable",
@@ -1335,7 +1335,7 @@
   "131": {
     "name": "Azmeri Bloodline",
     "icon": "Anarchy4",
-    "desc": "Contains an additional Rogue Exile and 2 additional Azmeri Spirits Rogue Exiles are Possessed when a Possessed Monster is killed in Area",
+    "desc": "Contains an additional Rogue Exile and 2 additional Azmeri Spirits Rogue Exiles are Possessed with another random Azmeri Spirit when Possessed",
     "translates": {
       "french": {
         "name": "Lignée azmérienne",
@@ -2238,7 +2238,7 @@
   "152": {
     "name": "Exceptional Find",
     "icon": "ExceptionalItemsBodyArmour",
-    "desc": "1000% increased Exceptional Items found in Area Monster may drop anyExceptional Items",
+    "desc": "1000% increased Exceptional Items found in Area Monster may drop any Exceptional Items",
     "translates": {
       "french": {
         "name": "Trouvaille exceptionnelle",
@@ -3008,6 +3008,371 @@
         "desc": "區域含有一個翠綠荒林。"
       }
     }
+  },
+  "170": {
+    "name": "Player Hideout",
+    "icon": "AtlasIconContentArchon",
+    "desc": ""
+  },
+  "171": {
+    "name": "Player Hideout Modifier",
+    "icon": "AtlasIconContentArchon",
+    "desc": "Complete all Player Hideout Modified Maps to receive a Reward"
+  },
+  "172": {
+    "name": "Merchant",
+    "icon": "AtlasIconContentTrader",
+    "desc": "Area contains a Wandering Trader"
+  },
+  "173": {
+    "name": "Unique Map",
+    "icon": "AtlasIconContentUniqueMap",
+    "desc": "Area is a Unique Map"
+  },
+  "174": {
+    "name": "Hideout",
+    "icon": "AtlasIconContentHideout",
+    "desc": "Area can be claimed as a Hideout when cleared"
+  },
+  "175": {
+    "name": "Karui Militia",
+    "icon": "KnightBannerKarui",
+    "desc": "Defended by 15 additional packs of Karui"
+  },
+  "176": {
+    "name": "Ezomyte Militia",
+    "icon": "KnightBannerEzomyte",
+    "desc": "Defended by 15 additional packs of Ezomyte"
+  },
+  "177": {
+    "name": "Maraketh Militia",
+    "icon": "KnightBannerMaraketh",
+    "desc": "Defended by 15 additional packs of Maraketh"
+  },
+  "178": {
+    "name": "Karui Scouts",
+    "icon": "KnightBannerKarui",
+    "desc": "Invaded by 15 additional packs of Karui"
+  },
+  "179": {
+    "name": "Ezomyte Scouts",
+    "icon": "KnightBannerEzomyte",
+    "desc": "Invaded by 15 additional packs of Ezomyte"
+  },
+  "180": {
+    "name": "Maraketh Scouts",
+    "icon": "KnightBannerMaraketh",
+    "desc": "Invaded by 15 additional packs of Maraketh"
+  },
+  "181": {
+    "name": "Karui Uprising",
+    "icon": "KnightBannerKarui",
+    "desc": "Defended by 20 additional packs of Karui and their leader"
+  },
+  "182": {
+    "name": "Ezomyte Uprising",
+    "icon": "KnightBannerEzomyte",
+    "desc": "Defended by 20 additional packs of Ezomyte and their leader"
+  },
+  "183": {
+    "name": "Maraketh Uprising",
+    "icon": "KnightBannerMaraketh",
+    "desc": "Defended by 20 additional packs of Maraketh and their leader"
+  },
+  "184": {
+    "name": "Karui Invasion",
+    "icon": "KnightBannerKarui",
+    "desc": "Invaded by 20 additional packs of Karui and their leader"
+  },
+  "185": {
+    "name": "Ezomyte Invasion",
+    "icon": "KnightBannerEzomyte",
+    "desc": "Invaded by 20 additional packs of Ezomyte and their leader"
+  },
+  "186": {
+    "name": "Maraketh Invasion",
+    "icon": "KnightBannerMaraketh",
+    "desc": "Invaded by 20 additional packs of Maraketh and their leader"
+  },
+  "187": {
+    "name": "Bloodbound Scouts",
+    "icon": "IncreasedMaximumLifeNode",
+    "desc": "Invaded by 15 additional packs of Bloodbound"
+  },
+  "188": {
+    "name": "Bloodbound Invasion",
+    "icon": "IncreasedMaximumLifeNode",
+    "desc": "Invaded by 25 additional packs of Bloodbound"
+  },
+  "189": {
+    "name": "Well Provisioned Army",
+    "icon": "BossMapDrops",
+    "desc": "100% increased Rarity of items found in area"
+  },
+  "190": {
+    "name": "Envigorating Combat",
+    "icon": "BossNotableGrantMoreExperience",
+    "desc": "Monsters grant 200% increased Experience"
+  },
+  "191": {
+    "name": "Advanced Tutelage",
+    "icon": "MapDuplication",
+    "desc": "Monsters have +1 Level"
+  },
+  "192": {
+    "name": "Expert Armies",
+    "icon": "AreaofEffectofMinionsNotable",
+    "desc": "Monsters have 30% increased Effectiveness"
+  },
+  "193": {
+    "name": "Energized Military",
+    "icon": "ItemQuantityandRarity",
+    "desc": "All Monsters are at least Magic"
+  },
+  "194": {
+    "name": "Battle Buddies",
+    "icon": "GenericMinionNotable",
+    "desc": "All Rare Monsters are Duplicated"
+  },
+  "195": {
+    "name": "Extra Technique",
+    "icon": "RareMonstersnode",
+    "desc": "Rare Monsters have 1 additional random Modifier"
+  },
+  "196": {
+    "name": "Fortified Field",
+    "icon": "ModifierTier",
+    "desc": "Area has 2 additional random Waystone Modifiers"
+  },
+  "197": {
+    "name": "Risen Sanguar",
+    "icon": "BloodMageHigherSpellBaseCritStrike",
+    "desc": "Blood from slain Enemies merges to summon the Sanguar"
+  },
+  "198": {
+    "name": "Bloodbound Rogues",
+    "icon": "BloodPhysicalDamageExtraGore",
+    "desc": "Contains 2 additional Bloodbound Rogue Exiles"
+  },
+  "199": {
+    "name": "Romira's Devoted",
+    "icon": "BloodSiphon",
+    "desc": "Contains 2 additional Shrines to Romira"
+  },
+  "200": {
+    "name": "Bloodbound Feeder",
+    "icon": "BloodMageNode",
+    "desc": "Contains a Bloodbound Feeder"
+  },
+  "201": {
+    "name": "Lattices of Blood",
+    "icon": "AcolyteOfChayulaExtraChaosDamageRed",
+    "desc": "Contains 2 additional Essence Packs Essence Monsters are Bloodbound"
+  },
+  "202": {
+    "name": "Blood Soaked Stones",
+    "icon": "TasteforBlood",
+    "desc": "Contains an additional Summoning Circle Summoning Circles are bent to the will of Romira"
+  },
+  "203": {
+    "name": "Sanguine Stashes",
+    "icon": "HeistNotable1",
+    "desc": "Contains an additional Strongboxes Strongboxes summon Bloodbound Rare monsters"
+  },
+  "204": {
+    "name": "Sovereignty of the Bloodbound",
+    "icon": "BloodMageHigherSpellBaseCritStrike",
+    "desc": "All Extra Content has a chance to be infuenced by the Sanguar"
+  },
+  "205": {
+    "name": "Crimson Wildwood",
+    "icon": "DruidGenericShapeshiftNotable",
+    "desc": "Contains The Crimson Wildwood"
+  },
+  "206": {
+    "name": "Ezomyte Castle",
+    "icon": "AtlasIconContentCrownBlue",
+    "desc": "A powerful Ezomyte Stronghold guarded by a Castle Lord"
+  },
+  "207": {
+    "name": "Maraketh Castle",
+    "icon": "AtlasIconContentCrownYellow",
+    "desc": "A powerful Maraketh Stronghold guarded by a Castle Lord"
+  },
+  "208": {
+    "name": "Karui Castle",
+    "icon": "AtlasIconContentCrownGreen",
+    "desc": "A powerful Karui Stronghold guarded by a Castle Lord"
+  },
+  "209": {
+    "name": "Precursor Tower",
+    "icon": "AtlasIconCitadelTower",
+    "desc": "Grants additional Atlas Passive Points on Completion"
+  },
+  "210": {
+    "name": "War Supplies",
+    "icon": "StrongboxNode1",
+    "desc": "Abundant with War Supplies"
+  },
+  "211": {
+    "name": "Ezomyte Castle Guards",
+    "icon": "AtlasIconContentAttackBlue",
+    "desc": "Defeat all Guards to enable an attack on the Castle"
+  },
+  "212": {
+    "name": "Maraketh Castle Guards",
+    "icon": "AtlasIconContentAttackYellow",
+    "desc": "Defeat all Guards to enable an attack on the Castle"
+  },
+  "213": {
+    "name": "Karui Castle Guards",
+    "icon": "AtlasIconContentAttackGreen",
+    "desc": "Defeat all Guards to enable an attack on the Castle"
+  },
+  "214": {
+    "name": "Domain of Brambles",
+    "icon": "WallofThorns2",
+    "desc": "Contains The Black Crow and many packs bramble beasts"
+  },
+  "215": {
+    "name": "Domain of Vermin",
+    "icon": "SandDjinnCorpseBeetles",
+    "desc": "Contains Gorian, the Moving Earth and many packs of their brood of vermin"
+  },
+  "216": {
+    "name": "Domain of the Chimera",
+    "icon": "ElementalDamageRanger",
+    "desc": "Contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements"
+  },
+  "217": {
+    "name": "Domain of Hyenas",
+    "icon": "MultipleBeastCompanionsKeystone",
+    "desc": "Contains Caedron, the Hyena Lord and many packs of lesser beasts"
+  },
+  "218": {
+    "name": "Domain of Great Apes",
+    "icon": "DruidShapeshiftBearNotable",
+    "desc": "Contains Zekoa, the Headcrusher and many packs of brutish quadrapeds"
+  },
+  "219": {
+    "name": "Domain of Plague",
+    "icon": "bonesmasher",
+    "desc": "Contains Chetza, the Feathered Plague and many packs of mutated wildlife"
+  },
+  "220": {
+    "name": "Domain of Arachnoids",
+    "icon": "WildspeakerCompanionDmgWeapon",
+    "desc": "Contains Karash, The Dune Dweller and many packs of arachnoids"
+  },
+  "221": {
+    "name": "Domain of Brine",
+    "icon": "WaterDjinnCommandOasis",
+    "desc": "Contains The Sandstrider and many packs aquatic mutations"
+  },
+  "222": {
+    "name": "Precursor Fragment: Breach",
+    "icon": "AtlasIconContentBreach",
+    "desc": "Area has an additional Breach modifier"
+  },
+  "223": {
+    "name": "Precursor Fragment: Delirium",
+    "icon": "AtlasIconContentDelirium",
+    "desc": "Area has an additional Delirium modifier"
+  },
+  "224": {
+    "name": "Precursor Fragment: Ritual",
+    "icon": "AtlasIconContentRitual",
+    "desc": "Area has an additional Ritual modifier"
+  },
+  "225": {
+    "name": "Precursor Fragment: Expedition",
+    "icon": "AtlasIconContentExpedition",
+    "desc": "Area has an additional Expedition modifier"
+  },
+  "226": {
+    "name": "Precursor Fragment: Temple",
+    "icon": "AtlasIconContentIncursion",
+    "desc": "Area has an additional Temple modifier"
+  },
+  "227": {
+    "name": "Precursor Fragment: Powerful Map Boss",
+    "icon": "AtlasIconContentMapBoss",
+    "desc": "Area has an additional Powerful Boss modifier"
+  },
+  "228": {
+    "name": "Precursor Fragment: Abyss",
+    "icon": "AtlasIconContentAbyss",
+    "desc": "Area has an additional Abyss modifier"
+  },
+  "229": {
+    "name": "Precursor Fragment: Generic Bonus",
+    "icon": "ItemQuantityandRarity",
+    "desc": "Area has an additional Generic Bonus modifier"
+  },
+  "230": {
+    "name": "Precursor Fragment: Strongbox",
+    "icon": "StrongboxNode1",
+    "desc": "Area has an additional Strongbox modifier"
+  },
+  "231": {
+    "name": "Precursor Fragment: Azmeri Spirit",
+    "icon": "AzmeriSpiritsNode",
+    "desc": "Area has an additional Azmeri Spirit modifier"
+  },
+  "232": {
+    "name": "Precursor Fragment: Essence",
+    "icon": "EssenceNode1",
+    "desc": "Area has an additional Essence modifier"
+  },
+  "233": {
+    "name": "Precursor Fragment: Shrines",
+    "icon": "ShrinesNode",
+    "desc": "Area has an additional Shrines modifier"
+  },
+  "234": {
+    "name": "Precursor Fragment: Summoning Circles",
+    "icon": "StoneCirclesNode",
+    "desc": "Area has an additional Summoning Circles modifier"
+  },
+  "235": {
+    "name": "Precursor Fragment: Rogue Exiles",
+    "icon": "AnarchyNode1",
+    "desc": "Area has an additional Rogue Exiles modifier"
+  },
+  "236": {
+    "name": "Citadel Improved",
+    "icon": "BossNotablePlusOneLevel",
+    "desc": "Citadel Boss has reached their Pinnacle of Power"
+  },
+  "237": {
+    "name": "Found Strongboxes",
+    "icon": "StrongboxNode1",
+    "desc": "Contains 3 additional Strongboxes"
+  },
+  "238": {
+    "name": "Wild Azmeri Spirits",
+    "icon": "AzmeriSpiritsNode",
+    "desc": "Contains 2 additional Azmeri Spirits"
+  },
+  "239": {
+    "name": "Scattered Essences",
+    "icon": "EssenceNode1",
+    "desc": "Contains 2 additional Essence Packs"
+  },
+  "240": {
+    "name": "Nature's Shrines",
+    "icon": "ShrinesNode",
+    "desc": "Contains 2 additional Shrines"
+  },
+  "241": {
+    "name": "Scattering Stones",
+    "icon": "StoneCirclesNode",
+    "desc": "Contains 2 additional Summoning Circles"
+  },
+  "242": {
+    "name": "Poaching Rogues",
+    "icon": "AnarchyNode1",
+    "desc": "Contains 2 additional Rogue Exiles"
   },
   "1000": {
     "name": "Corruption",

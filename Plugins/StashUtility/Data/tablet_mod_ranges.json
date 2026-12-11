@@ -5,8 +5,8 @@
     "patch": "0.5",
     "unit_values": "percent | flat | seconds | none",
     "id_note": "id is the internal mod id (matched to the plugin catalog). The additional-X family and Ritual Rare/Magic naming are best-effort and should be confirmed against the in-game debug dump, which reports the real mod id per line.",
-    "types_note": "Real in-game tablet types (0.5): overseer, temple, abyss, breach, delirium, ritual, plus the generic Precursor Tablet and the unique tablets (Irradiated tablets exist only as uniques). Expedition tablets are NOT obtainable, so their mods were removed.",
-    "count": 83
+    "types_note": "Real in-game tablet types (0.5+): overseer, temple, abyss, breach, delirium, ritual, expedition, plus the generic Precursor Tablet and the unique tablets (Irradiated tablets exist only as uniques).",
+    "count": 96
   },
   "mods": [
     {
@@ -602,20 +602,124 @@
       "text": "increased Stack size of Simulacrum Splinters found in Map"
     },
     {
-      "id": "TowerExpeditionRunicMonsters",
-      "affix": "suffix",
-      "min": 15,
-      "max": 30,
-      "unit": "percent",
-      "text": "Map contains  increased number of Runic Monster Markers"
-    },
-    {
       "id": "TowerDeliriumBossChance",
       "affix": "suffix",
       "min": 15,
       "max": 30,
       "unit": "percent",
-      "text": "Delirium Encounters in Map are  more likely to spawn Unique Bosses"
+      "text": "Delirium Encounters in Map are more likely to spawn Unique Bosses"
+    },
+    {
+      "id": "TowerExpeditionExplosionRadius",
+      "affix": "suffix",
+      "min": 5,
+      "max": 10,
+      "unit": "percent",
+      "text": "increased Expedition Explosive Area of Effect in Map"
+    },
+    {
+      "id": "TowerExpeditionLogbookIncrease",
+      "affix": "suffix",
+      "min": 15,
+      "max": 25,
+      "unit": "percent",
+      "text": "increased Quantity of Expedition Logbooks dropped by Runic Monsters in Map"
+    },
+    {
+      "id": "TowerExpeditionRunicMonsters",
+      "affix": "suffix",
+      "min": 15,
+      "max": 25,
+      "unit": "percent",
+      "text": "Map contains increased number of Runic Monster Markers"
+    },
+    {
+      "id": "TowerExpeditionIncreasedVerisium",
+      "affix": "suffix",
+      "min": 15,
+      "max": 25,
+      "unit": "percent",
+      "text": "Monsters from Verisium Remnants drop increased Verisium"
+    },
+    {
+      "id": "TowerExpeditionUnearthedRares",
+      "affix": "suffix",
+      "min": 1,
+      "max": 2,
+      "unit": "flat",
+      "text": "The first unearthed Runic Monsters will be Rare Monsters in Map"
+    },
+    {
+      "id": "TowerExpeditionAdditionalSentinels",
+      "affix": "suffix",
+      "min": 1,
+      "max": 2,
+      "unit": "flat",
+      "text": "Expeditions contain Additional Verisium Sentries in Map"
+    },
+    {
+      "id": "TowerExpeditionIncreasedMonsterRarity",
+      "affix": "suffix",
+      "min": 15,
+      "max": 25,
+      "unit": "percent",
+      "text": "increased Expedition Monster Rarity in Map"
+    },
+    {
+      "id": "TowerExpeditionFrozenBosses",
+      "affix": "suffix",
+      "min": 1,
+      "max": 2,
+      "unit": "flat",
+      "text": "Expeditions contain Additional Bosses encased in ice in Map"
+    },
+    {
+      "id": "TowerExpeditionBuriedStrongboxes",
+      "affix": "suffix",
+      "min": 1,
+      "max": 2,
+      "unit": "flat",
+      "text": "Expeditions contain buried Strongboxes in Map"
+    },
+    {
+      "id": "TowerExpeditionVaalRemnants",
+      "affix": "suffix",
+      "min": 1,
+      "max": 2,
+      "unit": "flat",
+      "text": "Expeditions contain Vaal Relics in Map"
+    },
+    {
+      "id": "TowerExpeditionChanceForVerisiumRemnant",
+      "affix": "suffix",
+      "min": 30,
+      "max": 40,
+      "unit": "percent",
+      "text": "Expeditions have Surpassing chance to contain an additional Verisium Remnant"
+    },
+    {
+      "id": "TowerExpeditionChanceForTwinnedElites",
+      "affix": "suffix",
+      "min": 30,
+      "max": 40,
+      "unit": "percent",
+      "text": "Expeditions have Surpassing chance to Duplicate Runic Monsters in Map"
+    },
+    {
+      "id": "TowerExpedition2RunicModPassoverChance",
+      "affix": "suffix",
+      "min": 25,
+      "max": 35,
+      "unit": "percent",
+      "text": "Verisium Remnants have chance to add an additional Runic Modifier in Map"
+    },
+    {
+      "id": "TowerExpeditionRelicModEffect",
+      "affix": "suffix",
+      "min": 12,
+      "max": 18,
+      "unit": "percent",
+      "text": "increased Effect of Expedition Remnants in Map"
     },
     {
       "id": "TowerExpeditionRareMonsters",
@@ -624,22 +728,6 @@
       "max": 40,
       "unit": "percent",
       "text": "increased number of Rare Expedition Monsters in Map"
-    },
-    {
-      "id": "TowerExpeditionLogbookIncrease",
-      "affix": "suffix",
-      "min": 15,
-      "max": 30,
-      "unit": "percent",
-      "text": "increased Quantity of Expedition Logbooks dropped by Runic Monsters in Map"
-    },
-    {
-      "id": "TowerExpeditionExplosionRadius",
-      "affix": "suffix",
-      "min": 15,
-      "max": 30,
-      "unit": "percent",
-      "text": "increased Expedition Explosive Radius in Map"
     },
     {
       "id": "TowerExpeditionRelicIncrease",

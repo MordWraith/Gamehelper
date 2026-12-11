@@ -111,6 +111,11 @@ namespace Atlas
         // data (pool/candidate table).
         public bool ShowRitualPlanner = true;
 
+        // Player-hideout rewards (0.5.5h): list window (grouped by reward, maps away, click → route)
+        // and a reward label drawn over each on-screen hideout node.
+        public bool ShowHideoutRewardsWindow = false;
+        public bool ShowHideoutRewardLabels = true;
+
         // Persisted reward wish-list for the planner window: '|'-joined short reward labels picked
         // in the filter dropdown, OR-matched (a chain is shown when ANY selected reward is in it).
         public string RitualRewardFilter = string.Empty;

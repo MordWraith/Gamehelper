@@ -1,4 +1,4 @@
-namespace Atlas
+﻿namespace Atlas
 {
     using GameHelper;
     using GameHelper.Localization;
@@ -23,7 +23,7 @@ namespace Atlas
     using System.Runtime.InteropServices;
     using System.Text;
 
-    public sealed class Atlas : PCore<AtlasSettings>
+    public sealed partial class Atlas : PCore<AtlasSettings>
     {
         private const uint SearchLineColor = 0xFFFFFFFF;   // white  — routes to search hits
         private const uint UniqueLineColor = 0xFFFF00FF;   // magenta — routes to unique maps
@@ -43,7 +43,7 @@ namespace Atlas
         // NOTE: this plugin takes GridPosition from GameHelper's AtlasMapNode, so the core fix covers it.
         // 0.5.5: 0x5A8 -> 0x590 (the panel took a plain -0x18; see the core's ImportantUiElements for
         // the evidence, including why 0x578 is the ritual candidate table and not this).
-        private const int AtlasConnectionsVectorOffset = 0x590;
+        private const int AtlasConnectionsVectorOffset = 0x5E8; // 1.0: 0x590 -> 0x5E8
 
         // fp of the "you are here" marker child (shares the node-list container fp, not the
         // map-node fp 0x542EF3). Used to locate the player's current atlas node by screen position.
@@ -72,9 +72,9 @@ namespace Atlas
         // Tower's row in EndgameRegionActionButtons (0=Breach, 1=Forest, 2=Ocean, 3=Tower, unchanged
         // in the 0.5.5 dump). Map nodes still read 0 at both +0x320 and +0x308, so the discriminator
         // below keeps separating them.
-        private const int RegionButtonRowPtrOffset = 0x308;   // ptr → EndgameRegionActionButtons row
-        private const int RegionButtonGridOffset = 0x318;     // int32 x, int32 y (button grid coords)
-        private const int RegionButtonRowIndexOffset = 0x320; // int32 row index; 2 = Ocean/ship
+        private const int RegionButtonRowPtrOffset = 0x310;   // 1.0: ptr → EndgameQuickActionButtons row (table renamed)
+        private const int RegionButtonGridOffset = 0x320;     // 1.0     // int32 x, int32 y (button grid coords)
+        private const int RegionButtonRowIndexOffset = 0x308; // 1.0: int32 row index (raw, stored first); Ocean row id UNVERIFIED in the new table
         private const int RegionButtonOceanRow = 2;
         // icons\UnchartedShip.png — the ship graphic drawn on fog ships. Game asset:
         // Art/2DArt/UIImages/InGame/MapQuickUseButton/QuickUseItemIconLogbook (the dat row's
@@ -89,7 +89,7 @@ namespace Atlas
         // The flag WORD moved 0x180 -> 0x168 on 0.5.5. This constant is only a bit MASK, so it is
         // unaffected; the three places that read the word raw use NodeFlagsOffset (see below).
         private const uint RitualLineFlagMask = 0x100000u;  // node widget +0x168 (was 0x180) bit 20 = "on the ritual line"
-        private const int RitualModsChildOffset = 0x3F8;    // ptr → text child carrying the Rite-mod lines. 2026-11-07 patch: 0x3B8 -> 0x3F8 (AtlasPanel_ritualLineToggleNode clears node+0x3F8 on un-pick)
+        private const int RitualModsChildOffset = 0x420; // 1.0: 0x3F8 -> 0x420.    // ptr → text child carrying the Rite-mod lines. 2026-11-07 patch: 0x3B8 -> 0x3F8 (AtlasPanel_ritualLineToggleNode clears node+0x3F8 on un-pick)
         // 0.5.5: 0x4C0 -> 0x490. The wstrings on a derived TEXT element moved -0x30 (UiElementBase lost
         // 0x18 and the text class another 0x18 of its own). Measured by reading content back, not shifted.
         private const int TextElementTextOffset = 0x490;    // std::wstring on a game text element (uitree guide)
@@ -98,10 +98,10 @@ namespace Atlas
         // (connections 0x5A8 -> 0x590 and the candidate table 0x590 -> 0x578), so carrying the rest of
         // the panel's fields by the same delta rests on measured evidence rather than a guess -- but
         // these four only populate in ritual line mode and have NOT been observed live yet.
-        private const int PanelLineModeOffset = 0x61F;      // u8 bool: ritual line mode (page mode 6) active
-        private const int PanelLineIdOffset = 0x628;        // u32 line id/seed word (TinyMT input word 0). 2026-11-07 patch: 0x624 -> 0x628 -- live value 0xB9206B28 == lineId in the 0.5.5 roll log
-        private const int PanelPendingVecOffset = 0x630;    // std::vector<(i32,i32)> candidate grids
-        private const int PanelCommittedVecOffset = 0x648;  // std::vector<(i32,i32)> committed line grids
+        private const int PanelLineModeOffset = 0x677;      // 1.0: +0x58      // u8 bool: ritual line mode (page mode 6) active
+        private const int PanelLineIdOffset = 0x680;        // 1.0: 0x628 -> 0x680.        // u32 line id/seed word (TinyMT input word 0). 2026-11-07 patch: 0x624 -> 0x628 -- live value 0xB9206B28 == lineId in the 0.5.5 roll log
+        private const int PanelPendingVecOffset = 0x688;    // 1.0    // std::vector<(i32,i32)> candidate grids
+        private const int PanelCommittedVecOffset = 0x6A0;  // 1.0  // std::vector<(i32,i32)> committed line grids
         // Precomputed next-candidate table (AtlasPanel_ritualLineNextCandidates does a binary search
         // here): std::vector begin@+0x590 / end@+0x598, entry stride 0x44 = 17 int32:
         //   [0]=nodeX [1]=nodeY, then 5 candidates × (x,y,extra) = ints [2..16]. Sorted by x<<16|y.
@@ -109,8 +109,8 @@ namespace Atlas
         // sorted lexicographically by (x,y). See obsidian poe2/Ritual.md.
         // 0.5.5: 0x590/0x598 -> 0x578/0x580. Identified by content: real entries in this vector sit
         // 17 int32 (0x44) apart, which is what distinguishes it from the edge vector now at 0x590.
-        private const int PanelCandTableBeginOffset = 0x578;
-        private const int PanelCandTableEndOffset = 0x580;
+        private const int PanelCandTableBeginOffset = 0x5D0; // 1.0: 0x578 -> 0x5D0 (stride 0x44 unchanged)
+        private const int PanelCandTableEndOffset = 0x5D8;
         private const int CandTableEntryStride = 0x44;   // bytes; 17 int32
         private const int CandTableMaxCandidates = 5;
         // Node widget +0x300 → per-map dat-row ptr; row +0x7C = special-map category id
@@ -118,7 +118,7 @@ namespace Atlas
         // live over the whole atlas, re-tools/ritual/reachcheck_audit.py). The game's reach
         // check (ritualLineReachCheck 140b775f0) refuses ANY nonzero category, so this — not a
         // maps.json type/tag guess — is the authoritative "line can't pass here" discriminator.
-        private const int NodeDatRowPtrOffset = 0x2F0;  // 2026-11-07: game reads *(node+0x2F0)+0x7C (EndgameMaps row, col9). 0x300 is now the WorldAreas row -> wrong category, which is why it "flagged ordinary maps"
+        private const int NodeDatRowPtrOffset = 0x310; // 1.0: 0x2F0 -> 0x310.  // 2026-11-07: game reads *(node+0x2F0)+0x7C (EndgameMaps row, col9). 0x300 is now the WorldAreas row -> wrong category, which is why it "flagged ordinary maps"
         private const int DatRowSpecialCategoryOffset = 0x7C;
 
         [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -513,6 +513,11 @@ namespace Atlas
                     ImGui.SliderFloat(this.L("atlas.search_route_range", "Search route range"), ref Settings.DrawSearchInRange, 1.0f, 10.0f);
                     ImGui.TreePop();
                 }
+
+                ImGui.SeparatorText(this.L("atlas.hideouts", "Player hideouts"));
+                ImGui.Checkbox(this.L("atlas.show_hideout_window", "Show hideout rewards window"), ref Settings.ShowHideoutRewardsWindow);
+                ImGuiHelper.ToolTip(this.L("atlas.show_hideout_window_hint", "Lists other players' hideouts on the loaded atlas area grouped by reward, with distance in maps. Click a hideout to draw a route to it. Only hideouts the client has streamed in are known."));
+                ImGui.Checkbox(this.L("atlas.show_hideout_labels", "Show reward labels on hideouts"), ref Settings.ShowHideoutRewardLabels);
 
                 ImGui.SeparatorText(this.L("atlas.debug", "Debug"));
                 ImGui.Checkbox(this.L("atlas.show_node_index", "Show Node Index (debug/RE)"), ref Settings.ShowNodeIndex);
@@ -1127,7 +1132,7 @@ namespace Atlas
             // (panel+0x5A8); the 0.4.x inline vectors at +0x510/+0x528 no longer apply.
             var atlasCount = atlasUi.Length;
 
-            if (atlasCount <= 0 || atlasCount > 10000)
+            if (atlasCount <= 0 || atlasCount > 30000)
                 return;
 
             // Reset the per-frame parent-read memo.
@@ -1165,7 +1170,7 @@ namespace Atlas
                 || Settings.DrawLinesToUniqueMaps || Settings.PathToLineageMaps || Settings.PathToArbiterMaps
                 || Settings.ShowAtlasGraph || Settings.ShowUnchartedLeylines || Settings.ShowShipsInFog
                 || Settings.ShowRitualPrediction || Settings.LogRitualRolls
-                || wantPlanner;
+                || wantPlanner || this.HideoutFeatureOn;
             if (!needNodeData)
             {
                 // cacheFrameCounter is left past the threshold (not incremented) so a re-enable
@@ -1179,6 +1184,7 @@ namespace Atlas
             if (++cacheFrameCounter >= CacheRefreshFrames || cachedAtlasCount != atlasCount || nodeCache.Count == 0)
             {
                 this.RefreshNodeCache(atlasUi, atlasCount);
+                this.RefreshHideoutCache(atlasPanelAddr);
                 cacheFrameCounter = 0;
             }
 
@@ -1240,7 +1246,8 @@ namespace Atlas
 
                 bool wantRoute = Settings.RouteLinesThroughNodes &&
                     (doSearch || wantContentRoute || Settings.DrawLinesToUniqueMaps
-                     || Settings.PathToLineageMaps || Settings.PathToArbiterMaps);
+                     || Settings.PathToLineageMaps || Settings.PathToArbiterMaps
+                     || (Settings.ShowHideoutRewardsWindow && hideoutSelected.HasValue));
                 if (wantRoute)
                 {
                     routeCenters = new Dictionary<StdTuple2D<int>, Vector2>(nodeCache.Count);
@@ -1692,6 +1699,12 @@ namespace Atlas
                         DrawContentDots(drawList, nd.ContentCount, labelCenterX, ref nextRowTopY, rowGap, uiScale);
                 }
 
+                // Player-hideout rewards: route to the hideout picked in the window + reward labels.
+                if (routeReady)
+                    this.AddHideoutRoute(pendingRoutes, accessibleCameFrom, accessibleSet, drawList, playerLocation, uiScale);
+                if (!ritualShowAll)
+                    this.DrawHideoutLabels(drawList, in panelRect, uiScale);
+
                 // ── Deferred route drawing — interleave chevrons per shared edge ──────────
                 // Build, per atlas edge, the ordered list of routes that traverse it; each route
                 // then draws its chevrons at a distinct phase slot (local index / count) on that
@@ -1765,6 +1778,8 @@ namespace Atlas
             // normal-sized regardless of the overlay label scale.
             if (wantPlanner)
                 this.DrawPlannerWindow();
+
+            this.DrawHideoutWindow();
         }
 
         // Rebuild the per-node static-data cache (map id / biome / state / content names). This is
@@ -2582,7 +2597,8 @@ namespace Atlas
         private static void SeedSpecialBadges()
         {
             const string grandMirror = "Grand Mirror";
-            foreach (var id in new uint[] { 24918u, 24919u })
+            // 1.0: map_delirium_has_giga_mirror = Stats row 24713 -> key 24714.
+            foreach (var id in new uint[] { 24713u, 24714u })
                 BadgeContentNames[id] = grandMirror;
             NameToIcon[grandMirror] = "AtlasIconContentGigaMirror";
             NameToDesc[grandMirror] = "Contains a reflection of the Map Boss. When the bosses are " +
@@ -3558,7 +3574,7 @@ namespace Atlas
                 return false;
 
             long c = bytes / stride;
-            if (c <= 0 || c > 10000)
+            if (c <= 0 || c > 100000)
                 return false;
 
             count = (int)c;
@@ -3855,10 +3871,10 @@ namespace Atlas
             if (o1 == IntPtr.Zero) return stats;
             var o2 = Read<IntPtr>(IntPtr.Add(o1, 0x1b0));
             if (o2 == IntPtr.Zero) return stats;
-            var holder = Read<IntPtr>(IntPtr.Add(o2, 0x3aa0));   // 2026-11-07 patch: 0x3a20 -> 0x3aa0 (ritualLineToggleNode)
+            var holder = Read<IntPtr>(IntPtr.Add(o2, 0x3ca8));   // 1.0: 0x3aa0 -> 0x3ca8;   // 2026-11-07 patch: 0x3a20 -> 0x3aa0 (ritualLineToggleNode)
             if (holder == IntPtr.Zero) return stats;
-            var begin = Read<IntPtr>(IntPtr.Add(holder, 0x408));
-            var end = Read<IntPtr>(IntPtr.Add(holder, 0x410));
+            var begin = Read<IntPtr>(IntPtr.Add(holder, 0x418)); // 1.0: 0x408 -> 0x418
+            var end = Read<IntPtr>(IntPtr.Add(holder, 0x420)); // 1.0: 0x410 -> 0x420
             if (begin == IntPtr.Zero || end == IntPtr.Zero) return stats;
             long bytes = end.ToInt64() - begin.ToInt64();
             if (bytes <= 0 || bytes % 0x28 != 0 || bytes > 0x28 * 8192L) return stats;
@@ -3880,7 +3896,7 @@ namespace Atlas
         // (map_ritual_rite_additional_modifier_chance_%, Stats.dat row 26381 in 0.5.5; was 0x670c),
         // on a separate deterministic stream seeded [lineId, committedCount, candIdx, salt] — the
         // salt appears ONLY in this coin flip, never in the mod-pick seed.
-        private const int StatSecondModChance = 0x670e;
+        private const int StatSecondModChance = 0x6686; // 1.0 (was 0x670e)
         private const uint SecondModCoinSalt = 0x91DA3AD9;
         private const string TwoModFilterOption = "[2 mods]";  // pseudo-entry in the reward dropdown
 
@@ -4008,7 +4024,7 @@ namespace Atlas
         // token 0x65D1 == row 26064 map_is_rite_of_the_nameless). 0.5.5 moved
         // map_ritual_rite_additional_maps from row 26378 to 26380, so 0x670b -> 0x670d; the old id
         // now names arbiter_of_divinity_player_divinity.
-        private const int StatAdditionalMaps = 0x670d;
+        private const int StatAdditionalMaps = 0x6685; // 1.0 (was 0x670d)
         private const int RitualBaseLineLength = 5;   // AtlasPanel_ritualLineToggleNode: stat + 5
         private const int RitualMaxLookaheadDepth = 16;
         private const int RitualMaxPredictNodes = 4000;
@@ -5125,7 +5141,9 @@ namespace Atlas
         private static bool HasAtlasNodeChild(IntPtr containerAddr)
         {
             var container = Read<UiElement>(containerAddr);
-            int n = Math.Min(container.Length, 64);
+            // 0.5.5h: the list can open with 1000+ non-node widgets (fp 0x5026F0) before the first
+            // map node, so scan the whole list; the loop still returns on the first node found.
+            int n = Math.Min(container.Length, 30000);
             for (int i = 0; i < n; i++)
             {
                 var childAddr = container.GetChildAddress(i);
@@ -5248,72 +5266,103 @@ namespace Atlas
         // name under low16 keying — a minor, rare mislabel. Unknown ids fall through to low16 hex.
         private static readonly Dictionary<uint, string> ContentTokenNames = new()
         {
-            [0x04D8] = "Affluent Armies",
-            [0x0550] = "Wisdom's Teachings",
-            [0x0890] = "Fleeing Exile",
-            [0x0962] = "Monstrous Treasure",
-            [0x0963] = "Power of Faith",
-            [0x0A8C] = "Spirit Migration",
-            [0x127C] = "Behemoth's Bounty",
-            [0x1283] = "Corrupted Mirage",
-            [0x12BF] = "Fragment of Immortality",
-            [0x153C] = "Ancient Trove",
-            [0x157F] = "Headhunters",
-            [0x1867] = "Abyss",
-            [0x1C43] = "Vaal Beacons",
-            [0x2096] = "Echoes of Power",
-            [0x2D80] = "Delirium",
-            [0x3174] = "Twice-Locked Boxes",
-            [0x3210] = "Arcane Hordes",
-            [0x3252] = "Surprising Alliances",
-            [0x336E] = "Ritual",
-            [0x3411] = "Expedition",
-            [0x3899] = "Azmeri Champion",
-            [0x3A5F] = "Notable Location",
-            [0x3DCC] = "Crystalised Twinning",
-            [0x4C5A] = "Powerful Map Boss",
-            [0x4E8A] = "Energized Ley Lines",
-            [0x5479] = "Mirage of Riches",
-            [0x55C3] = "Immured Fury",
-            [0x592E] = "Overrun by the Abyssal",
-            [0x5DFE] = "Breach",
-            [0x5DFF] = "Irradiated",
-            [0x5E2D] = "Scattered Stones",
-            [0x60C6] = "Breach Hive",
-            [0x6114] = "Azmeri Energisation",
-            [0x613D] = "Tight Pockets",
-            [0x615C] = "Grand Mirror",
-            [0x61CC] = "Twinned Terrors",
-            [0x6208] = "Rites of the Rogues",
-            [0x622B] = "Stolen Power",
-            [0x6231] = "Large Congregation",
-            [0x6249] = "Nature Shrines",
-            [0x6303] = "Hunting Grounds",
-            [0x634F] = "Power Struggle",
-            [0x6352] = "Indomitable Essence",
-            [0x6357] = "Azmeri Bloodline",
-            [0x6363] = "Exceptional Find",
-            [0x64E5] = "Essence Trove",
-            [0x64E6] = "Spirit Guide",
-            [0x6506] = "Water Influence",
-            [0x6507] = "Mountain Influence",
-            [0x6508] = "Grass Influence",
-            [0x6509] = "Forest Influence",
-            [0x650A] = "Swamp Influence",
-            [0x650B] = "Desert Influence",
-            [0x653F] = "Persistent Devotion",
-            [0x65F9] = "(atlas skill point)",
-            [0x6764] = "Trialmaster's Trainee",
-            [0x6765] = "Sekhema's Student",
-            [0x6766] = "Gigantic Uprising",
-            [0x6767] = "Glimmering Mutation",
-            [0x6873] = "Delirium",
-            [0x6874] = "Abyss",
-            [0x6875] = "Ritual",
-            [0x6876] = "Vaal Beacons",
-            [0x6877] = "Breach",
-            [0x6A75] = "Viridian Wildwood",
-            [0x6A86] = "Abyssal Fissure",
+            // 1.0: regenerated by gen_contenttokens.py from the 1.0 game_dat dump.
+            [0x04CC] = "Affluent Armies",
+            [0x0545] = "Wisdom's Teachings",
+            [0x087E] = "Fleeing Exile",
+            [0x08E0] = "Risen Sanguar",
+            [0x094D] = "Monstrous Treasure",
+            [0x094E] = "Power of Faith",
+            [0x0A73] = "Spirit Migration",
+            [0x1204] = "Scattered Essences",
+            [0x1238] = "Behemoth's Bounty",
+            [0x123F] = "Corrupted Mirage",
+            [0x127B] = "Fragment of Immortality",
+            [0x14F1] = "Ancient Trove",
+            [0x1534] = "Headhunters",
+            [0x1819] = "Abyss",
+            [0x1BF0] = "Vaal Beacons",
+            [0x202F] = "Echoes of Power",
+            [0x2594] = "Advanced Tutelage",
+            [0x2CA4] = "Delirium",
+            [0x308B] = "Twice-Locked Boxes",
+            [0x3127] = "Arcane Hordes",
+            [0x3169] = "Surprising Alliances",
+            [0x3284] = "Ritual",
+            [0x3324] = "Expedition",
+            [0x37A5] = "Azmeri Champion",
+            [0x396A] = "Notable Location",
+            [0x39FE] = "Extra Technique",
+            [0x3CD7] = "Crystalised Twinning",
+            [0x4B3A] = "Powerful Map Boss",
+            [0x4D6E] = "Energized Ley Lines",
+            [0x5368] = "Mirage of Riches",
+            [0x5391] = "Battle Buddies",
+            [0x54B9] = "Immured Fury",
+            [0x5837] = "Overrun by the Abyssal",
+            [0x5D1E] = "Breach",
+            [0x5D1F] = "Irradiated",
+            [0x5D4D] = "Scattered Stones",
+            [0x5E54] = "Expert Armies",
+            [0x5FE9] = "Breach Hive",
+            [0x603D] = "Azmeri Energisation",
+            [0x6067] = "Tight Pockets",
+            [0x608A] = "Grand Mirror",
+            [0x60FE] = "Twinned Terrors",
+            [0x6140] = "Rites of the Rogues",
+            [0x616C] = "Stolen Power",
+            [0x6172] = "Large Congregation",
+            [0x6195] = "Nature Shrines",
+            [0x6256] = "Hunting Grounds",
+            [0x62A3] = "Power Struggle",
+            [0x62A6] = "Indomitable Essence",
+            [0x62AB] = "Azmeri Bloodline",
+            [0x62B9] = "Exceptional Find",
+            [0x6445] = "Essence Trove",
+            [0x6446] = "Spirit Guide",
+            [0x6468] = "Water Influence",
+            [0x6469] = "Mountain Influence",
+            [0x646A] = "Grass Influence",
+            [0x646B] = "Forest Influence",
+            [0x646C] = "Swamp Influence",
+            [0x646D] = "Desert Influence",
+            [0x64A9] = "Persistent Devotion",
+            [0x656F] = "(atlas skill point)",
+            [0x66DF] = "Trialmaster's Trainee",
+            [0x66E0] = "Sekhema's Student",
+            [0x66E1] = "Gigantic Uprising",
+            [0x66E2] = "Glimmering Mutation",
+            [0x67D3] = "Sacred Spirit",
+            [0x67F4] = "Delirium",
+            [0x67F5] = "Abyss",
+            [0x67F6] = "Ritual",
+            [0x67F7] = "Vaal Beacons",
+            [0x67F8] = "Breach",
+            [0x6C73] = "Viridian Wildwood",
+            [0x6C82] = "Abyssal Fissure",
+            [0x7487] = "Karui Militia",
+            [0x7488] = "Ezomyte Militia",
+            [0x7489] = "Maraketh Militia",
+            [0x748A] = "Karui Scouts",
+            [0x748B] = "Ezomyte Scouts",
+            [0x748C] = "Maraketh Scouts",
+            [0x7497] = "Bloodbound Scouts",
+            [0x74EC] = "Romira's Devoted",
+            [0x74EF] = "War Supplies",
+            [0x7514] = "Bloodbound Rogues",
+            [0x7515] = "Bloodbound Feeder",
+            [0x7533] = "Lattices of Blood",
+            [0x7534] = "Blood Soaked Stones",
+            [0x7535] = "Sanguine Stashes",
+            [0x7537] = "Sovereignty of the Bloodbound",
+            [0x75A6] = "Domain of Brambles",
+            [0x75A7] = "Domain of Vermin",
+            [0x75A8] = "Domain of the Chimera",
+            [0x75A9] = "Domain of Hyenas",
+            [0x75AA] = "Domain of Great Apes",
+            [0x75AB] = "Domain of Plague",
+            [0x75AC] = "Domain of Arachnoids",
+            [0x75AD] = "Domain of Brine",
         };
 
         // Resolve a content token to its display name via its LOW16 id (see ContentTokenNames). Unknown
@@ -5329,8 +5378,8 @@ namespace Atlas
         // UiElement at element+0x350 (begin) / +0x358 (end). Stable per content type (two
         // PowerfulMapBoss nodes give the identical vector). NOTE: populated only for VISIBLE
         // (rendered) nodes — culled/hidden nodes carry no tokens. See docs/re-findings.md §2.10.
-        private const int ContentVecBeginOffset = 0x360;  // 2026-11-07 patch: +0x10, verified live
-        private const int ContentVecEndOffset = 0x368;
+        private const int ContentVecBeginOffset = 0x388;  // 1.0: 0x360 -> 0x388 (vtable at 0x380);  // 2026-11-07 patch: +0x10, verified live
+        private const int ContentVecEndOffset = 0x390;
         private const int MaxContentTokens = 32;   // sanity cap (content lists are tiny)
         public static uint[] GetContentTokens(IntPtr nodeAddr)
         {
@@ -5461,8 +5510,8 @@ namespace Atlas
         // Powerful Map Boss. Note: token-vector content (+0x350: Breach/Ritual/Vaal Beacons/…) is NOT
         // here and is genuinely not sent for fog cells. See obsidian poe2/Atlas.md "Two content stores"
         // + Ghidra AtlasMapNodeWidget_ctor 140b143b0 / AtlasNode_badgeVec_insert 140b345a0.
-        private const int BadgeVecBeginOffset = 0x378;  // 2026-11-07 patch: +0x10, verified live
-        private const int BadgeVecEndOffset = 0x380;
+        private const int BadgeVecBeginOffset = 0x3A0;  // 1.0: 0x378 -> 0x3A0;  // 2026-11-07 patch: +0x10, verified live
+        private const int BadgeVecEndOffset = 0x3A8;
         private const int BadgeRowToContentId = 100;   // EndgameMapContent row → mapcontent.json id
         public static uint[] GetRawBadgeContentIds(IntPtr nodeAddr)
         {

@@ -34,17 +34,34 @@ namespace RunecraftHelper
     // ex-equivalent value on top of the recipe's own reward — the two ADD UP.
     //
     // LootMult = multiplier on the loot of every downstream pack. 1.0 = no effect (most runes are pure
-    // danger). BELOW 1.0 encodes a net cost: Oath seeds immortal, loot-less waves and, because the chain
-    // waits for kills, it slows the whole run. Rune = the language-independent Expedition2Runes Id.
+    // danger). BELOW 1.0 encodes a net cost -- as of 2026-09-12 only Wisdom, which buys experience with a
+    // slot a loot rune could have used. Rune = the language-independent Expedition2Runes Id.
     //
-    // Magnitudes are SERVER-SIDE — they are not in the .dat and cannot be read from the client. These are
-    // calibratable defaults ordered by the community tier list (Opulent > Bond > Power > Time > Death >
-    // Rebirth); measure and re-tune. See obsidian poe2/mehanics/expedition-rune-chain.md.
+    // Magnitudes are SERVER-SIDE -- they are not in the .dat and cannot be read from the client. These are
+    // calibratable defaults following the community tier list (SS Opulent | S Power, Death, Bond |
+    // A Time, Oath, Rebirth | B rest of the purple runes | C rest of the blue ones); measure and re-tune.
+    // See obsidian poe2/mehanics/expedition-rune-chain.md.
     public sealed class RuneChainEntry
     {
         public string Rune = string.Empty;
         public float LootMult = 1f;
-        public bool Avoid = false;    // never worth propagating (Oath / Wisdom / Bait) — flagged in the UI
+        public bool Avoid = false;    // never worth propagating (Wisdom / Bait) -- flagged in the UI
+    }
+
+    // One "this object explodes" rule: a case-insensitive substring of the entity's metadata path and the
+    // radius (grid units) it clears AROUND ITSELF. Substring rather than full path so one entry covers every
+    // tileset's copy -- the tileset name sits in the middle of the path.
+    //
+    // The circle is centred on the OBJECT, not on the charge that reaches it (confirmed in play 2026-09-12
+    // on the Oil Derrick: placing a charge on it lights up the object's own wide area as collected). The
+    // Derrick's tooltip also promises "subsequent explosives have a larger detonation radius", and that part
+    // is real but small -- it lasts only for the charge that sets the object off, and it is deliberately NOT
+    // modelled. Do not "fix" this into a charge-centred radius; that reading was tried and is wrong.
+    public sealed class ExpPropRule
+    {
+        public string PathContains = string.Empty;
+        public float Radius = 55f;
+        public bool Enabled = true;
     }
 
     public sealed class RunecraftHelperSettings : IPSettings
@@ -138,6 +155,12 @@ namespace RunecraftHelper
         // the settings table.
         public List<RuneChainEntry> RuneChainWeights = new();
 
+        // Which revision of the shipped tier-list defaults this config has been through. The seeding
+        // pass only ADDS missing rows -- deliberately, so a value the player re-tuned is never clobbered
+        // -- which also means a CORRECTED default would otherwise reach new installs only. Bumping this
+        // lets one migration rewrite the rows still sitting on a superseded default, and nothing else.
+        public int RuneChainDefaultsVersion = 0;
+
         // Route planner: add each monolith's best achievable chain value to its route weight, so the
         // planner prefers monoliths that can seed a strong chain and not only expensive rewards. This is
         // a POSITION-INDEPENDENT upper bound (the real value depends on how many packs are raised after
@@ -172,6 +195,17 @@ namespace RunecraftHelper
         // Draw each monolith's best reward value (ex) on the in-game large-map overlay, at the monolith's
         // map position (the same place Radar shows the socket count). Tinted by MonolithHighlightThreshold.
         public bool DrawMonolithValueOnMap = false;
+
+        // Name the committed rune on the on-map label. Two shapes, because the two situations differ:
+        //   • the PLAYER picked a recipe that is not the monolith's best-paying offer -- it was taken for
+        //     the rune, so the price is the least interesting thing about it and a small number next to it
+        //     actively argues against walking there. The rune REPLACES the price: "[5] Opulent".
+        //   • the monolith is SEALED by a currency reroll -- the recipe was force-picked at random, so no
+        //     intent can be read out of it, but price and rune are both pinned now and neither can change.
+        //     BOTH are shown: "[5] 49 ex | Opulent".
+        // On by default: the label this changes is misleading exactly where the rune modes fire, so
+        // leaving it off would preserve a bug rather than preserve a habit.
+        public bool ShowChosenRuneOnMap = true;
 
         // Prefix the on-map label with the monolith's socket count in brackets: "[5] 49 ex" = 5 sockets,
         // best reward 49 ex (community request). Socket count is the first thing that decides whether a
@@ -229,6 +263,10 @@ namespace RunecraftHelper
         // can confirm visually which passages only open AFTER a blast destroys the blocker. Visualization only
         // for now — the route planner does not yet exploit blast-opened paths.
         public bool ShowExpeditionGates = false;
+
+        // Draw the exploding props and the radius each would clear on the large map. Off by default: on a
+        // map with many of them the rings crowd the route, and they only matter while checking a plan.
+        public bool ShowExpeditionProps = false;
 
         // Flood-fill tuning for the blocker footprint (the hole a blocked blocker punches in the walkable grid).
         // The fill starts at the blocker cell and 4-connects over non-walkable cells, bounded by these:
@@ -308,6 +346,44 @@ namespace RunecraftHelper
 
         // Route only monoliths whose best reward value (ex) is at or above this (0 = all priced monoliths).
         public float ExpMonolithMinEx = 0f;
+
+        // Sockets that make a monolith a route ANCHOR whatever its recipe is worth. A big monolith is where
+        // the chain pays off: it spawns one wave per socket, and every one of those waves carries the runes
+        // propagated by everything detonated before it -- so the largest monolith on the map is the last
+        // stop worth walking to even when its own recipe is junk. Without this the price gate above could
+        // drop exactly that monolith and leave the accumulated runes with nothing to multiply.
+        // 0 disables it. Inert while the price gate is 0, since then every priced monolith is an anchor.
+        public int ExpMonolithMinSockets = 7;
+
+        // Destructible expedition props that OUR blast sets off, exploding with a much wider radius of their
+        // own (live example: ExplodingFill_BoomBarrel, ~55 grid against a charge's 30/37). They are free area:
+        // no charge is spent on them, and the chain does NOT continue from one -- the next charge is still
+        // measured from our own previous charge -- so the planner treats them as coverage only, never as a
+        // route target or a reach node.
+        //
+        // A LIST because every tileset ships its own variant under its own name and radius; these are the
+        // pairs measured so far. Objects under the expedition league folder that match NO rule are listed in
+        // the expedition debug window, which is how a new one gets found.
+        //
+        // OilWell (the "Oil Derrick") is worth noticing: 112 grid around the object is wider than a Grand
+        // charge can even be placed (108), so the one charge that reaches it clears more ground than the hop
+        // that got there. Logbook_Basin carries both it and FaridunExplosive at 74, so one zone can hold
+        // several kinds at quite different radii.
+        //
+        // ObjectCreationHandling.Replace is REQUIRED on a List with a default: Newtonsoft appends to the
+        // existing instance instead of replacing it, so without this the entries double on every launch.
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<ExpPropRule> ExpPropRules = new()
+        {
+            new ExpPropRule { PathContains = "ExplodingFill", Radius = 55f },
+            new ExpPropRule { PathContains = "Objects/OilWell", Radius = 112f },
+            new ExpPropRule { PathContains = "Objects/FaridunExplosive", Radius = 74f },
+        };
+
+        // Which shipped prop rules this settings file has already been offered. A saved list is loaded whole,
+        // so a rule added in a later build would never reach an existing user; the migration adds the missing
+        // ones ONCE and records it here, which is also what makes a deliberate deletion stick.
+        public int ExpPropRulesVersion = 0;
 
         // Per reward-marker weight OVERRIDES (ex). Key = MinimapIcon.IconName from MinimapIcons.dat (the
         // "RewardChest*" family, e.g. "RewardChestCurrency"); value = the ex weight the planner gives that

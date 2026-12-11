@@ -348,7 +348,7 @@
     "Category": "Sapphire",
     "MinRoll": 10.0,
     "MaxRoll": 20.0,
-    "GameModId": "JewelCriticalChance"
+    "GameModId": "JewelMinionCriticalChance"
   },
   {
     "Id": "Jewel_Sapphire_of_Gripping_Suffix",
@@ -357,7 +357,7 @@
     "Category": "Sapphire",
     "MinRoll": 15.0,
     "MaxRoll": 25.0,
-    "GameModId": "JewelCriticalDamage"
+    "GameModId": "JewelMinionCriticalMultiplier"
   },
   {
     "Id": "Jewel_Sapphire_Authoritative_Prefix",
@@ -2508,7 +2508,7 @@
     "Category": "Diamond",
     "MinRoll": 10.0,
     "MaxRoll": 20.0,
-    "GameModId": "JewelCriticalChance"
+    "GameModId": "JewelMinionCriticalChance"
   },
   {
     "Id": "Jewel_Diamond_of_Gripping_Suffix",
@@ -2517,7 +2517,7 @@
     "Category": "Diamond",
     "MinRoll": 15.0,
     "MaxRoll": 25.0,
-    "GameModId": "JewelCriticalDamage"
+    "GameModId": "JewelMinionCriticalMultiplier"
   },
   {
     "Id": "Jewel_Diamond_Authoritative_Prefix",
@@ -3435,7 +3435,7 @@
     "Category": "Time-Lost Sapphire",
     "MinRoll": 5.0,
     "MaxRoll": 10.0,
-    "GameModId": "JewelCriticalChance"
+    "GameModId": "JewelMinionCriticalChance"
   },
   {
     "Id": "Jewel_Time-Lost_Sapphire_of_Gripping_Suffix",
@@ -3444,7 +3444,7 @@
     "Category": "Time-Lost Sapphire",
     "MinRoll": 6.0,
     "MaxRoll": 12.0,
-    "GameModId": "JewelCriticalDamage"
+    "GameModId": "JewelMinionCriticalMultiplier"
   },
   {
     "Id": "Jewel_Time-Lost_Sapphire_Authoritative_Prefix",
@@ -5640,7 +5640,7 @@
     "Category": "Time-Lost Diamond",
     "MinRoll": 5.0,
     "MaxRoll": 10.0,
-    "GameModId": "JewelCriticalChance"
+    "GameModId": "JewelMinionCriticalChance"
   },
   {
     "Id": "Jewel_Time-Lost_Diamond_of_Gripping_Suffix",
@@ -5649,7 +5649,7 @@
     "Category": "Time-Lost Diamond",
     "MinRoll": 6.0,
     "MaxRoll": 12.0,
-    "GameModId": "JewelCriticalDamage"
+    "GameModId": "JewelMinionCriticalMultiplier"
   },
   {
     "Id": "Jewel_Time-Lost_Diamond_Authoritative_Prefix",

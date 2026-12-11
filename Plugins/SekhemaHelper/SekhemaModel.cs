@@ -61,7 +61,7 @@ namespace SekhemaHelper
         // content vector (FloorData+0x18) holds 14 entries of stride 0x40, whose choices array reads
         // `00 FF FF FF FF FF FF FF` (8 layers, first chosen) and whose counter reads 1 = one choice
         // made. The stale 0x3B8 now reads 0, so the whole plugin degraded to "no FloorData".
-        private const int MapElement_FloorObjPtr = 0x3A0; // field [0x74] (0.5.5; was 0x3B8)
+        private const int MapElement_FloorObjPtr = 0x3A8; // 1.0: 0x3A0 -> 0x3A8 (SanctumTrialMap_UpdateFromFloorObj). // field [0x74] (0.5.5; was 0x3B8)
         private const int FloorObj_Flag25a = 0x25a;
         private const int FloorData_OffActive = 0x1F8;
         private const int FloorData_OffAlt = 0x1B0;

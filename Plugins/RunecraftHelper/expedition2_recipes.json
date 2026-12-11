@@ -306,7 +306,7 @@
     "Electrocuting"
    ],
    "reward": {
-    "idx": 643,
+    "idx": 654,
     "id": "Metadata/Items/SoulCores/RuneAccuracyLesser",
     "name": "Lesser Vision Rune"
    },
@@ -329,7 +329,7 @@
     "Momentum"
    ],
    "reward": {
-    "idx": 635,
+    "idx": 646,
     "id": "Metadata/Items/SoulCores/RuneColdLesser",
     "name": "Lesser Glacial Rune"
    },
@@ -352,7 +352,7 @@
     "Tempest"
    ],
    "reward": {
-    "idx": 668,
+    "idx": 679,
     "id": "Metadata/Items/SoulCores/RuneDexterityLesser",
     "name": "Lesser Adept Rune"
    },
@@ -375,7 +375,7 @@
     "Momentum"
    ],
    "reward": {
-    "idx": 637,
+    "idx": 648,
     "id": "Metadata/Items/SoulCores/RuneEnhanceLesser",
     "name": "Lesser Iron Rune"
    },
@@ -398,7 +398,7 @@
     "Momentum"
    ],
    "reward": {
-    "idx": 634,
+    "idx": 645,
     "id": "Metadata/Items/SoulCores/RuneFireLesser",
     "name": "Lesser Desert Rune"
    },
@@ -421,7 +421,7 @@
     "Tempest"
    ],
    "reward": {
-    "idx": 672,
+    "idx": 683,
     "id": "Metadata/Items/SoulCores/RuneIntelligenceLesser",
     "name": "Lesser Resolve Rune"
    },
@@ -444,7 +444,7 @@
     "Moon"
    ],
    "reward": {
-    "idx": 640,
+    "idx": 651,
     "id": "Metadata/Items/SoulCores/RuneLifeRecoveryLesser",
     "name": "Lesser Rebirth Rune"
    },
@@ -467,7 +467,7 @@
     "Momentum"
    ],
    "reward": {
-    "idx": 636,
+    "idx": 647,
     "id": "Metadata/Items/SoulCores/RuneLightningLesser",
     "name": "Lesser Storm Rune"
    },
@@ -490,7 +490,7 @@
     "Cold"
    ],
    "reward": {
-    "idx": 641,
+    "idx": 652,
     "id": "Metadata/Items/SoulCores/RuneManaRecoveryLesser",
     "name": "Lesser Inspiration Rune"
    },
@@ -513,7 +513,7 @@
     "Tempest"
    ],
    "reward": {
-    "idx": 664,
+    "idx": 675,
     "id": "Metadata/Items/SoulCores/RuneStrengthLesser",
     "name": "Lesser Robust Rune"
    },
@@ -536,7 +536,7 @@
     "Cold"
    ],
    "reward": {
-    "idx": 642,
+    "idx": 653,
     "id": "Metadata/Items/SoulCores/RuneStunLesser",
     "name": "Lesser Stone Rune"
    },
@@ -559,7 +559,7 @@
     "Electrocuting"
    ],
    "reward": {
-    "idx": 638,
+    "idx": 649,
     "id": "Metadata/Items/SoulCores/RuneLifeLesser",
     "name": "Lesser Body Rune"
    },
@@ -582,7 +582,7 @@
     "Electrocuting"
    ],
    "reward": {
-    "idx": 639,
+    "idx": 650,
     "id": "Metadata/Items/SoulCores/RuneManaLesser",
     "name": "Lesser Mind Rune"
    },
@@ -605,7 +605,7 @@
     "Moon"
    ],
    "reward": {
-    "idx": 5092,
+    "idx": 5212,
     "id": "Metadata/Items/SoulCores/RuneWard1Lesser",
     "name": "Lesser Ward Rune"
    },
@@ -628,7 +628,7 @@
     "Tidal"
    ],
    "reward": {
-    "idx": 5096,
+    "idx": 5216,
     "id": "Metadata/Items/SoulCores/RuneWard2Lesser",
     "name": "Lesser Charging Rune"
    },
@@ -651,7 +651,7 @@
     "Protective"
    ],
    "reward": {
-    "idx": 633,
+    "idx": 644,
     "id": "Metadata/Items/SoulCores/RuneAccuracy",
     "name": "Vision Rune"
    },
@@ -674,7 +674,7 @@
     "Cyclonic"
    ],
    "reward": {
-    "idx": 625,
+    "idx": 636,
     "id": "Metadata/Items/SoulCores/RuneCold",
     "name": "Glacial Rune"
    },
@@ -697,7 +697,7 @@
     "Vision"
    ],
    "reward": {
-    "idx": 669,
+    "idx": 680,
     "id": "Metadata/Items/SoulCores/RuneDexterity",
     "name": "Adept Rune"
    },
@@ -720,7 +720,7 @@
     "Cyclonic"
    ],
    "reward": {
-    "idx": 627,
+    "idx": 638,
     "id": "Metadata/Items/SoulCores/RuneEnhance",
     "name": "Iron Rune"
    },
@@ -743,7 +743,7 @@
     "Cyclonic"
    ],
    "reward": {
-    "idx": 624,
+    "idx": 635,
     "id": "Metadata/Items/SoulCores/RuneFire",
     "name": "Desert Rune"
    },
@@ -766,7 +766,7 @@
     "Vision"
    ],
    "reward": {
-    "idx": 673,
+    "idx": 684,
     "id": "Metadata/Items/SoulCores/RuneIntelligence",
     "name": "Resolve Rune"
    },
@@ -789,7 +789,7 @@
     "Gasp"
    ],
    "reward": {
-    "idx": 628,
+    "idx": 639,
     "id": "Metadata/Items/SoulCores/RuneLife",
     "name": "Body Rune"
    },
@@ -812,7 +812,7 @@
     "Protective"
    ],
    "reward": {
-    "idx": 630,
+    "idx": 641,
     "id": "Metadata/Items/SoulCores/RuneLifeRecovery",
     "name": "Rebirth Rune"
    },
@@ -835,7 +835,7 @@
     "Cyclonic"
    ],
    "reward": {
-    "idx": 626,
+    "idx": 637,
     "id": "Metadata/Items/SoulCores/RuneLightning",
     "name": "Storm Rune"
    },
@@ -858,7 +858,7 @@
     "Fire"
    ],
    "reward": {
-    "idx": 629,
+    "idx": 640,
     "id": "Metadata/Items/SoulCores/RuneMana",
     "name": "Mind Rune"
    },
@@ -881,7 +881,7 @@
     "Protective"
    ],
    "reward": {
-    "idx": 631,
+    "idx": 642,
     "id": "Metadata/Items/SoulCores/RuneManaRecovery",
     "name": "Inspiration Rune"
    },
@@ -904,7 +904,7 @@
     "Vision"
    ],
    "reward": {
-    "idx": 665,
+    "idx": 676,
     "id": "Metadata/Items/SoulCores/RuneStrength",
     "name": "Robust Rune"
    },
@@ -927,7 +927,7 @@
     "Tidal"
    ],
    "reward": {
-    "idx": 632,
+    "idx": 643,
     "id": "Metadata/Items/SoulCores/RuneStun",
     "name": "Stone Rune"
    },
@@ -950,7 +950,7 @@
     "Fire"
    ],
    "reward": {
-    "idx": 5093,
+    "idx": 5213,
     "id": "Metadata/Items/SoulCores/RuneWard1Normal",
     "name": "Ward Rune"
    },
@@ -1042,7 +1042,7 @@
     "Rebirth"
    ],
    "reward": {
-    "idx": 5069,
+    "idx": 5189,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy1",
     "name": "Runic Alloy"
    },
@@ -1224,7 +1224,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 5097,
+    "idx": 5217,
     "id": "Metadata/Items/SoulCores/RuneWard2Normal",
     "name": "Charging Rune"
    },
@@ -1249,7 +1249,7 @@
     "Cold"
    ],
    "reward": {
-    "idx": 653,
+    "idx": 664,
     "id": "Metadata/Items/SoulCores/RuneAccuracyGreater",
     "name": "Greater Vision Rune"
    },
@@ -1274,7 +1274,7 @@
     "Rage"
    ],
    "reward": {
-    "idx": 645,
+    "idx": 656,
     "id": "Metadata/Items/SoulCores/RuneColdGreater",
     "name": "Greater Glacial Rune"
    },
@@ -1299,7 +1299,7 @@
     "Lightning"
    ],
    "reward": {
-    "idx": 670,
+    "idx": 681,
     "id": "Metadata/Items/SoulCores/RuneDexterityGreater",
     "name": "Greater Adept Rune"
    },
@@ -1324,7 +1324,7 @@
     "Celestial"
    ],
    "reward": {
-    "idx": 647,
+    "idx": 658,
     "id": "Metadata/Items/SoulCores/RuneEnhanceGreater",
     "name": "Greater Iron Rune"
    },
@@ -1349,7 +1349,7 @@
     "Earth"
    ],
    "reward": {
-    "idx": 644,
+    "idx": 655,
     "id": "Metadata/Items/SoulCores/RuneFireGreater",
     "name": "Greater Desert Rune"
    },
@@ -1374,7 +1374,7 @@
     "Earth"
    ],
    "reward": {
-    "idx": 674,
+    "idx": 685,
     "id": "Metadata/Items/SoulCores/RuneIntelligenceGreater",
     "name": "Greater Resolve Rune"
    },
@@ -1399,7 +1399,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 648,
+    "idx": 659,
     "id": "Metadata/Items/SoulCores/RuneLifeGreater",
     "name": "Greater Body Rune"
    },
@@ -1424,7 +1424,7 @@
     "Rebirth"
    ],
    "reward": {
-    "idx": 650,
+    "idx": 661,
     "id": "Metadata/Items/SoulCores/RuneLifeRecoveryGreater",
     "name": "Greater Rebirth Rune"
    },
@@ -1449,7 +1449,7 @@
     "Vision"
    ],
    "reward": {
-    "idx": 646,
+    "idx": 657,
     "id": "Metadata/Items/SoulCores/RuneLightningGreater",
     "name": "Greater Storm Rune"
    },
@@ -1474,7 +1474,7 @@
     "Rebirth"
    ],
    "reward": {
-    "idx": 649,
+    "idx": 660,
     "id": "Metadata/Items/SoulCores/RuneManaGreater",
     "name": "Greater Mind Rune"
    },
@@ -1499,7 +1499,7 @@
     "Rebirth"
    ],
    "reward": {
-    "idx": 651,
+    "idx": 662,
     "id": "Metadata/Items/SoulCores/RuneManaRecoveryGreater",
     "name": "Greater Inspiration Rune"
    },
@@ -1524,7 +1524,7 @@
     "Rage"
    ],
    "reward": {
-    "idx": 666,
+    "idx": 677,
     "id": "Metadata/Items/SoulCores/RuneStrengthGreater",
     "name": "Greater Robust Rune"
    },
@@ -1549,7 +1549,7 @@
     "Celestial"
    ],
    "reward": {
-    "idx": 652,
+    "idx": 663,
     "id": "Metadata/Items/SoulCores/RuneStunGreater",
     "name": "Greater Stone Rune"
    },
@@ -1574,7 +1574,7 @@
     "Lightning"
    ],
    "reward": {
-    "idx": 5094,
+    "idx": 5214,
     "id": "Metadata/Items/SoulCores/RuneWard1Greater",
     "name": "Greater Ward Rune"
    },
@@ -1599,7 +1599,7 @@
     "Fire"
    ],
    "reward": {
-    "idx": 5098,
+    "idx": 5218,
     "id": "Metadata/Items/SoulCores/RuneWard2Greater",
     "name": "Greater Charging Rune"
    },
@@ -1808,7 +1808,7 @@
     "Prismatic"
    ],
    "reward": {
-    "idx": 5069,
+    "idx": 5189,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy1",
     "name": "Runic Alloy"
    },
@@ -1833,7 +1833,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 5070,
+    "idx": 5190,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy2",
     "name": "Adaptive Alloy"
    },
@@ -1933,7 +1933,7 @@
     "Bloodletting"
    ],
    "reward": {
-    "idx": 5071,
+    "idx": 5191,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy3",
     "name": "Protective Alloy"
    },
@@ -2058,7 +2058,7 @@
     "Tidal"
    ],
    "reward": {
-    "idx": 5072,
+    "idx": 5192,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy4",
     "name": "Expansive Alloy"
    },
@@ -2083,7 +2083,7 @@
     "Celestial"
    ],
    "reward": {
-    "idx": 5256,
+    "idx": 5393,
     "id": "Metadata/Items/Gems/SkillGemDetonateLiving",
     "name": "Detonate Living"
    },
@@ -2108,7 +2108,7 @@
     "Protective"
    ],
    "reward": {
-    "idx": 5259,
+    "idx": 5396,
     "id": "Metadata/Items/Gems/SkillGemEternalMarch",
     "name": "Eternal March"
    },
@@ -2133,7 +2133,7 @@
     "Lightning"
    ],
    "reward": {
-    "idx": 5265,
+    "idx": 5403,
     "id": "Metadata/Items/Gems/SkillGemFragmentsOfThePast",
     "name": "Fragments Of The Past"
    },
@@ -2158,7 +2158,7 @@
     "Fire"
    ],
    "reward": {
-    "idx": 5243,
+    "idx": 5379,
     "id": "Metadata/Items/Gems/SkillGemFrostflameNova",
     "name": "Frostflame Nova"
    },
@@ -2183,7 +2183,7 @@
     "Protective"
    ],
    "reward": {
-    "idx": 5251,
+    "idx": 5388,
     "id": "Metadata/Items/Gems/SkillGemRepulsion",
     "name": "Repulsion"
    },
@@ -2208,7 +2208,7 @@
     "Vision"
    ],
    "reward": {
-    "idx": 5266,
+    "idx": 5405,
     "id": "Metadata/Items/Gems/SkillGemConductiveRunes",
     "name": "Conductive Runes"
    },
@@ -2233,7 +2233,7 @@
     "Moon"
    ],
    "reward": {
-    "idx": 5241,
+    "idx": 5374,
     "id": "Metadata/Items/Gems/SupportGemConcussiveRunes",
     "name": "Concussive Runes"
    },
@@ -2258,7 +2258,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5258,
+    "idx": 5395,
     "id": "Metadata/Items/Gems/SkillGemBitterDead",
     "name": "Bitter Dead"
    },
@@ -2283,7 +2283,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5260,
+    "idx": 5397,
     "id": "Metadata/Items/Gems/SkillGemGrimPillars",
     "name": "Grim Pillars"
    },
@@ -2308,7 +2308,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5262,
+    "idx": 5399,
     "id": "Metadata/Items/Gems/SkillGemRemnantsOfKalguur",
     "name": "Remnants of Kalguur"
    },
@@ -2333,7 +2333,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5249,
+    "idx": 5386,
     "id": "Metadata/Items/Gems/SkillGemPoweredByVerisium",
     "name": "Powered by Verisium"
    },
@@ -2358,7 +2358,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5261,
+    "idx": 5398,
     "id": "Metadata/Items/Gems/SkillGemVerisiumManifestation",
     "name": "Verisium Manifestations"
    },
@@ -2383,7 +2383,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5248,
+    "idx": 5385,
     "id": "Metadata/Items/Gems/SupportGemRuneforgedBlades",
     "name": "Runeforged Blades"
    },
@@ -2408,7 +2408,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5269,
+    "idx": 5409,
     "id": "Metadata/Items/Gems/SupportGemScouringFlame",
     "name": "Scouring Flame"
    },
@@ -2433,7 +2433,7 @@
     "Tempest"
    ],
    "reward": {
-    "idx": 5268,
+    "idx": 5408,
     "id": "Metadata/Items/Gems/SkillGemAnimusSplinters",
     "name": "Animus Splinters"
    },
@@ -2458,7 +2458,7 @@
     "Fire"
    ],
    "reward": {
-    "idx": 5490,
+    "idx": 5632,
     "id": "Metadata/Items/Gems/SkillGemExplosiveTransmutation",
     "name": "Explosive Transmutation"
    },
@@ -2483,7 +2483,7 @@
     "Earth"
    ],
    "reward": {
-    "idx": 5244,
+    "idx": 5381,
     "id": "Metadata/Items/Gems/SkillGemHollowShell",
     "name": "Hollow Shell"
    },
@@ -2508,7 +2508,7 @@
     "Lightning"
    ],
    "reward": {
-    "idx": 5487,
+    "idx": 5629,
     "id": "Metadata/Items/Gems/SkillGemVoltaicBarrier",
     "name": "Voltaic Barrier"
    },
@@ -2533,7 +2533,7 @@
     "Cyclonic"
    ],
    "reward": {
-    "idx": 5264,
+    "idx": 5402,
     "id": "Metadata/Items/Gems/SkillGemWardboundMinions",
     "name": "Wardbound Minions"
    },
@@ -2558,7 +2558,7 @@
     "Rage"
    ],
    "reward": {
-    "idx": 5486,
+    "idx": 5628,
     "id": "Metadata/Items/Gems/SupportGemFistOfKalguur",
     "name": "Fist Of Kalguur"
    },
@@ -2583,7 +2583,7 @@
     "Cyclonic"
    ],
    "reward": {
-    "idx": 5263,
+    "idx": 5401,
     "id": "Metadata/Items/Gems/SupportGemRunicExtraction",
     "name": "Runic Extraction"
    },
@@ -2608,7 +2608,7 @@
     "Tempest"
    ],
    "reward": {
-    "idx": 5246,
+    "idx": 5383,
     "id": "Metadata/Items/Gems/SupportGemRunicInfusion",
     "name": "Runic Infusion"
    },
@@ -2633,7 +2633,7 @@
     "Tempest"
    ],
    "reward": {
-    "idx": 5491,
+    "idx": 5633,
     "id": "Metadata/Items/Gems/SkillGemRainOfBlades",
     "name": "Rain of Blades"
    },
@@ -2704,7 +2704,7 @@
     "Electrocuting"
    ],
    "reward": {
-    "idx": 5100,
+    "idx": 5220,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial1",
     "name": "Warding Rune of Reinforcement"
    },
@@ -2729,7 +2729,7 @@
     "Electrocuting"
    ],
    "reward": {
-    "idx": 5101,
+    "idx": 5221,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial2",
     "name": "Warding Rune of Protection"
    },
@@ -2754,7 +2754,7 @@
     "Electrocuting"
    ],
    "reward": {
-    "idx": 5102,
+    "idx": 5222,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial3",
     "name": "Warding Rune of Disintegration"
    },
@@ -2779,7 +2779,7 @@
     "Electrocuting"
    ],
    "reward": {
-    "idx": 5103,
+    "idx": 5223,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial4",
     "name": "Warding Rune of Desperation"
    },
@@ -2804,7 +2804,7 @@
     "Electrocuting"
    ],
    "reward": {
-    "idx": 5105,
+    "idx": 5225,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial9",
     "name": "Warding Rune of Courage"
    },
@@ -2829,7 +2829,7 @@
     "Electrocuting"
    ],
    "reward": {
-    "idx": 5109,
+    "idx": 5229,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial15",
     "name": "Warding Rune of Nourishment"
    },
@@ -2881,7 +2881,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5257,
+    "idx": 5394,
     "id": "Metadata/Items/Gems/SkillGemAnimusExchange",
     "name": "Animus Exchange"
    },
@@ -2908,7 +2908,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5242,
+    "idx": 5375,
     "id": "Metadata/Items/Gems/SkillGemLeylines",
     "name": "Leylines"
    },
@@ -2935,7 +2935,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5485,
+    "idx": 5627,
     "id": "Metadata/Items/Gems/SkillGemRunicReprieve",
     "name": "Runic Reprieve"
    },
@@ -2947,33 +2947,6 @@
   },
   {
    "row": 121,
-   "id": "4SlotRunicFortress1",
-   "size": 4,
-   "runeIdx": [
-    21,
-    16,
-    6,
-    27
-   ],
-   "runes": [
-    "Rage",
-    "Prismatic",
-    "Stone",
-    "Ward"
-   ],
-   "reward": {
-    "idx": 5250,
-    "id": "Metadata/Items/Gems/SkillGemRefutation",
-    "name": "Refutation"
-   },
-   "rewardCount": 1,
-   "description": "",
-   "category": 2,
-   "minLevel": 1,
-   "maxLevel": 100
-  },
-  {
-   "row": 122,
    "id": "4SlotTriskelionCascade1",
    "size": 4,
    "runeIdx": [
@@ -2989,7 +2962,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5252,
+    "idx": 5389,
     "id": "Metadata/Items/Gems/SkillGemTriskelionCascade",
     "name": "Triskelion Cascade"
    },
@@ -3000,7 +2973,7 @@
    "maxLevel": 100
   },
   {
-   "row": 123,
+   "row": 122,
    "id": "4SlotVerisiumComet1",
    "size": 4,
    "runeIdx": [
@@ -3016,7 +2989,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5255,
+    "idx": 5392,
     "id": "Metadata/Items/Gems/SkillGemSkyfall",
     "name": "Skyfall"
    },
@@ -3027,7 +3000,7 @@
    "maxLevel": 100
   },
   {
-   "row": 124,
+   "row": 123,
    "id": "4SlotHealingRunes1",
    "size": 4,
    "runeIdx": [
@@ -3043,7 +3016,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5488,
+    "idx": 5630,
     "id": "Metadata/Items/Gems/SupportGemHealingRunes",
     "name": "Healing Runes"
    },
@@ -3054,7 +3027,7 @@
    "maxLevel": 100
   },
   {
-   "row": 125,
+   "row": 124,
    "id": "4SlotUniqueBow1",
    "size": 4,
    "runeIdx": [
@@ -3077,7 +3050,7 @@
    "maxLevel": 100
   },
   {
-   "row": 126,
+   "row": 125,
    "id": "4SlotUniqueCrossbow1",
    "size": 4,
    "runeIdx": [
@@ -3100,7 +3073,7 @@
    "maxLevel": 100
   },
   {
-   "row": 127,
+   "row": 126,
    "id": "4SlotUniqueFocus1",
    "size": 4,
    "runeIdx": [
@@ -3123,7 +3096,7 @@
    "maxLevel": 100
   },
   {
-   "row": 128,
+   "row": 127,
    "id": "4SlotUniqueOneHandMace1",
    "size": 4,
    "runeIdx": [
@@ -3146,7 +3119,7 @@
    "maxLevel": 100
   },
   {
-   "row": 129,
+   "row": 128,
    "id": "4SlotUniqueQuarterstaff1",
    "size": 4,
    "runeIdx": [
@@ -3169,7 +3142,7 @@
    "maxLevel": 100
   },
   {
-   "row": 130,
+   "row": 129,
    "id": "4SlotUniqueQuiver1",
    "size": 4,
    "runeIdx": [
@@ -3192,7 +3165,7 @@
    "maxLevel": 100
   },
   {
-   "row": 131,
+   "row": 130,
    "id": "4SlotUniqueSceptre1",
    "size": 4,
    "runeIdx": [
@@ -3215,7 +3188,7 @@
    "maxLevel": 100
   },
   {
-   "row": 132,
+   "row": 131,
    "id": "4SlotUniqueShield1",
    "size": 4,
    "runeIdx": [
@@ -3238,7 +3211,7 @@
    "maxLevel": 100
   },
   {
-   "row": 133,
+   "row": 132,
    "id": "4SlotUniqueSpear1",
    "size": 4,
    "runeIdx": [
@@ -3261,7 +3234,7 @@
    "maxLevel": 100
   },
   {
-   "row": 134,
+   "row": 133,
    "id": "4SlotUniqueStaff1",
    "size": 4,
    "runeIdx": [
@@ -3284,7 +3257,7 @@
    "maxLevel": 100
   },
   {
-   "row": 135,
+   "row": 134,
    "id": "4SlotUniqueTalisman1",
    "size": 4,
    "runeIdx": [
@@ -3307,7 +3280,7 @@
    "maxLevel": 100
   },
   {
-   "row": 136,
+   "row": 135,
    "id": "4SlotUniqueTwoHandMace1",
    "size": 4,
    "runeIdx": [
@@ -3330,7 +3303,7 @@
    "maxLevel": 100
   },
   {
-   "row": 137,
+   "row": 136,
    "id": "4SlotUniqueWand1",
    "size": 4,
    "runeIdx": [
@@ -3348,6 +3321,29 @@
    "reward": null,
    "rewardCount": 1,
    "description": "[Rarity|Unique] Wand",
+   "category": 4,
+   "minLevel": 1,
+   "maxLevel": 100
+  },
+  {
+   "row": 137,
+   "id": "4SlotUniqueSword1",
+   "size": 4,
+   "runeIdx": [
+    19,
+    21,
+    22,
+    5
+   ],
+   "runes": [
+    "Celestial",
+    "Rage",
+    "Wisdom",
+    "Bloodletting"
+   ],
+   "reward": null,
+   "rewardCount": 1,
+   "description": "[Rarity|Unique] Sword",
    "category": 4,
    "minLevel": 1,
    "maxLevel": 100
@@ -3450,7 +3446,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 5106,
+    "idx": 5226,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial10",
     "name": "Warding Rune of Stability"
    },
@@ -3477,7 +3473,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 5107,
+    "idx": 5227,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial13",
     "name": "Warding Rune of Glancing"
    },
@@ -3504,7 +3500,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 5108,
+    "idx": 5228,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial14",
     "name": "Warding Rune of Heart"
    },
@@ -3531,7 +3527,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 5110,
+    "idx": 5230,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial16",
     "name": "Warding Rune of Annihilation"
    },
@@ -3558,7 +3554,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 5114,
+    "idx": 5234,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial21",
     "name": "Warding Rune of Salvaging"
    },
@@ -3585,7 +3581,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 5104,
+    "idx": 5224,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial8",
     "name": "Warding Rune of Symbiosis"
    },
@@ -3666,7 +3662,7 @@
     "Cyclonic"
    ],
    "reward": {
-    "idx": 5074,
+    "idx": 5194,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy6",
     "name": "Cyclonic Alloy"
    },
@@ -3711,16 +3707,16 @@
     7,
     15,
     28,
-    15
+    0
    ],
    "runes": [
     "Adaptive",
     "Rebirth",
     "Soul",
-    "Rebirth"
+    "Fire"
    ],
    "reward": {
-    "idx": 5073,
+    "idx": 5193,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy5",
     "name": "Swift Alloy"
    },
@@ -3770,7 +3766,7 @@
     "Adaptive"
    ],
    "reward": {
-    "idx": 5134,
+    "idx": 5254,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients14",
     "name": "Rune of Vitality"
    },
@@ -3797,7 +3793,7 @@
     "Gasp"
    ],
    "reward": {
-    "idx": 5135,
+    "idx": 5255,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients15",
     "name": "Rune of the Hunt"
    },
@@ -3824,9 +3820,9 @@
     "Life"
    ],
    "reward": {
-    "idx": 5136,
+    "idx": 5256,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients16",
-    "name": "Rune of Acrobatics"
+    "name": "Rune of Liberation"
    },
    "rewardCount": 1,
    "description": "",
@@ -3851,7 +3847,7 @@
     "Life"
    ],
    "reward": {
-    "idx": 5137,
+    "idx": 5257,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients17",
     "name": "Rune of Culmination"
    },
@@ -3878,7 +3874,7 @@
     "Life"
    ],
    "reward": {
-    "idx": 5138,
+    "idx": 5258,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients18",
     "name": "Rune of Renown"
    },
@@ -3905,7 +3901,7 @@
     "Moon"
    ],
    "reward": {
-    "idx": 5139,
+    "idx": 5259,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients19",
     "name": "Rune of Accumulation"
    },
@@ -3932,7 +3928,7 @@
     "Protective"
    ],
    "reward": {
-    "idx": 5140,
+    "idx": 5260,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients20",
     "name": "Rune of Foundations"
    },
@@ -3959,7 +3955,7 @@
     "Protective"
    ],
    "reward": {
-    "idx": 5141,
+    "idx": 5261,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients21",
     "name": "Rune of the Prism"
    },
@@ -3986,7 +3982,7 @@
     "Protective"
    ],
    "reward": {
-    "idx": 5142,
+    "idx": 5262,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients22",
     "name": "Rune of the Blossom"
    },
@@ -4013,7 +4009,7 @@
     "Vision"
    ],
    "reward": {
-    "idx": 5143,
+    "idx": 5263,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients23",
     "name": "Rune of Consistency"
    },
@@ -4040,7 +4036,7 @@
     "Vision"
    ],
    "reward": {
-    "idx": 5144,
+    "idx": 5264,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients24",
     "name": "Rune of Reach"
    },
@@ -4067,7 +4063,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5121,
+    "idx": 5241,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients1",
     "name": "Ancient Rune of Splinters"
    },
@@ -4094,7 +4090,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5130,
+    "idx": 5250,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients10",
     "name": "Ancient Rune of the Horde"
    },
@@ -4121,7 +4117,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5131,
+    "idx": 5251,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients11",
     "name": "Ancient Rune of Animosity"
    },
@@ -4148,7 +4144,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5132,
+    "idx": 5252,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients12",
     "name": "Ancient Rune of Detonation"
    },
@@ -4175,7 +4171,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5133,
+    "idx": 5253,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients13",
     "name": "Ancient Rune of Retaliation"
    },
@@ -4202,7 +4198,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5122,
+    "idx": 5242,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients2",
     "name": "Ancient Rune of Dueling"
    },
@@ -4214,6 +4210,87 @@
   },
   {
    "row": 170,
+   "id": "4SlotArchaicRuneofPiercing1",
+   "size": 4,
+   "runeIdx": [
+    17,
+    5,
+    27,
+    24
+   ],
+   "runes": [
+    "Gasp",
+    "Bloodletting",
+    "Ward",
+    "Earth"
+   ],
+   "reward": {
+    "idx": 5267,
+    "id": "Metadata/Items/SoulCores/RuneOfTheAncients27",
+    "name": "Ancient Rune of Extraction"
+   },
+   "rewardCount": 1,
+   "description": "",
+   "category": 1,
+   "minLevel": 1,
+   "maxLevel": 100
+  },
+  {
+   "row": 171,
+   "id": "4SlotArchaicRuneofBlades1",
+   "size": 4,
+   "runeIdx": [
+    17,
+    12,
+    6,
+    21
+   ],
+   "runes": [
+    "Gasp",
+    "Cyclonic",
+    "Stone",
+    "Rage"
+   ],
+   "reward": {
+    "idx": 5268,
+    "id": "Metadata/Items/SoulCores/RuneOfTheAncients28",
+    "name": "Ancient Rune of Blades"
+   },
+   "rewardCount": 1,
+   "description": "",
+   "category": 1,
+   "minLevel": 1,
+   "maxLevel": 100
+  },
+  {
+   "row": 172,
+   "id": "4SlotArchaicRuneofExtraction1",
+   "size": 4,
+   "runeIdx": [
+    9,
+    2,
+    0,
+    8
+   ],
+   "runes": [
+    "Toxic",
+    "Lightning",
+    "Fire",
+    "Arcane"
+   ],
+   "reward": {
+    "idx": 5269,
+    "id": "Metadata/Items/SoulCores/RuneOfTheAncients29",
+    "name": "Ancient Rune of Mechanism"
+   },
+   "rewardCount": 1,
+   "description": "",
+   "category": 1,
+   "minLevel": 1,
+   "maxLevel": 100
+  },
+  {
+   "row": 173,
    "id": "4SlotRuneofVitalFlame1",
    "size": 4,
    "runeIdx": [
@@ -4229,7 +4306,7 @@
     "Tempest"
    ],
    "reward": {
-    "idx": 5145,
+    "idx": 5265,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients25",
     "name": "Rune of Vital Flame"
    },
@@ -4240,7 +4317,7 @@
    "maxLevel": 100
   },
   {
-   "row": 171,
+   "row": 174,
    "id": "4SlotRuneofConfrontation1",
    "size": 4,
    "runeIdx": [
@@ -4256,7 +4333,7 @@
     "Tempest"
    ],
    "reward": {
-    "idx": 5146,
+    "idx": 5266,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients26",
     "name": "Rune of Confrontation"
    },
@@ -4267,7 +4344,7 @@
    "maxLevel": 100
   },
   {
-   "row": 172,
+   "row": 175,
    "id": "4SlotArchaicRuneoftheTitan1",
    "size": 4,
    "runeIdx": [
@@ -4283,7 +4360,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5123,
+    "idx": 5243,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients3",
     "name": "Ancient Rune of the Titan"
    },
@@ -4294,7 +4371,7 @@
    "maxLevel": 100
   },
   {
-   "row": 173,
+   "row": 176,
    "id": "4SlotArchaicRuneofShattering1",
    "size": 4,
    "runeIdx": [
@@ -4310,7 +4387,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5124,
+    "idx": 5244,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients4",
     "name": "Ancient Rune of Shattering"
    },
@@ -4321,7 +4398,7 @@
    "maxLevel": 100
   },
   {
-   "row": 174,
+   "row": 177,
    "id": "4SlotArchaicRuneofProwess1",
    "size": 4,
    "runeIdx": [
@@ -4337,7 +4414,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5125,
+    "idx": 5245,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients5",
     "name": "Ancient Rune of Prowess"
    },
@@ -4348,7 +4425,7 @@
    "maxLevel": 100
   },
   {
-   "row": 175,
+   "row": 178,
    "id": "4SlotArchaicRuneofControl1",
    "size": 4,
    "runeIdx": [
@@ -4364,7 +4441,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5126,
+    "idx": 5246,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients6",
     "name": "Ancient Rune of Control"
    },
@@ -4375,7 +4452,7 @@
    "maxLevel": 100
   },
   {
-   "row": 176,
+   "row": 179,
    "id": "4SlotArchaicRuneofDiscovery1",
    "size": 4,
    "runeIdx": [
@@ -4391,7 +4468,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5127,
+    "idx": 5247,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients7",
     "name": "Ancient Rune of Discovery"
    },
@@ -4402,7 +4479,7 @@
    "maxLevel": 100
   },
   {
-   "row": 177,
+   "row": 180,
    "id": "4SlotArchaicRuneofDecay1",
    "size": 4,
    "runeIdx": [
@@ -4418,7 +4495,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5128,
+    "idx": 5248,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients8",
     "name": "Ancient Rune of Decay"
    },
@@ -4429,7 +4506,7 @@
    "maxLevel": 100
   },
   {
-   "row": 178,
+   "row": 181,
    "id": "4SlotArchaicRuneofWitchcraft1",
    "size": 4,
    "runeIdx": [
@@ -4445,7 +4522,7 @@
     "Opulent"
    ],
    "reward": {
-    "idx": 5129,
+    "idx": 5249,
     "id": "Metadata/Items/SoulCores/RuneOfTheAncients9",
     "name": "Ancient Rune of Witchcraft"
    },
@@ -4456,7 +4533,7 @@
    "maxLevel": 100
   },
   {
-   "row": 179,
+   "row": 182,
    "id": "4SlotUniqueAmulet1",
    "size": 4,
    "runeIdx": [
@@ -4479,7 +4556,7 @@
    "maxLevel": 100
   },
   {
-   "row": 180,
+   "row": 183,
    "id": "4SlotUniqueBelt1",
    "size": 4,
    "runeIdx": [
@@ -4502,7 +4579,7 @@
    "maxLevel": 100
   },
   {
-   "row": 181,
+   "row": 184,
    "id": "4SlotUniqueRing1",
    "size": 4,
    "runeIdx": [
@@ -4525,7 +4602,7 @@
    "maxLevel": 100
   },
   {
-   "row": 182,
+   "row": 185,
    "id": "4SlotGreaterRegalOrb1",
    "size": 4,
    "runeIdx": [
@@ -4552,7 +4629,7 @@
    "maxLevel": 100
   },
   {
-   "row": 183,
+   "row": 186,
    "id": "4SlotGreaterExaltedOrb1",
    "size": 4,
    "runeIdx": [
@@ -4579,7 +4656,7 @@
    "maxLevel": 100
   },
   {
-   "row": 184,
+   "row": 187,
    "id": "4SlotGreaterChaosOrb1",
    "size": 4,
    "runeIdx": [
@@ -4606,7 +4683,7 @@
    "maxLevel": 100
   },
   {
-   "row": 185,
+   "row": 188,
    "id": "4SlotDivineOrb1",
    "size": 4,
    "runeIdx": [
@@ -4633,7 +4710,7 @@
    "maxLevel": 100
   },
   {
-   "row": 186,
+   "row": 189,
    "id": "5SlotUncutSpiritGem(Level19)1",
    "size": 5,
    "runeIdx": [
@@ -4651,7 +4728,7 @@
     "Tidal"
    ],
    "reward": {
-    "idx": 4942,
+    "idx": 5051,
     "id": "Metadata/Items/Gems/ReservationGemUncut19",
     "name": "Uncut Spirit Gem (Level 19)"
    },
@@ -4662,7 +4739,7 @@
    "maxLevel": 100
   },
   {
-   "row": 187,
+   "row": 190,
    "id": "5SlotUncutSkillGem(Level19)1",
    "size": 5,
    "runeIdx": [
@@ -4680,7 +4757,7 @@
     "Prismatic"
    ],
    "reward": {
-    "idx": 4920,
+    "idx": 5029,
     "id": "Metadata/Items/Gems/SkillGemUncut19",
     "name": "Uncut Skill Gem (Level 19)"
    },
@@ -4691,7 +4768,7 @@
    "maxLevel": 100
   },
   {
-   "row": 188,
+   "row": 191,
    "id": "5SlotAstackofrandomcurrency1",
    "size": 5,
    "runeIdx": [
@@ -4716,7 +4793,7 @@
    "maxLevel": 100
   },
   {
-   "row": 189,
+   "row": 192,
    "id": "5SlotWardingRuneofArmature1",
    "size": 5,
    "runeIdx": [
@@ -4734,7 +4811,7 @@
     "Vision"
    ],
    "reward": {
-    "idx": 5111,
+    "idx": 5231,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial18",
     "name": "Warding Rune of Armature"
    },
@@ -4745,7 +4822,7 @@
    "maxLevel": 100
   },
   {
-   "row": 190,
+   "row": 193,
    "id": "5SlotWardingRuneofObsession1",
    "size": 5,
    "runeIdx": [
@@ -4763,7 +4840,7 @@
     "Fire"
    ],
    "reward": {
-    "idx": 5112,
+    "idx": 5232,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial19",
     "name": "Warding Rune of Obsession"
    },
@@ -4774,7 +4851,7 @@
    "maxLevel": 100
   },
   {
-   "row": 191,
+   "row": 194,
    "id": "5SlotWardingRuneofEquinox1",
    "size": 5,
    "runeIdx": [
@@ -4792,7 +4869,7 @@
     "Bloodletting"
    ],
    "reward": {
-    "idx": 5113,
+    "idx": 5233,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial20",
     "name": "Warding Rune of Equinox"
    },
@@ -4803,7 +4880,7 @@
    "maxLevel": 100
   },
   {
-   "row": 192,
+   "row": 195,
    "id": "5SlotWardingRuneofBodyguards1",
    "size": 5,
    "runeIdx": [
@@ -4821,7 +4898,7 @@
     "Prismatic"
    ],
    "reward": {
-    "idx": 5115,
+    "idx": 5235,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial23",
     "name": "Warding Rune of Bodyguards"
    },
@@ -4832,7 +4909,7 @@
    "maxLevel": 100
   },
   {
-   "row": 193,
+   "row": 196,
    "id": "5SlotWardingRuneofHollowing1",
    "size": 5,
    "runeIdx": [
@@ -4850,7 +4927,7 @@
     "Arcane"
    ],
    "reward": {
-    "idx": 5116,
+    "idx": 5236,
     "id": "Metadata/Items/SoulCores/RuneWardSpecial24",
     "name": "Warding Rune of Hollowing"
    },
@@ -4861,7 +4938,7 @@
    "maxLevel": 100
   },
   {
-   "row": 194,
+   "row": 197,
    "id": "5SlotGreaterOrbofAugmentation3",
    "size": 5,
    "runeIdx": [
@@ -4890,7 +4967,7 @@
    "maxLevel": 100
   },
   {
-   "row": 195,
+   "row": 198,
    "id": "5SlotGreaterOrbofTransmutation3",
    "size": 5,
    "runeIdx": [
@@ -4919,7 +4996,7 @@
    "maxLevel": 100
   },
   {
-   "row": 196,
+   "row": 199,
    "id": "5SlotLevel20DetonateLiving1",
    "size": 5,
    "runeIdx": [
@@ -4937,7 +5014,7 @@
     "Life"
    ],
    "reward": {
-    "idx": 5256,
+    "idx": 5393,
     "id": "Metadata/Items/Gems/SkillGemDetonateLiving",
     "name": "Detonate Living"
    },
@@ -4948,7 +5025,7 @@
    "maxLevel": 100
   },
   {
-   "row": 197,
+   "row": 200,
    "id": "5SlotLevel20EternalMarch1",
    "size": 5,
    "runeIdx": [
@@ -4966,7 +5043,7 @@
     "Life"
    ],
    "reward": {
-    "idx": 5259,
+    "idx": 5396,
     "id": "Metadata/Items/Gems/SkillGemEternalMarch",
     "name": "Eternal March"
    },
@@ -4977,7 +5054,7 @@
    "maxLevel": 100
   },
   {
-   "row": 198,
+   "row": 201,
    "id": "5SlotLevel20FragmentsofthePast1",
    "size": 5,
    "runeIdx": [
@@ -4995,7 +5072,7 @@
     "Life"
    ],
    "reward": {
-    "idx": 5265,
+    "idx": 5403,
     "id": "Metadata/Items/Gems/SkillGemFragmentsOfThePast",
     "name": "Fragments Of The Past"
    },
@@ -5006,7 +5083,7 @@
    "maxLevel": 100
   },
   {
-   "row": 199,
+   "row": 202,
    "id": "5SlotLevel20FrostFlameNova1",
    "size": 5,
    "runeIdx": [
@@ -5024,7 +5101,7 @@
     "Life"
    ],
    "reward": {
-    "idx": 5243,
+    "idx": 5379,
     "id": "Metadata/Items/Gems/SkillGemFrostflameNova",
     "name": "Frostflame Nova"
    },
@@ -5035,7 +5112,7 @@
    "maxLevel": 100
   },
   {
-   "row": 200,
+   "row": 203,
    "id": "5SlotLevel20Repulsion1",
    "size": 5,
    "runeIdx": [
@@ -5053,7 +5130,7 @@
     "Life"
    ],
    "reward": {
-    "idx": 5251,
+    "idx": 5388,
     "id": "Metadata/Items/Gems/SkillGemRepulsion",
     "name": "Repulsion"
    },
@@ -5064,7 +5141,7 @@
    "maxLevel": 100
   },
   {
-   "row": 201,
+   "row": 204,
    "id": "5SlotLevel20RuneHazard1",
    "size": 5,
    "runeIdx": [
@@ -5082,7 +5159,7 @@
     "Life"
    ],
    "reward": {
-    "idx": 5266,
+    "idx": 5405,
     "id": "Metadata/Items/Gems/SkillGemConductiveRunes",
     "name": "Conductive Runes"
    },
@@ -5093,7 +5170,7 @@
    "maxLevel": 100
   },
   {
-   "row": 202,
+   "row": 205,
    "id": "5SlotLevel20BitterDead1",
    "size": 5,
    "runeIdx": [
@@ -5111,7 +5188,7 @@
     "Soul"
    ],
    "reward": {
-    "idx": 5258,
+    "idx": 5395,
     "id": "Metadata/Items/Gems/SkillGemBitterDead",
     "name": "Bitter Dead"
    },
@@ -5122,7 +5199,7 @@
    "maxLevel": 100
   },
   {
-   "row": 203,
+   "row": 206,
    "id": "5SlotLevel20GrimPillars1",
    "size": 5,
    "runeIdx": [
@@ -5140,7 +5217,7 @@
     "Soul"
    ],
    "reward": {
-    "idx": 5260,
+    "idx": 5397,
     "id": "Metadata/Items/Gems/SkillGemGrimPillars",
     "name": "Grim Pillars"
    },
@@ -5151,7 +5228,7 @@
    "maxLevel": 100
   },
   {
-   "row": 204,
+   "row": 207,
    "id": "5SlotLevel20RemnantsofKalguur1",
    "size": 5,
    "runeIdx": [
@@ -5169,7 +5246,7 @@
     "Soul"
    ],
    "reward": {
-    "idx": 5262,
+    "idx": 5399,
     "id": "Metadata/Items/Gems/SkillGemRemnantsOfKalguur",
     "name": "Remnants of Kalguur"
    },
@@ -5180,7 +5257,7 @@
    "maxLevel": 100
   },
   {
-   "row": 205,
+   "row": 208,
    "id": "5SlotLevel20VerisiumInfusion1",
    "size": 5,
    "runeIdx": [
@@ -5198,7 +5275,7 @@
     "Soul"
    ],
    "reward": {
-    "idx": 5249,
+    "idx": 5386,
     "id": "Metadata/Items/Gems/SkillGemPoweredByVerisium",
     "name": "Powered by Verisium"
    },
@@ -5209,7 +5286,7 @@
    "maxLevel": 100
   },
   {
-   "row": 206,
+   "row": 209,
    "id": "5SlotLevel20VerisiumManifestation1",
    "size": 5,
    "runeIdx": [
@@ -5227,7 +5304,7 @@
     "Soul"
    ],
    "reward": {
-    "idx": 5261,
+    "idx": 5398,
     "id": "Metadata/Items/Gems/SkillGemVerisiumManifestation",
     "name": "Verisium Manifestations"
    },
@@ -5238,7 +5315,7 @@
    "maxLevel": 100
   },
   {
-   "row": 207,
+   "row": 210,
    "id": "5SlotOrbofChance1",
    "size": 5,
    "runeIdx": [
@@ -5267,7 +5344,7 @@
    "maxLevel": 100
   },
   {
-   "row": 208,
+   "row": 211,
    "id": "5SlotRareUnique1",
    "size": 5,
    "runeIdx": [
@@ -5292,7 +5369,7 @@
    "maxLevel": 100
   },
   {
-   "row": 209,
+   "row": 212,
    "id": "5SlotPerfectJewellersOrb1",
    "size": 5,
    "runeIdx": [
@@ -5321,7 +5398,7 @@
    "maxLevel": 100
   },
   {
-   "row": 210,
+   "row": 213,
    "id": "5SlotPrismaticAlloy1",
    "size": 5,
    "runeIdx": [
@@ -5339,7 +5416,7 @@
     "Bond"
    ],
    "reward": {
-    "idx": 5075,
+    "idx": 5195,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy7",
     "name": "Prismatic Alloy"
    },
@@ -5350,7 +5427,7 @@
    "maxLevel": 100
   },
   {
-   "row": 211,
+   "row": 214,
    "id": "5SlotMasterworkRune1",
    "size": 5,
    "runeIdx": [
@@ -5368,7 +5445,7 @@
     "Rebirth"
    ],
    "reward": {
-    "idx": 704,
+    "idx": 715,
     "id": "Metadata/Items/SoulCores/RuneUpgrade",
     "name": "Masterwork Rune"
    },
@@ -5379,7 +5456,7 @@
    "maxLevel": 100
   },
   {
-   "row": 212,
+   "row": 215,
    "id": "5SlotMysticAlloy1",
    "size": 5,
    "runeIdx": [
@@ -5397,7 +5474,7 @@
     "Electrocuting"
    ],
    "reward": {
-    "idx": 5076,
+    "idx": 5196,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy8",
     "name": "Mystic Alloy"
    },
@@ -5408,7 +5485,7 @@
    "maxLevel": 100
   },
   {
-   "row": 213,
+   "row": 216,
    "id": "5SlotChaosOrb3",
    "size": 5,
    "runeIdx": [
@@ -5437,7 +5514,7 @@
    "maxLevel": 100
   },
   {
-   "row": 214,
+   "row": 217,
    "id": "5SlotCraiceannsRuneofWarding1",
    "size": 5,
    "runeIdx": [
@@ -5455,7 +5532,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 688,
+    "idx": 699,
     "id": "Metadata/Items/SoulCores/RuneSpecial10",
     "name": "Craiceann's Rune of Warding"
    },
@@ -5466,7 +5543,7 @@
    "maxLevel": 100
   },
   {
-   "row": 215,
+   "row": 218,
    "id": "5SlotSaqawalsRuneofErosion1",
    "size": 5,
    "runeIdx": [
@@ -5484,7 +5561,7 @@
     "Toxic"
    ],
    "reward": {
-    "idx": 690,
+    "idx": 701,
     "id": "Metadata/Items/SoulCores/RuneSpecial12",
     "name": "Saqawal's Rune of Erosion"
    },
@@ -5495,7 +5572,7 @@
    "maxLevel": 100
   },
   {
-   "row": 216,
+   "row": 219,
    "id": "5SlotFarrulsRuneoftheHunt1",
    "size": 5,
    "runeIdx": [
@@ -5513,7 +5590,7 @@
     "Rage"
    ],
    "reward": {
-    "idx": 691,
+    "idx": 702,
     "id": "Metadata/Items/SoulCores/RuneSpecial13",
     "name": "Farrul's Rune of the Hunt"
    },
@@ -5524,7 +5601,7 @@
    "maxLevel": 100
   },
   {
-   "row": 217,
+   "row": 220,
    "id": "5SlotCraiceannsRuneofRecovery1",
    "size": 5,
    "runeIdx": [
@@ -5542,7 +5619,7 @@
     "Rage"
    ],
    "reward": {
-    "idx": 692,
+    "idx": 703,
     "id": "Metadata/Items/SoulCores/RuneSpecial14",
     "name": "Craiceann's Rune of Recovery"
    },
@@ -5553,7 +5630,7 @@
    "maxLevel": 100
   },
   {
-   "row": 218,
+   "row": 221,
    "id": "5SlotFenumusRuneofSpinning1",
    "size": 5,
    "runeIdx": [
@@ -5571,7 +5648,7 @@
     "Protective"
    ],
    "reward": {
-    "idx": 695,
+    "idx": 706,
     "id": "Metadata/Items/SoulCores/RuneSpecial17",
     "name": "Fenumus' Rune of Spinning"
    },
@@ -5582,7 +5659,7 @@
    "maxLevel": 100
   },
   {
-   "row": 219,
+   "row": 222,
    "id": "5SlotFenumusRuneofDraining1",
    "size": 5,
    "runeIdx": [
@@ -5600,7 +5677,7 @@
     "Arcane"
    ],
    "reward": {
-    "idx": 698,
+    "idx": 709,
     "id": "Metadata/Items/SoulCores/RuneSpecial20",
     "name": "Fenumus' Rune of Draining"
    },
@@ -5611,7 +5688,7 @@
    "maxLevel": 100
   },
   {
-   "row": 220,
+   "row": 223,
    "id": "5SlotThaneMyrksRuneofSummer1",
    "size": 5,
    "runeIdx": [
@@ -5629,7 +5706,7 @@
     "Death"
    ],
    "reward": {
-    "idx": 699,
+    "idx": 710,
     "id": "Metadata/Items/SoulCores/RuneSpecial21",
     "name": "Thane Myrk's Rune of Summer"
    },
@@ -5640,7 +5717,7 @@
    "maxLevel": 100
   },
   {
-   "row": 221,
+   "row": 224,
    "id": "5SlotLadyHestrasRuneofWinter1",
    "size": 5,
    "runeIdx": [
@@ -5658,7 +5735,7 @@
     "Tempest"
    ],
    "reward": {
-    "idx": 700,
+    "idx": 711,
     "id": "Metadata/Items/SoulCores/RuneSpecial22",
     "name": "Lady Hestra's Rune of Winter"
    },
@@ -5669,7 +5746,7 @@
    "maxLevel": 100
   },
   {
-   "row": 222,
+   "row": 225,
    "id": "5SlotThaneLeldsRuneofSpring1",
    "size": 5,
    "runeIdx": [
@@ -5687,7 +5764,7 @@
     "Electrocuting"
    ],
    "reward": {
-    "idx": 701,
+    "idx": 712,
     "id": "Metadata/Items/SoulCores/RuneSpecial23",
     "name": "Thane Leld's Rune of Spring"
    },
@@ -5698,7 +5775,7 @@
    "maxLevel": 100
   },
   {
-   "row": 223,
+   "row": 226,
    "id": "5SlotTheGreatwolfsRuneofClaws1",
    "size": 5,
    "runeIdx": [
@@ -5716,7 +5793,7 @@
     "Toxic"
    ],
    "reward": {
-    "idx": 702,
+    "idx": 713,
     "id": "Metadata/Items/SoulCores/RuneSpecial24",
     "name": "The Greatwolf's Rune of Claws"
    },
@@ -5727,7 +5804,7 @@
    "maxLevel": 100
   },
   {
-   "row": 224,
+   "row": 227,
    "id": "5SlotTheGreatwolfsRuneofWillpower1",
    "size": 5,
    "runeIdx": [
@@ -5745,7 +5822,7 @@
     "Momentum"
    ],
    "reward": {
-    "idx": 703,
+    "idx": 714,
     "id": "Metadata/Items/SoulCores/RuneSpecial25",
     "name": "The Greatwolf's Rune of Willpower"
    },
@@ -5756,7 +5833,7 @@
    "maxLevel": 100
   },
   {
-   "row": 225,
+   "row": 228,
    "id": "5SlotSaqawalsRuneoftheSky1",
    "size": 5,
    "runeIdx": [
@@ -5774,7 +5851,7 @@
     "Gasp"
    ],
    "reward": {
-    "idx": 684,
+    "idx": 695,
     "id": "Metadata/Items/SoulCores/RuneSpecial6",
     "name": "Saqawal's Rune of the Sky"
    },
@@ -5785,7 +5862,7 @@
    "maxLevel": 100
   },
   {
-   "row": 226,
+   "row": 229,
    "id": "5SlotFenumusRuneofAgony1",
    "size": 5,
    "runeIdx": [
@@ -5803,7 +5880,7 @@
     "Vision"
    ],
    "reward": {
-    "idx": 685,
+    "idx": 696,
     "id": "Metadata/Items/SoulCores/RuneSpecial7",
     "name": "Fenumus' Rune of Agony"
    },
@@ -5814,7 +5891,7 @@
    "maxLevel": 100
   },
   {
-   "row": 227,
+   "row": 230,
    "id": "5SlotFarrulsRuneofGrace1",
    "size": 5,
    "runeIdx": [
@@ -5832,7 +5909,7 @@
     "Life"
    ],
    "reward": {
-    "idx": 686,
+    "idx": 697,
     "id": "Metadata/Items/SoulCores/RuneSpecial8",
     "name": "Farrul's Rune of Grace"
    },
@@ -5843,7 +5920,7 @@
    "maxLevel": 100
   },
   {
-   "row": 228,
+   "row": 231,
    "id": "5SlotPerfectOrbofAugmentation1",
    "size": 5,
    "runeIdx": [
@@ -5872,7 +5949,7 @@
    "maxLevel": 100
   },
   {
-   "row": 229,
+   "row": 232,
    "id": "5SlotPerfectOrbofTransmutation1",
    "size": 5,
    "runeIdx": [
@@ -5901,7 +5978,7 @@
    "maxLevel": 100
   },
   {
-   "row": 230,
+   "row": 233,
    "id": "5SlotThaneGrannellsRuneofMastery1",
    "size": 5,
    "runeIdx": [
@@ -5919,7 +5996,7 @@
     "Prismatic"
    ],
    "reward": {
-    "idx": 694,
+    "idx": 705,
     "id": "Metadata/Items/SoulCores/RuneSpecial16",
     "name": "Thane Grannell's Rune of Mastery"
    },
@@ -5930,7 +6007,7 @@
    "maxLevel": 100
   },
   {
-   "row": 231,
+   "row": 234,
    "id": "5SlotSaqawalsRuneofMemory1",
    "size": 5,
    "runeIdx": [
@@ -5948,7 +6025,7 @@
     "Moon"
    ],
    "reward": {
-    "idx": 689,
+    "idx": 700,
     "id": "Metadata/Items/SoulCores/RuneSpecial11",
     "name": "Saqawal's Rune of Memory"
    },
@@ -5959,7 +6036,7 @@
    "maxLevel": 100
   },
   {
-   "row": 232,
+   "row": 235,
    "id": "5SlotCourtesanMannansRuneofCruelty1",
    "size": 5,
    "runeIdx": [
@@ -5977,7 +6054,7 @@
     "Gasp"
    ],
    "reward": {
-    "idx": 693,
+    "idx": 704,
     "id": "Metadata/Items/SoulCores/RuneSpecial15",
     "name": "Courtesan Mannan's Rune of Cruelty"
    },
@@ -5988,7 +6065,7 @@
    "maxLevel": 100
   },
   {
-   "row": 233,
+   "row": 236,
    "id": "5SlotThaneGirtsRuneofWildness1",
    "size": 5,
    "runeIdx": [
@@ -6006,7 +6083,7 @@
     "Gasp"
    ],
    "reward": {
-    "idx": 697,
+    "idx": 708,
     "id": "Metadata/Items/SoulCores/RuneSpecial19",
     "name": "Thane Girt's Rune of Wildness"
    },
@@ -6017,7 +6094,7 @@
    "maxLevel": 100
   },
   {
-   "row": 234,
+   "row": 237,
    "id": "5SlotDivineOrb2",
    "size": 5,
    "runeIdx": [
@@ -6046,7 +6123,7 @@
    "maxLevel": 100
   },
   {
-   "row": 235,
+   "row": 238,
    "id": "6SlotLevel20AnimusExchange1",
    "size": 6,
    "runeIdx": [
@@ -6066,7 +6143,7 @@
     "Oath"
    ],
    "reward": {
-    "idx": 5257,
+    "idx": 5394,
     "id": "Metadata/Items/Gems/SkillGemAnimusExchange",
     "name": "Animus Exchange"
    },
@@ -6077,7 +6154,7 @@
    "maxLevel": 100
   },
   {
-   "row": 236,
+   "row": 239,
    "id": "6SlotLevel20Leylines1",
    "size": 6,
    "runeIdx": [
@@ -6097,7 +6174,7 @@
     "Life"
    ],
    "reward": {
-    "idx": 5242,
+    "idx": 5375,
     "id": "Metadata/Items/Gems/SkillGemLeylines",
     "name": "Leylines"
    },
@@ -6108,7 +6185,7 @@
    "maxLevel": 100
   },
   {
-   "row": 237,
+   "row": 240,
    "id": "6SlotLevel20RuneWard1",
    "size": 6,
    "runeIdx": [
@@ -6128,7 +6205,7 @@
     "Soul"
    ],
    "reward": {
-    "idx": 5485,
+    "idx": 5627,
     "id": "Metadata/Items/Gems/SkillGemRunicReprieve",
     "name": "Runic Reprieve"
    },
@@ -6139,38 +6216,7 @@
    "maxLevel": 100
   },
   {
-   "row": 238,
-   "id": "6SlotLevel20RunicFortress1",
-   "size": 6,
-   "runeIdx": [
-    21,
-    16,
-    6,
-    27,
-    22,
-    29
-   ],
-   "runes": [
-    "Rage",
-    "Prismatic",
-    "Stone",
-    "Ward",
-    "Wisdom",
-    "Death"
-   ],
-   "reward": {
-    "idx": 5250,
-    "id": "Metadata/Items/Gems/SkillGemRefutation",
-    "name": "Refutation"
-   },
-   "rewardCount": 1,
-   "description": "",
-   "category": 2,
-   "minLevel": 1,
-   "maxLevel": 100
-  },
-  {
-   "row": 239,
+   "row": 241,
    "id": "6SlotLevel20TriskelionCascade1",
    "size": 6,
    "runeIdx": [
@@ -6190,7 +6236,7 @@
     "Bond"
    ],
    "reward": {
-    "idx": 5252,
+    "idx": 5389,
     "id": "Metadata/Items/Gems/SkillGemTriskelionCascade",
     "name": "Triskelion Cascade"
    },
@@ -6201,7 +6247,7 @@
    "maxLevel": 100
   },
   {
-   "row": 240,
+   "row": 242,
    "id": "6SlotLevel20VerisiumComet1",
    "size": 6,
    "runeIdx": [
@@ -6221,7 +6267,7 @@
     "Oath"
    ],
    "reward": {
-    "idx": 5255,
+    "idx": 5392,
     "id": "Metadata/Items/Gems/SkillGemSkyfall",
     "name": "Skyfall"
    },
@@ -6232,7 +6278,7 @@
    "maxLevel": 100
   },
   {
-   "row": 241,
+   "row": 243,
    "id": "6SlotGreaterExaltedOrb3",
    "size": 6,
    "runeIdx": [
@@ -6263,7 +6309,7 @@
    "maxLevel": 100
   },
   {
-   "row": 242,
+   "row": 244,
    "id": "6SlotGreaterChaosOrb3",
    "size": 6,
    "runeIdx": [
@@ -6294,7 +6340,7 @@
    "maxLevel": 100
   },
   {
-   "row": 243,
+   "row": 245,
    "id": "6SlotGreaterRegalOrb3",
    "size": 6,
    "runeIdx": [
@@ -6325,7 +6371,7 @@
    "maxLevel": 100
   },
   {
-   "row": 244,
+   "row": 246,
    "id": "6SlotMedvedsLogbook1",
    "size": 6,
    "runeIdx": [
@@ -6345,7 +6391,7 @@
     "Wisdom"
    ],
    "reward": {
-    "idx": 1461,
+    "idx": 1472,
     "id": "Metadata/Items/Expedition/Expedition2LogbookMedved",
     "name": "Medved's Saga"
    },
@@ -6356,7 +6402,7 @@
    "maxLevel": 100
   },
   {
-   "row": 245,
+   "row": 247,
    "id": "6SlotUhtredsLogbook1",
    "size": 6,
    "runeIdx": [
@@ -6376,7 +6422,7 @@
     "Time"
    ],
    "reward": {
-    "idx": 1463,
+    "idx": 1474,
     "id": "Metadata/Items/Expedition/Expedition2LogbookUhtred",
     "name": "Uhtred's Saga"
    },
@@ -6387,7 +6433,7 @@
    "maxLevel": 100
   },
   {
-   "row": 246,
+   "row": 248,
    "id": "6SlotVoranasLogbook1",
    "size": 6,
    "runeIdx": [
@@ -6407,7 +6453,7 @@
     "Toxic"
    ],
    "reward": {
-    "idx": 1462,
+    "idx": 1473,
     "id": "Metadata/Items/Expedition/Expedition2LogbookVorana",
     "name": "Vorana's Saga"
    },
@@ -6418,7 +6464,7 @@
    "maxLevel": 100
   },
   {
-   "row": 247,
+   "row": 249,
    "id": "6SlotOlrothsLogbook1",
    "size": 6,
    "runeIdx": [
@@ -6438,7 +6484,7 @@
     "Power"
    ],
    "reward": {
-    "idx": 1464,
+    "idx": 1475,
     "id": "Metadata/Items/Expedition/Expedition2LogbookOlroth",
     "name": "Olroth's Saga"
    },
@@ -6449,7 +6495,7 @@
    "maxLevel": 100
   },
   {
-   "row": 248,
+   "row": 250,
    "id": "6SlotLevel20AnimusSplinters1",
    "size": 6,
    "runeIdx": [
@@ -6469,7 +6515,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5268,
+    "idx": 5408,
     "id": "Metadata/Items/Gems/SkillGemAnimusSplinters",
     "name": "Animus Splinters"
    },
@@ -6480,7 +6526,7 @@
    "maxLevel": 100
   },
   {
-   "row": 249,
+   "row": 251,
    "id": "6SlotLevel20ExplosiveTransmutation1",
    "size": 6,
    "runeIdx": [
@@ -6500,7 +6546,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5490,
+    "idx": 5632,
     "id": "Metadata/Items/Gems/SkillGemExplosiveTransmutation",
     "name": "Explosive Transmutation"
    },
@@ -6511,7 +6557,7 @@
    "maxLevel": 100
   },
   {
-   "row": 250,
+   "row": 252,
    "id": "6SlotLevel20HollowShell1",
    "size": 6,
    "runeIdx": [
@@ -6531,7 +6577,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5244,
+    "idx": 5381,
     "id": "Metadata/Items/Gems/SkillGemHollowShell",
     "name": "Hollow Shell"
    },
@@ -6542,7 +6588,7 @@
    "maxLevel": 100
   },
   {
-   "row": 251,
+   "row": 253,
    "id": "6SlotLevel20VoltaicBarrier1",
    "size": 6,
    "runeIdx": [
@@ -6562,7 +6608,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5487,
+    "idx": 5629,
     "id": "Metadata/Items/Gems/SkillGemVoltaicBarrier",
     "name": "Voltaic Barrier"
    },
@@ -6573,7 +6619,7 @@
    "maxLevel": 100
   },
   {
-   "row": 252,
+   "row": 254,
    "id": "6SlotLevel20WardboundMinions1",
    "size": 6,
    "runeIdx": [
@@ -6593,7 +6639,7 @@
     "Ward"
    ],
    "reward": {
-    "idx": 5264,
+    "idx": 5402,
     "id": "Metadata/Items/Gems/SkillGemWardboundMinions",
     "name": "Wardbound Minions"
    },
@@ -6604,7 +6650,7 @@
    "maxLevel": 100
   },
   {
-   "row": 253,
+   "row": 255,
    "id": "6SlotLevel20RainOfBlades",
    "size": 6,
    "runeIdx": [
@@ -6624,7 +6670,7 @@
     "Rage"
    ],
    "reward": {
-    "idx": 5491,
+    "idx": 5633,
     "id": "Metadata/Items/Gems/SkillGemRainOfBlades",
     "name": "Rain of Blades"
    },
@@ -6635,7 +6681,7 @@
    "maxLevel": 100
   },
   {
-   "row": 254,
+   "row": 256,
    "id": "6SlotChillingFlux1",
    "size": 6,
    "runeIdx": [
@@ -6655,7 +6701,7 @@
     "Moon"
    ],
    "reward": {
-    "idx": 5088,
+    "idx": 5208,
     "id": "Metadata/Items/Currency/CurrencyArcaneFluxCold",
     "name": "Chilling Flux"
    },
@@ -6666,7 +6712,7 @@
    "maxLevel": 100
   },
   {
-   "row": 255,
+   "row": 257,
    "id": "6SlotBlazingFlux1",
    "size": 6,
    "runeIdx": [
@@ -6686,7 +6732,7 @@
     "Rebirth"
    ],
    "reward": {
-    "idx": 5087,
+    "idx": 5207,
     "id": "Metadata/Items/Currency/CurrencyArcaneFluxFire",
     "name": "Blazing Flux"
    },
@@ -6697,7 +6743,7 @@
    "maxLevel": 100
   },
   {
-   "row": 256,
+   "row": 258,
    "id": "6SlotCracklingFlux1",
    "size": 6,
    "runeIdx": [
@@ -6717,7 +6763,7 @@
     "Tempest"
    ],
    "reward": {
-    "idx": 5089,
+    "idx": 5209,
     "id": "Metadata/Items/Currency/CurrencyArcaneFluxLightning",
     "name": "Crackling Flux"
    },
@@ -6728,7 +6774,7 @@
    "maxLevel": 100
   },
   {
-   "row": 257,
+   "row": 259,
    "id": "6SlotCountessSeskesRuneofArchery1",
    "size": 6,
    "runeIdx": [
@@ -6748,7 +6794,7 @@
     "Oath"
    ],
    "reward": {
-    "idx": 696,
+    "idx": 707,
     "id": "Metadata/Items/SoulCores/RuneSpecial18",
     "name": "Countess Seske's Rune of Archery"
    },
@@ -6759,7 +6805,7 @@
    "maxLevel": 100
   },
   {
-   "row": 258,
+   "row": 260,
    "id": "6SlotHedgewitchAssandrasRuneofWisdom1",
    "size": 6,
    "runeIdx": [
@@ -6779,7 +6825,7 @@
     "Oath"
    ],
    "reward": {
-    "idx": 683,
+    "idx": 694,
     "id": "Metadata/Items/SoulCores/RuneSpecial5",
     "name": "Hedgewitch Assandra's Rune of Wisdom"
    },
@@ -6790,7 +6836,7 @@
    "maxLevel": 100
   },
   {
-   "row": 259,
+   "row": 261,
    "id": "6SlotFarrulsRuneoftheChase1",
    "size": 6,
    "runeIdx": [
@@ -6810,7 +6856,7 @@
     "Oath"
    ],
    "reward": {
-    "idx": 687,
+    "idx": 698,
     "id": "Metadata/Items/SoulCores/RuneSpecial9",
     "name": "Farrul's Rune of the Chase"
    },
@@ -6821,7 +6867,7 @@
    "maxLevel": 100
   },
   {
-   "row": 260,
+   "row": 262,
    "id": "6SlotPerfectExaltedOrb1",
    "size": 6,
    "runeIdx": [
@@ -6852,7 +6898,7 @@
    "maxLevel": 100
   },
   {
-   "row": 261,
+   "row": 263,
    "id": "6SlotVoidFlux1",
    "size": 6,
    "runeIdx": [
@@ -6872,7 +6918,7 @@
     "Death"
    ],
    "reward": {
-    "idx": 5090,
+    "idx": 5210,
     "id": "Metadata/Items/Currency/CurrencyArcaneFluxChaos",
     "name": "Void Flux"
    },
@@ -6883,7 +6929,7 @@
    "maxLevel": 100
   },
   {
-   "row": 262,
+   "row": 264,
    "id": "6SlotUncutSpiritGemLevel201",
    "size": 6,
    "runeIdx": [
@@ -6903,7 +6949,7 @@
     "Oath"
    ],
    "reward": {
-    "idx": 4943,
+    "idx": 5052,
     "id": "Metadata/Items/Gems/ReservationGemUncut20",
     "name": "Uncut Spirit Gem (Level 20)"
    },
@@ -6914,7 +6960,7 @@
    "maxLevel": 100
   },
   {
-   "row": 263,
+   "row": 265,
    "id": "6SlotUncutSkillGemLevel201",
    "size": 6,
    "runeIdx": [
@@ -6934,7 +6980,7 @@
     "Soul"
    ],
    "reward": {
-    "idx": 4921,
+    "idx": 5030,
     "id": "Metadata/Items/Gems/SkillGemUncut20",
     "name": "Uncut Skill Gem (Level 20)"
    },
@@ -6945,7 +6991,7 @@
    "maxLevel": 100
   },
   {
-   "row": 264,
+   "row": 266,
    "id": "6SlotDivineOrb3",
    "size": 6,
    "runeIdx": [
@@ -6976,7 +7022,7 @@
    "maxLevel": 100
   },
   {
-   "row": 265,
+   "row": 267,
    "id": "6SlotPerfectChaosOrb1",
    "size": 6,
    "runeIdx": [
@@ -7007,7 +7053,7 @@
    "maxLevel": 100
   },
   {
-   "row": 266,
+   "row": 268,
    "id": "6SlotSovereignAlloy1",
    "size": 6,
    "runeIdx": [
@@ -7027,7 +7073,7 @@
     "Oath"
    ],
    "reward": {
-    "idx": 5077,
+    "idx": 5197,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy9",
     "name": "Sovereign Alloy"
    },
@@ -7038,7 +7084,7 @@
    "maxLevel": 100
   },
   {
-   "row": 267,
+   "row": 269,
    "id": "6SlotOrbofChance2",
    "size": 6,
    "runeIdx": [
@@ -7069,7 +7115,7 @@
    "maxLevel": 100
   },
   {
-   "row": 268,
+   "row": 270,
    "id": "6SlotOrbofAnnulment1",
    "size": 6,
    "runeIdx": [
@@ -7100,7 +7146,7 @@
    "maxLevel": 100
   },
   {
-   "row": 269,
+   "row": 271,
    "id": "7SlotChaosOrb10",
    "size": 7,
    "runeIdx": [
@@ -7133,7 +7179,7 @@
    "maxLevel": 100
   },
   {
-   "row": 270,
+   "row": 272,
    "id": "7SlotAldursLogbook1",
    "size": 7,
    "runeIdx": [
@@ -7155,7 +7201,7 @@
     "Time"
    ],
    "reward": {
-    "idx": 1460,
+    "idx": 1471,
     "id": "Metadata/Items/Expedition/Expedition2LogbookSpecial",
     "name": "Aldur's Saga"
    },
@@ -7169,7 +7215,7 @@
    "maxLevel": 100
   },
   {
-   "row": 271,
+   "row": 273,
    "id": "7SlotOrbofAnnulment2",
    "size": 7,
    "runeIdx": [
@@ -7202,7 +7248,7 @@
    "maxLevel": 100
   },
   {
-   "row": 272,
+   "row": 274,
    "id": "7SlotCelestialAlloy1",
    "size": 7,
    "runeIdx": [
@@ -7224,7 +7270,7 @@
     "Cyclonic"
    ],
    "reward": {
-    "idx": 5078,
+    "idx": 5198,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy10",
     "name": "Celestial Alloy"
    },
@@ -7235,7 +7281,7 @@
    "maxLevel": 100
   },
   {
-   "row": 273,
+   "row": 275,
    "id": "7SlotKalguuranAlloy1",
    "size": 7,
    "runeIdx": [
@@ -7257,7 +7303,7 @@
     "Death"
    ],
    "reward": {
-    "idx": 5079,
+    "idx": 5199,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy11",
     "name": "Transcendent Alloy"
    },
@@ -7268,7 +7314,7 @@
    "maxLevel": 100
   },
   {
-   "row": 274,
+   "row": 276,
    "id": "7SlotBreathofAldur1",
    "size": 7,
    "runeIdx": [
@@ -7290,7 +7336,7 @@
     "Bond"
    ],
    "reward": {
-    "idx": 5118,
+    "idx": 5238,
     "id": "Metadata/Items/SoulCores/RuneConvertCold",
     "name": "Breath of Aldur"
    },
@@ -7301,7 +7347,7 @@
    "maxLevel": 100
   },
   {
-   "row": 275,
+   "row": 277,
    "id": "7SlotPassionofAldur1",
    "size": 7,
    "runeIdx": [
@@ -7323,7 +7369,7 @@
     "Earth"
    ],
    "reward": {
-    "idx": 5117,
+    "idx": 5237,
     "id": "Metadata/Items/SoulCores/RuneConvertFire",
     "name": "Passion of Aldur"
    },
@@ -7334,7 +7380,7 @@
    "maxLevel": 100
   },
   {
-   "row": 276,
+   "row": 278,
    "id": "7SlotIreofAldur1",
    "size": 7,
    "runeIdx": [
@@ -7356,7 +7402,7 @@
     "Celestial"
    ],
    "reward": {
-    "idx": 5119,
+    "idx": 5239,
     "id": "Metadata/Items/SoulCores/RuneConvertLightning",
     "name": "Ire of Aldur"
    },
@@ -7367,7 +7413,7 @@
    "maxLevel": 100
   },
   {
-   "row": 277,
+   "row": 279,
    "id": "7SlotAstridsCreativity1",
    "size": 7,
    "runeIdx": [
@@ -7389,7 +7435,7 @@
     "Death"
    ],
    "reward": {
-    "idx": 5158,
+    "idx": 5273,
     "id": "Metadata/Items/SoulCores/RuneWarpingAdditionalCraftedMod",
     "name": "Astrid's Creativity"
    },
@@ -7400,7 +7446,7 @@
    "maxLevel": 100
   },
   {
-   "row": 278,
+   "row": 280,
    "id": "7SlotBetrayalofAldur1",
    "size": 7,
    "runeIdx": [
@@ -7422,7 +7468,7 @@
     "Gasp"
    ],
    "reward": {
-    "idx": 5120,
+    "idx": 5240,
     "id": "Metadata/Items/SoulCores/RuneConvertChaos",
     "name": "Betrayal of Aldur"
    },
@@ -7433,7 +7479,7 @@
    "maxLevel": 100
   },
   {
-   "row": 279,
+   "row": 281,
    "id": "7SlotCadigansEpiphany1",
    "size": 7,
    "runeIdx": [
@@ -7455,7 +7501,7 @@
     "Bloodletting"
    ],
    "reward": {
-    "idx": 5157,
+    "idx": 5272,
     "id": "Metadata/Items/SoulCores/RuneWarpingCreateJewelSocket",
     "name": "Cadigan's Epiphany"
    },
@@ -7466,7 +7512,7 @@
    "maxLevel": 100
   },
   {
-   "row": 280,
+   "row": 282,
    "id": "8SlotAldurAlloy1",
    "size": 8,
    "runeIdx": [
@@ -7490,7 +7536,7 @@
     "Wisdom"
    ],
    "reward": {
-    "idx": 5080,
+    "idx": 5200,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy12",
     "name": "The Runebinder's Alloy"
    },
@@ -7501,7 +7547,7 @@
    "maxLevel": 100
   },
   {
-   "row": 281,
+   "row": 283,
    "id": "8SlotAncientAlloy1",
    "size": 8,
    "runeIdx": [
@@ -7525,7 +7571,7 @@
     "Wisdom"
    ],
    "reward": {
-    "idx": 5081,
+    "idx": 5201,
     "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy13",
     "name": "The Runefather's Alloy"
    },
@@ -7536,7 +7582,7 @@
    "maxLevel": 100
   },
   {
-   "row": 282,
+   "row": 284,
    "id": "8SlotVoranasCarnage1",
    "size": 8,
    "runeIdx": [
@@ -7560,7 +7606,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 5161,
+    "idx": 5276,
     "id": "Metadata/Items/SoulCores/RuneWarpingBerserkerInfluence",
     "name": "Vorana's Carnage"
    },
@@ -7571,7 +7617,7 @@
    "maxLevel": 100
   },
   {
-   "row": 283,
+   "row": 285,
    "id": "8SlotKatlasGloom1",
    "size": 8,
    "runeIdx": [
@@ -7595,7 +7641,7 @@
     "Celestial"
    ],
    "reward": {
-    "idx": 5164,
+    "idx": 5279,
     "id": "Metadata/Items/SoulCores/RuneWarpingDecayInfluence",
     "name": "Katla's Gloom"
    },
@@ -7606,7 +7652,7 @@
    "maxLevel": 100
   },
   {
-   "row": 284,
+   "row": 286,
    "id": "8SlotThrudsMight1",
    "size": 8,
    "runeIdx": [
@@ -7630,7 +7676,7 @@
     "Rebirth"
    ],
    "reward": {
-    "idx": 5162,
+    "idx": 5277,
     "id": "Metadata/Items/SoulCores/RuneWarpingDestructionInfluence",
     "name": "Thrud's Might"
    },
@@ -7641,7 +7687,7 @@
    "maxLevel": 100
   },
   {
-   "row": 285,
+   "row": 287,
    "id": "8SlotKolrsHunt1",
    "size": 8,
    "runeIdx": [
@@ -7665,7 +7711,7 @@
     "Moon"
    ],
    "reward": {
-    "idx": 5160,
+    "idx": 5275,
     "id": "Metadata/Items/SoulCores/RuneWarpingMarksmanInfluence",
     "name": "Kolr's Hunt"
    },
@@ -7676,7 +7722,7 @@
    "maxLevel": 100
   },
   {
-   "row": 286,
+   "row": 288,
    "id": "8SlotMedvedsTending1",
    "size": 8,
    "runeIdx": [
@@ -7700,7 +7746,7 @@
     "Adaptive"
    ],
    "reward": {
-    "idx": 5163,
+    "idx": 5278,
     "id": "Metadata/Items/SoulCores/RuneWarpingSoulInfluence",
     "name": "Medved's Tending"
    },
@@ -7711,7 +7757,7 @@
    "maxLevel": 100
   },
   {
-   "row": 287,
+   "row": 289,
    "id": "8SlotUhtredsSidereus1",
    "size": 8,
    "runeIdx": [
@@ -7735,7 +7781,7 @@
     "Cold"
    ],
    "reward": {
-    "idx": 5159,
+    "idx": 5274,
     "id": "Metadata/Items/SoulCores/RuneWarpingTimeInfluence",
     "name": "Uhtred's Sidereus"
    },
@@ -7746,7 +7792,7 @@
    "maxLevel": 100
   },
   {
-   "row": 288,
+   "row": 290,
    "id": "8SlotSerlesTriumph1",
    "size": 8,
    "runeIdx": [
@@ -7770,7 +7816,7 @@
     "Tidal"
    ],
    "reward": {
-    "idx": 5156,
+    "idx": 5271,
     "id": "Metadata/Items/SoulCores/RuneWarpingAdditionalSuffix",
     "name": "Serle's Triumph"
    },
@@ -7781,7 +7827,7 @@
    "maxLevel": 100
   },
   {
-   "row": 289,
+   "row": 291,
    "id": "8SlotPerfectOrbofAugmentation3",
    "size": 8,
    "runeIdx": [
@@ -7816,7 +7862,7 @@
    "maxLevel": 100
   },
   {
-   "row": 290,
+   "row": 292,
    "id": "8SlotPerfectOrbofTransmutation3",
    "size": 8,
    "runeIdx": [
@@ -7851,7 +7897,7 @@
    "maxLevel": 100
   },
   {
-   "row": 291,
+   "row": 293,
    "id": "8SlotPerfectRegalOrb3",
    "size": 8,
    "runeIdx": [
@@ -7886,7 +7932,7 @@
    "maxLevel": 100
   },
   {
-   "row": 292,
+   "row": 294,
    "id": "9SlotExtremelyRareUnique1",
    "size": 9,
    "runeIdx": [
@@ -7919,7 +7965,7 @@
    "maxLevel": 100
   },
   {
-   "row": 293,
+   "row": 295,
    "id": "9SlotOrbofChance3",
    "size": 9,
    "runeIdx": [
@@ -7956,7 +8002,7 @@
    "maxLevel": 100
   },
   {
-   "row": 294,
+   "row": 296,
    "id": "9SlotOrbofAnnulment3",
    "size": 9,
    "runeIdx": [
@@ -7993,7 +8039,7 @@
    "maxLevel": 100
   },
   {
-   "row": 295,
+   "row": 297,
    "id": "9SlotDivineOrb10",
    "size": 9,
    "runeIdx": [
@@ -8030,7 +8076,7 @@
    "maxLevel": 100
   },
   {
-   "row": 296,
+   "row": 298,
    "id": "9SlotPerfectExaltedOrb3",
    "size": 9,
    "runeIdx": [
@@ -8067,7 +8113,7 @@
    "maxLevel": 100
   },
   {
-   "row": 297,
+   "row": 299,
    "id": "9SlotPerfectChaosOrb3",
    "size": 9,
    "runeIdx": [
@@ -8104,7 +8150,7 @@
    "maxLevel": 100
   },
   {
-   "row": 298,
+   "row": 300,
    "id": "9SlotHinekorasLock1",
    "size": 9,
    "runeIdx": [
@@ -8141,7 +8187,7 @@
    "maxLevel": 100
   },
   {
-   "row": 299,
+   "row": 301,
    "id": "9SlotMirrorofKalandra1",
    "size": 9,
    "runeIdx": [
@@ -8178,7 +8224,7 @@
    "maxLevel": 100
   },
   {
-   "row": 300,
+   "row": 302,
    "id": "10SlotOlrothsBoon1",
    "size": 10,
    "runeIdx": [
@@ -8206,7 +8252,7 @@
     "Bond"
    ],
    "reward": {
-    "idx": 5229,
+    "idx": 5354,
     "id": "Metadata/Items/QuestItems/Gallows/Endgame/LogbookQuestRune1",
     "name": "Olroth's Boon"
    },
@@ -8217,7 +8263,7 @@
    "maxLevel": 100
   },
   {
-   "row": 301,
+   "row": 303,
    "id": "10SlotVoranasBoon1",
    "size": 10,
    "runeIdx": [
@@ -8245,7 +8291,7 @@
     "Bond"
    ],
    "reward": {
-    "idx": 5230,
+    "idx": 5355,
     "id": "Metadata/Items/QuestItems/Gallows/Endgame/LogbookQuestRune2",
     "name": "Vorana's Boon"
    },
@@ -8256,7 +8302,7 @@
    "maxLevel": 100
   },
   {
-   "row": 302,
+   "row": 304,
    "id": "10SlotUhtredsBoon1",
    "size": 10,
    "runeIdx": [
@@ -8284,7 +8330,7 @@
     "Bond"
    ],
    "reward": {
-    "idx": 5231,
+    "idx": 5356,
     "id": "Metadata/Items/QuestItems/Gallows/Endgame/LogbookQuestRune3",
     "name": "Uhtred's Boon"
    },
@@ -8295,7 +8341,7 @@
    "maxLevel": 100
   },
   {
-   "row": 303,
+   "row": 305,
    "id": "10SlotMedvedsBoon1",
    "size": 10,
    "runeIdx": [
@@ -8323,7 +8369,7 @@
     "Bond"
    ],
    "reward": {
-    "idx": 5232,
+    "idx": 5357,
     "id": "Metadata/Items/QuestItems/Gallows/Endgame/LogbookQuestRune4",
     "name": "Medved's Boon"
    },
@@ -8334,7 +8380,7 @@
    "maxLevel": 100
   },
   {
-   "row": 304,
+   "row": 306,
    "id": "10SlotOlrothsLegacyRune1",
    "size": 10,
    "runeIdx": [
@@ -8362,7 +8408,7 @@
     "Bond"
    ],
    "reward": {
-    "idx": 5165,
+    "idx": 5280,
     "id": "Metadata/Items/SoulCores/RuneWarpingOlrothsLegacy",
     "name": "Aldur's Legacy"
    },
@@ -8373,7 +8419,7 @@
    "maxLevel": 100
   },
   {
-   "row": 305,
+   "row": 307,
    "id": "8SlotCurrencyPerfectFlux1",
    "size": 8,
    "runeIdx": [
@@ -8397,7 +8443,7 @@
     "Lightning"
    ],
    "reward": {
-    "idx": 5155,
+    "idx": 5270,
     "id": "Metadata/Items/Currency/CurrencyUpgradeInherentTo20",
     "name": "Perfect Flux"
    },
@@ -8408,7 +8454,7 @@
    "maxLevel": 100
   },
   {
-   "row": 306,
+   "row": 308,
    "id": "3SlotLevel5Flux1",
    "size": 3,
    "runeIdx": [
@@ -8422,7 +8468,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4948,
+    "idx": 5057,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel5",
     "name": "Thaumaturgic Flux (Level 5)"
    },
@@ -8433,7 +8479,7 @@
    "maxLevel": 18
   },
   {
-   "row": 307,
+   "row": 309,
    "id": "3SlotLevel6Flux1",
    "size": 3,
    "runeIdx": [
@@ -8447,7 +8493,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4949,
+    "idx": 5058,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel6",
     "name": "Thaumaturgic Flux (Level 6)"
    },
@@ -8458,7 +8504,7 @@
    "maxLevel": 22
   },
   {
-   "row": 308,
+   "row": 310,
    "id": "3SlotLevel7Flux1",
    "size": 3,
    "runeIdx": [
@@ -8472,7 +8518,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4950,
+    "idx": 5059,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel7",
     "name": "Thaumaturgic Flux (Level 7)"
    },
@@ -8483,7 +8529,7 @@
    "maxLevel": 26
   },
   {
-   "row": 309,
+   "row": 311,
    "id": "3SlotLevel8Flux1",
    "size": 3,
    "runeIdx": [
@@ -8497,7 +8543,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4951,
+    "idx": 5060,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel8",
     "name": "Thaumaturgic Flux (Level 8)"
    },
@@ -8508,7 +8554,7 @@
    "maxLevel": 31
   },
   {
-   "row": 310,
+   "row": 312,
    "id": "3SlotLevel9Flux1",
    "size": 3,
    "runeIdx": [
@@ -8522,7 +8568,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4952,
+    "idx": 5061,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel9",
     "name": "Thaumaturgic Flux (Level 9)"
    },
@@ -8533,7 +8579,7 @@
    "maxLevel": 36
   },
   {
-   "row": 311,
+   "row": 313,
    "id": "3SlotLevel10Flux1",
    "size": 3,
    "runeIdx": [
@@ -8547,7 +8593,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4953,
+    "idx": 5062,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel10",
     "name": "Thaumaturgic Flux (Level 10)"
    },
@@ -8558,7 +8604,7 @@
    "maxLevel": 41
   },
   {
-   "row": 312,
+   "row": 314,
    "id": "3SlotLevel11Flux1",
    "size": 3,
    "runeIdx": [
@@ -8572,7 +8618,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4954,
+    "idx": 5063,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel11",
     "name": "Thaumaturgic Flux (Level 11)"
    },
@@ -8583,7 +8629,7 @@
    "maxLevel": 46
   },
   {
-   "row": 313,
+   "row": 315,
    "id": "3SlotLevel12Flux1",
    "size": 3,
    "runeIdx": [
@@ -8597,7 +8643,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4955,
+    "idx": 5064,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel12",
     "name": "Thaumaturgic Flux (Level 12)"
    },
@@ -8608,7 +8654,7 @@
    "maxLevel": 52
   },
   {
-   "row": 314,
+   "row": 316,
    "id": "3SlotLevel13Flux1",
    "size": 3,
    "runeIdx": [
@@ -8622,7 +8668,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4956,
+    "idx": 5065,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel13",
     "name": "Thaumaturgic Flux (Level 13)"
    },
@@ -8633,7 +8679,7 @@
    "maxLevel": 58
   },
   {
-   "row": 315,
+   "row": 317,
    "id": "3SlotLevel14Flux1",
    "size": 3,
    "runeIdx": [
@@ -8647,7 +8693,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4957,
+    "idx": 5066,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel14",
     "name": "Thaumaturgic Flux (Level 14)"
    },
@@ -8658,7 +8704,7 @@
    "maxLevel": 61
   },
   {
-   "row": 316,
+   "row": 318,
    "id": "3SlotLevel15Flux1",
    "size": 3,
    "runeIdx": [
@@ -8672,7 +8718,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4958,
+    "idx": 5067,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel15",
     "name": "Thaumaturgic Flux (Level 15)"
    },
@@ -8683,7 +8729,7 @@
    "maxLevel": 65
   },
   {
-   "row": 317,
+   "row": 319,
    "id": "3SlotLevel16Flux1",
    "size": 3,
    "runeIdx": [
@@ -8697,7 +8743,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4959,
+    "idx": 5068,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel16",
     "name": "Thaumaturgic Flux (Level 16)"
    },
@@ -8708,7 +8754,7 @@
    "maxLevel": 70
   },
   {
-   "row": 318,
+   "row": 320,
    "id": "3SlotLevel17Flux1",
    "size": 3,
    "runeIdx": [
@@ -8722,7 +8768,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4960,
+    "idx": 5069,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel17",
     "name": "Thaumaturgic Flux (Level 17)"
    },
@@ -8733,7 +8779,7 @@
    "maxLevel": 76
   },
   {
-   "row": 319,
+   "row": 321,
    "id": "3SlotLevel18Flux1",
    "size": 3,
    "runeIdx": [
@@ -8747,7 +8793,7 @@
     "Stone"
    ],
    "reward": {
-    "idx": 4961,
+    "idx": 5070,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel18",
     "name": "Thaumaturgic Flux (Level 18)"
    },
@@ -8758,7 +8804,7 @@
    "maxLevel": 100
   },
   {
-   "row": 320,
+   "row": 322,
    "id": "5SlotLevel19Flux1",
    "size": 5,
    "runeIdx": [
@@ -8776,7 +8822,7 @@
     "Arcane"
    ],
    "reward": {
-    "idx": 4962,
+    "idx": 5071,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel19",
     "name": "Thaumaturgic Flux (Level 19)"
    },
@@ -8787,7 +8833,7 @@
    "maxLevel": 100
   },
   {
-   "row": 321,
+   "row": 323,
    "id": "6SlotLevel20Flux1",
    "size": 6,
    "runeIdx": [
@@ -8807,7 +8853,7 @@
     "Oath"
    ],
    "reward": {
-    "idx": 4963,
+    "idx": 5072,
     "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel20",
     "name": "Thaumaturgic Flux (Level 20)"
    },

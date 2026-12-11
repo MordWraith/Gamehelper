@@ -129,10 +129,10 @@ namespace Atlas
         // Status byte at B+0x2CF (right after BiomeId), bits found via --status-scan:
         // 0.5.5: 0x2CF -> 0x2BF. The stale slot sits inside the `*(u64*)(node+0x32E) = -1` the widget
         // ctor writes, so it read 0xFF -- every node "completed and accessible".
-        private const int StatusByteOffset = 0x2CF;      // 2026-11-07 patch: +0x10 (0x2BF -> 0x2CF), verified live
-        private const int GridOffset = 0x320;         // node-relative (2026-11-07: 0x310 -> 0x320; 0.5.5 had moved it 0x320 -> 0x310)
-        private const int BiomeIdOffset = 0x2CE;      // B-relative (2026-11-07: 0x2BE -> 0x2CE; 0.5.5 had moved it 0x2CE -> 0x2BE)
-        private const int MapRowPtrOffset = 0x290;    // B-relative (0.5.5; was 0x2A0)
+        private const int StatusByteOffset = 0x2F7;      // 1.0: B+0x2F7 (node+0x357)      // 2026-11-07 patch: +0x10 (0x2BF -> 0x2CF), verified live
+        private const int GridOffset = 0x348;         // 1.0: 0x320 -> 0x348         // node-relative (2026-11-07: 0x310 -> 0x320; 0.5.5 had moved it 0x320 -> 0x310)
+        private const int BiomeIdOffset = 0x2F6;      // 1.0: B+0x2F6 (node+0x356)      // B-relative (2026-11-07: 0x2BE -> 0x2CE; 0.5.5 had moved it 0x2CE -> 0x2BE)
+        private const int MapRowPtrOffset = 0x2B0;    // 1.0: B+0x2B0 (node+0x310)    // B-relative (0.5.5; was 0x2A0)
         private const byte AccessibleBit = 0x01;      // bit 0 = unlocked / accessible (also set on completed)
         private const byte CompletedBit = 0x02;       // bit 1 = completed at least once
 

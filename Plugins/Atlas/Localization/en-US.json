@@ -103,5 +103,16 @@
   "atlas.show_connections": "Show node connections",
   "atlas.show_connections_hint": "Draw the atlas connection graph — a faint line along every edge between adjacent map nodes, beneath the labels and routes.",
   "atlas.connection_color": "Connection Color",
-  "atlas.connection_thickness": "Connection Thickness"
+  "atlas.connection_thickness": "Connection Thickness",
+  "atlas.hideouts": "Player hideouts",
+  "atlas.show_hideout_window": "Show hideout rewards window",
+  "atlas.show_hideout_window_hint": "Lists other players' hideouts on the loaded atlas area grouped by reward, with distance in maps. Click a hideout to draw a route to it. Only hideouts the client has streamed in are known.",
+  "atlas.show_hideout_labels": "Show reward labels on hideouts",
+  "atlas.hideout_title": "Hideout rewards",
+  "atlas.hideout_filter": "filter reward / owner…",
+  "atlas.hideout_clear_route": "Clear route",
+  "atlas.hideout_count": "{0} hideouts in the loaded atlas area",
+  "atlas.hideout_col_reward": "Reward",
+  "atlas.hideout_col_count": "Hideouts",
+  "atlas.hideout_col_away": "Maps away"
 }
