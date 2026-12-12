@@ -35,7 +35,7 @@ if (Test-Path $overridePath) {
     } catch {}
 }
 
-$coreDirs = @("GameHelper", "GameOffsets")
+$coreDirs = @("GameHelper", "GameOffsets", "ThirdParty")
 if ($Mode -eq "CoreOnly" -or $Mode -eq "Plugins" -or $Mode -eq "AllGordinPlugins") {
     foreach ($dir in $coreDirs) {
         Invoke-RobocopyMirror -Source (Join-Path $upstream $dir) -Destination (Join-Path $TargetRoot $dir)
