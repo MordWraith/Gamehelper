@@ -1,6 +1,13 @@
 ﻿{
     "releases":  [
                      {
+                         "version":  "1.5.12",
+                         "published":  "2026-12-11T20:22:34.5075416Z",
+                         "changelog":  [
+                                           "Version 1.5.12 release || Version 1.5.12 Release"
+                                       ]
+                     },
+                     {
                          "version":  "1.5.11",
                          "published":  "2026-11-14T18:52:06.8471814Z",
                          "changelog":  [

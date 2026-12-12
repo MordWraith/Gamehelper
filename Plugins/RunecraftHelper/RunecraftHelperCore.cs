@@ -102,7 +102,9 @@ namespace RunecraftHelper
         // derived TEXT element, which lost another 0x18 of its own, so the base's delta alone lands short.
         // Measured, not shifted: the wstring header at kid[0]+0x360 reads "1x Aldur's Legacy" live, and the
         // MSVC layout confirms it (buffer/ptr at +0x00, size at +0x10 = 17, capacity at +0x18 = 23).
-        private const int NameWStringOffset = 0x360;
+        // 1.0: -0x8 (0x360 -> 0x358), measured live: kid[0]+0x358 = ptr to "1x Aldur's Legacy",
+        // size 0x11 at +0x368, capacity 0x17 at +0x370. The duplicate at +0x490 did not move.
+        private const int NameWStringOffset = 0x358;
         private const int UiElementChildrenOffset = 0x10;
 
         // Local co-op panel hunt (see ResolvePanel): how deep under LeftPanel/RightPanel to look,

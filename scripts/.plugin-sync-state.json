@@ -9,7 +9,7 @@
     "PlayerBuffBar":  "58d2d97a2eb9636d992cd6bdf5841331218f3d2b",
     "Atlas":  "c3cfa089f1b35313eed6a56a9d4c54594269130d",
     "LootTracker":  "888d8de32b13a1fce869b100cdde06848642fdda",
-    "RunecraftHelper":  "468f29a948bc6026ec02723e7f07a851a99681a3",
     "SekhemaHelper":  "449c9b521f27bf1e771d2cf16ee0cc9a7b6b7719",
-    "StashUtility":  "ee632ba9601b3dfb12970340d8c1fff3698b5ac0"
+    "StashUtility":  "ee632ba9601b3dfb12970340d8c1fff3698b5ac0",
+    "RunecraftHelper":  "96c34491340555ba0a97a19bf77a90ea79f8eabb"
 }
