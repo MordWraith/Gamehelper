@@ -183,6 +183,13 @@ namespace RitualHelper
                 return;
             }
 
+            // A saved league that does not exist (typo, ended league) would yield no prices.
+            if (!leagues.Any(l => string.Equals(l, this.Settings.League, StringComparison.OrdinalIgnoreCase)))
+            {
+                this.Settings.League = string.IsNullOrEmpty(LeagueProvider.CurrentLeague) ? leagues[0] : LeagueProvider.CurrentLeague;
+                this.ApplyPriceSettings();
+            }
+
             if (this.selectedLeagueIndex < 0 || this.selectedLeagueIndex >= leagues.Count ||
                 !string.Equals(leagues[this.selectedLeagueIndex], this.Settings.League, StringComparison.OrdinalIgnoreCase))
             {
@@ -202,10 +209,11 @@ namespace RitualHelper
             {
                 for (var i = 0; i < leagues.Count; i++)
                 {
-                    if (ImGui.Selectable(leagues[i], i == this.selectedLeagueIndex))
+                    if (ImGui.Selectable(leagues[i], i == this.selectedLeagueIndex) && i != this.selectedLeagueIndex)
                     {
                         this.selectedLeagueIndex = i;
                         this.Settings.League = leagues[i];
+                        this.ApplyPriceSettings();
                     }
                 }
 
@@ -231,12 +239,17 @@ namespace RitualHelper
 
             if (this.Settings.PriceSource != previousSource)
             {
-                PoeNinjaPriceFetcher.Configure(
-                    this.Settings.PriceSource,
-                    this.Settings.League ?? string.Empty,
-                    this.Settings.RefreshIntervalMin);
-                PoeNinjaPriceFetcher.ForceRefresh(this.DllDirectory, ignoreCooldown: true);
+                this.ApplyPriceSettings();
             }
+        }
+
+        private void ApplyPriceSettings()
+        {
+            PoeNinjaPriceFetcher.Configure(
+                this.Settings.PriceSource,
+                this.Settings.League ?? string.Empty,
+                this.Settings.RefreshIntervalMin);
+            PoeNinjaPriceFetcher.ForceRefresh(this.DllDirectory, ignoreCooldown: true);
         }
 
         private void NormalizePriceSourceSetting()

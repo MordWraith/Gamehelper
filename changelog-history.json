@@ -1,6 +1,13 @@
 ﻿{
     "releases":  [
                      {
+                         "version":  "1.5.15",
+                         "published":  "2026-12-13T11:13:02.8625156Z",
+                         "changelog":  [
+                                           "Hiveblood / Ritualhelper update"
+                                       ]
+                     },
+                     {
                          "version":  "1.5.14",
                          "published":  "2026-12-13T03:56:38.5780174Z",
                          "changelog":  [

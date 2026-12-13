@@ -20,6 +20,7 @@ namespace RitualHelper
         private static readonly List<string> leagues = new();
         private static bool isLoading;
         private static bool hasLoaded;
+        private static string currentLeague = string.Empty;
 
         public static IReadOnlyList<string> Leagues
         {
@@ -27,6 +28,9 @@ namespace RitualHelper
         }
 
         public static bool IsLoading => isLoading;
+
+        /// <summary>Current softcore challenge league as reported by poe2scout (empty until loaded).</summary>
+        public static string CurrentLeague => currentLeague;
 
         public static void EnsureLoaded()
         {
@@ -55,25 +59,35 @@ namespace RitualHelper
         private static async Task LoadAsync()
         {
             var fetched = new List<string>();
+            var current = new List<string>();
             try
             {
-                var json = await Http.GetStringAsync("https://poe2scout.com/api/poe2/Leagues").ConfigureAwait(false);
-                var root = JObject.Parse(json);
-                var arr = root["value"] as JArray ?? root["Value"] as JArray;
+                var json = await Http.GetStringAsync("https://api.poe2scout.com/poe2/Leagues").ConfigureAwait(false);
+                var root = JToken.Parse(json);
+                var arr = root as JArray ?? root["value"] as JArray ?? root["Value"] as JArray;
                 if (arr != null)
                 {
                     foreach (var league in arr)
                     {
                         var name = league["Value"]?.ToString();
-                        if (!string.IsNullOrWhiteSpace(name))
+                        if (string.IsNullOrWhiteSpace(name))
+                            continue;
+
+                        if (league["IsCurrent"]?.Value<bool?>() == true)
+                            current.Add(name);
+                        else
                             fetched.Add(name);
                     }
                 }
             }
             catch { }
 
+            // Current leagues go to the top of the dropdown.
+            fetched.InsertRange(0, current);
+
             lock (Gate)
             {
+                currentLeague = current.Find(n => !n.StartsWith("HC ", StringComparison.OrdinalIgnoreCase)) ?? string.Empty;
                 leagues.Clear();
                 if (fetched.Count > 0)
                     leagues.AddRange(fetched);

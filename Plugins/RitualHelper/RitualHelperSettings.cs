@@ -16,7 +16,7 @@ namespace RitualHelper
         public int PriceSource = PoeNinjaPriceFetcher.SourcePoe2Scout;
 
         /// <summary>PoE2 league name for price lookups.</summary>
-        public string League = "Runes of Aldur";
+        public string League = "Conquerors of Wraeclast";
 
         /// <summary>Automatic price refresh interval in minutes.</summary>
         public int RefreshIntervalMin = 5;
