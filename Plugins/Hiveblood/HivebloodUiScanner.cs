@@ -3,14 +3,13 @@ namespace Hiveblood
     using System;
     using System.Collections.Generic;
     using System.Runtime.InteropServices;
-    using System.Text;
     using System.Text.RegularExpressions;
+    using GameHelper.RemoteObjects.UiElement;
 
     internal sealed class HivebloodUiScanner
     {
         private const int UiElementChildrenOffset = 0x10;
-        private const int UiElementFlagsOffset = 0x180;
-        private const int NameWStringOffset = 0x390;
+        private const int UiElementFlagsOffset = 0x168; // matches core UiElementBaseOffset.Flags
         private const uint IsVisibleMask = 0x800;
         private const int MaxNodesPerScan = 6000;
         private const int MaxDepth = 22;
@@ -32,8 +31,6 @@ namespace Hiveblood
         private readonly byte[] ptrBuf = new byte[8];
         private readonly byte[] flagsBuf = new byte[4];
         private readonly byte[] vectorBuf = new byte[16];
-        private readonly byte[] wstringHeaderBuf = new byte[0x20];
-        private byte[] wstringDataBuf = new byte[512];
 
         private IntPtr processHandle = IntPtr.Zero;
         private int handlePid;
@@ -137,7 +134,7 @@ namespace Hiveblood
         private IEnumerable<string> ReadCandidateTexts(IntPtr addr)
         {
             this.textPartsScratch.Clear();
-            var direct = this.ReadStdWString(addr + NameWStringOffset);
+            var direct = UiElementBase.ReadLabelText(addr);
             if (!string.IsNullOrWhiteSpace(direct))
             {
                 yield return direct;
@@ -158,7 +155,7 @@ namespace Hiveblood
                     continue;
                 }
 
-                var childText = this.ReadStdWString(child + NameWStringOffset);
+                var childText = UiElementBase.ReadLabelText(child);
                 if (string.IsNullOrWhiteSpace(childText))
                 {
                     continue;
@@ -274,51 +271,6 @@ namespace Hiveblood
             }
 
             return true;
-        }
-
-        private string ReadStdWString(IntPtr addr)
-        {
-            if (!ReadProcessMemory(this.processHandle, addr, this.wstringHeaderBuf, (uint)this.wstringHeaderBuf.Length, out _))
-            {
-                return string.Empty;
-            }
-
-            int len = BitConverter.ToInt32(this.wstringHeaderBuf, 0x10);
-            if (len <= 0 || len > 256)
-            {
-                return string.Empty;
-            }
-
-            int cap = BitConverter.ToInt32(this.wstringHeaderBuf, 0x18);
-            if (cap < len)
-            {
-                return string.Empty;
-            }
-
-            if (cap < 8)
-            {
-                int byteLen = Math.Min(len * 2, 16);
-                return Encoding.Unicode.GetString(this.wstringHeaderBuf, 0, byteLen);
-            }
-
-            long ptr = BitConverter.ToInt64(this.wstringHeaderBuf, 0);
-            if (ptr < 0x10000 || ptr > 0x7FFFFFFFFFFF)
-            {
-                return string.Empty;
-            }
-
-            int outLen = len * 2;
-            if (this.wstringDataBuf.Length < outLen)
-            {
-                this.wstringDataBuf = new byte[outLen];
-            }
-
-            if (!ReadProcessMemory(this.processHandle, (IntPtr)ptr, this.wstringDataBuf, (uint)outLen, out _))
-            {
-                return string.Empty;
-            }
-
-            return Encoding.Unicode.GetString(this.wstringDataBuf, 0, outLen);
         }
 
         private const uint ProcessVmRead = 0x0010;

@@ -1,6 +1,13 @@
 ﻿{
     "releases":  [
                      {
+                         "version":  "1.5.14",
+                         "published":  "2026-12-13T03:56:38.5780174Z",
+                         "changelog":  [
+                                           "THX to Gordin / YokkenUA and all the others :)"
+                                       ]
+                     },
+                     {
                          "version":  "1.5.13",
                          "published":  "2026-12-12T10:04:23.1939759Z",
                          "changelog":  [
