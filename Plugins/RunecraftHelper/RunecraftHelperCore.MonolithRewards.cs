@@ -403,7 +403,7 @@ namespace RunecraftHelper
                     else
                     {
                         // Same tint as the rewards-window header (shared helper); untinted → white.
-                        var t = $"{head}{v.Best:F0} ex";
+                        var t = head + this.FormatPriceShort(v.Best);
                         parts.Add((t, this.MonolithValueColor(v.Best, maxBest, out _),
                                    ImGui.CalcTextSize(t).X * k));
                         if (runeMode == MapRuneMode.Append)
@@ -520,11 +520,11 @@ namespace RunecraftHelper
                     string panelMark = v.PanelOpen ? "▶ " : string.Empty;
                     if (v.IsRerolled && v.Candidates.Count > 0)
                         // Sealed: recipe locked — show the one reward + its value, not "best of N".
-                        hdr = $"{panelMark}[locked] {v.Candidates[0].Reward}  ·  {v.Distance:F0}  ·  {best:F0} ex###m{v.EntityId}";
+                        hdr = $"{panelMark}[locked] {v.Candidates[0].Reward}  ·  {v.Distance:F0}  ·  {this.FormatPriceShort(best)}###m{v.EntityId}";
                     else if (v.IsUnique)
-                        hdr = $"{panelMark}Unique Monolith  ·  {v.HoleCount} holes  ·  {v.Distance:F0}  ·  best {best:F0} ex###m{v.EntityId}";
+                        hdr = $"{panelMark}Unique Monolith  ·  {v.HoleCount} holes  ·  {v.Distance:F0}  ·  best {this.FormatPriceShort(best)}###m{v.EntityId}";
                     else if (v.AnchorIdx >= 0)
-                        hdr = $"{panelMark}{v.AnchorName}  ·  hole {v.AnchorPos + 1}/{v.HoleCount}  ·  {v.Distance:F0}  ·  best {best:F0} ex###m{v.EntityId}";
+                        hdr = $"{panelMark}{v.AnchorName}  ·  hole {v.AnchorPos + 1}/{v.HoleCount}  ·  {v.Distance:F0}  ·  best {this.FormatPriceShort(best)}###m{v.EntityId}";
                     else
                         hdr = $"{panelMark}(anchor ?)  ·  {v.HoleCount} holes  ·  {v.Distance:F0}###m{v.EntityId}";
 
@@ -550,8 +550,8 @@ namespace RunecraftHelper
                     {
                         ImGui.TableSetupColumn("Reward", ImGuiTableColumnFlags.WidthStretch);
                         ImGui.TableSetupColumn("x", ImGuiTableColumnFlags.WidthFixed, 26f);
-                        ImGui.TableSetupColumn("Unit", ImGuiTableColumnFlags.WidthFixed, 58f);
-                        ImGui.TableSetupColumn("Total", ImGuiTableColumnFlags.WidthFixed, 62f);
+                        ImGui.TableSetupColumn("Unit, " + this.DisplayCurrencySuffix(), ImGuiTableColumnFlags.WidthFixed, 58f);
+                        ImGui.TableSetupColumn("Total, " + this.DisplayCurrencySuffix(), ImGuiTableColumnFlags.WidthFixed, 62f);
                         ImGui.TableHeadersRow();
 
                         int shown = 0;
@@ -568,17 +568,17 @@ namespace RunecraftHelper
                             ImGui.TableSetColumnIndex(1);
                             ImGui.Text(c.Count.ToString());
                             ImGui.TableSetColumnIndex(2);
-                            ImGui.Text(c.Priced ? c.UnitEx.ToString("F0") : "—");
+                            ImGui.Text(c.Priced ? this.FormatAmountShort(c.UnitEx) : "—");
                             ImGui.TableSetColumnIndex(3);
                             if (c.Priced && colorize)
                             {
                                 ImGui.PushStyleColor(ImGuiCol.Text, this.PickColor(total, median));
-                                ImGui.Text(total.ToString("F0"));
+                                ImGui.Text(this.FormatAmountShort(total));
                                 ImGui.PopStyleColor();
                             }
                             else
                             {
-                                ImGui.Text(c.Priced ? total.ToString("F0") : "—");
+                                ImGui.Text(c.Priced ? this.FormatAmountShort(total) : "—");
                             }
                             shown++;
                         }

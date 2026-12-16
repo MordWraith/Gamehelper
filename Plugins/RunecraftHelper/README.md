@@ -81,6 +81,7 @@ This plugin is meant to live inside a GH source tree, because it references
 | **Refresh interval (min)** | `60` | How long cached prices stay valid before a re-fetch (5–60). |
 | **Color mode** | `Relative` | Price-text tint: `Off` / `Relative` (vs. on-screen median) / `Absolute` (fixed Exalted thresholds). |
 | **Price X offset** | `0` | Horizontal nudge (px) of the price text; clears long names / letterbox bars (−400…+400). |
+| **Price currency** | `Exalted Orb` | Currency prices are shown in: Exalted (`ex`), Chaos (`c`) or Divine (`div`), converted with poe.ninja's current rates. Thresholds stay in Exalted. |
 | **Show debug list window** | `on` | Per-row table: count · metaId · dds-art · price · poe.ninja name. |
 
 The settings panel also shows the price-cache status (last sync, items cached, Divine→Exalted rate)

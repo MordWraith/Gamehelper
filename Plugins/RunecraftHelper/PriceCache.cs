@@ -24,7 +24,10 @@ namespace RunecraftHelper
     public sealed class PriceCache
     {
         private static readonly string[] OverviewTypes =
-            { "Currency", "UncutGems", "Runes", "Idols", "Verisium", "Expedition" };
+            { "Currency", "UncutGems", "Runes", "Idols", "Verisium", "Expedition",
+              // 1.0: the Expedition Sagas (Olroth's/Vorana's/Uhtred's/Medved's — Logbook recipe
+              // rewards) are listed under the Ritual (omens) overview, not Expedition.
+              "Ritual" };
 
         private static readonly HttpClient http = CreateHttpClient();
 
@@ -41,7 +44,7 @@ namespace RunecraftHelper
         // measured when this was written, and on 2026-09-13 the same league answered primary="divine",
         // rates={exalted:312.5, chaos:9.28} on all six types. So neither branch is the "normal" one and a
         // base read once must never be cached as a constant -- which is why Per() resolves it per response.
-        private static void ReadRates(JObject parsed, out double baseToEx, out double divToEx)
+        private static void ReadRates(JObject parsed, out double baseToEx, out double divToEx, out double chaosToEx)
         {
             var core = parsed["core"];
             var rates = core?["rates"];
@@ -55,6 +58,8 @@ namespace RunecraftHelper
             baseToEx = Per("exalted");
             var divPerBase = Per("divine");
             divToEx = divPerBase > 0 ? baseToEx / divPerBase : 0;
+            var chaosPerBase = Per("chaos");
+            chaosToEx = chaosPerBase > 0 ? baseToEx / chaosPerBase : 0;
         }
 
 
@@ -78,6 +83,9 @@ namespace RunecraftHelper
         public DateTime LastSyncUtc { get; private set; } = DateTime.MinValue;
         public string LastError { get; private set; } = string.Empty;
         public double DivineToExaltedRate { get; private set; }
+
+        // Price of one Chaos Orb in Exalted (from core.rates.chaos). 0 = unknown (pre-chaos cache file).
+        public double ChaosToExaltedRate { get; private set; }
 
         public int PriceCount
         {
@@ -157,6 +165,7 @@ namespace RunecraftHelper
                         ? new Dictionary<string, string>(dto.ArtNames, StringComparer.Ordinal)
                         : new Dictionary<string, string>(StringComparer.Ordinal);
                     this.DivineToExaltedRate = dto.DivineToExaltedRate;
+                    this.ChaosToExaltedRate = dto.ChaosToExaltedRate;
                     this.LastSyncUtc = dto.LastSyncUtc;
                     this.Status = PriceSyncStatus.Ready;
                 }
@@ -194,6 +203,7 @@ namespace RunecraftHelper
                 var aggregatedArt = new Dictionary<string, double>(StringComparer.Ordinal);
                 var aggregatedArtNames = new Dictionary<string, string>(StringComparer.Ordinal);
                 double divToEx = 0;
+                double chaosToEx = 0;
 
                 // The API expects the economyLeagues `name` verbatim ("Runes of Aldur"), NOT the web
                 // slug ("runesofaldur") — the slug yields 200 with an empty body.
@@ -222,8 +232,9 @@ namespace RunecraftHelper
                         var parsed = JObject.Parse(json);
                         typesOk++;
                         rowsTotal += (parsed["lines"] as JArray)?.Count ?? 0;
-                        ReadRates(parsed, out var localRate, out var localDivToEx);
+                        ReadRates(parsed, out var localRate, out var localDivToEx, out var localChaosToEx);
                         if (localDivToEx > 0) divToEx = localDivToEx;
+                        if (localChaosToEx > 0) chaosToEx = localChaosToEx;
 
                         var nameById = new Dictionary<string, string>(StringComparer.Ordinal);
                         // {ninjaId → composite key (art-id + grade suffix when grade>1)}. The composite
@@ -338,6 +349,7 @@ namespace RunecraftHelper
                     this.pricesByArt = aggregatedArt;
                     this.namesByArt = aggregatedArtNames;
                     this.DivineToExaltedRate = divToEx;
+                    this.ChaosToExaltedRate = chaosToEx;
                     this.LastSyncUtc = DateTime.UtcNow;
                     this.Status = PriceSyncStatus.Ready;
                     this.LastError = failedTypes.Count == 0
@@ -350,6 +362,7 @@ namespace RunecraftHelper
                     League = leagueName,
                     LastSyncUtc = this.LastSyncUtc,
                     DivineToExaltedRate = divToEx,
+                    ChaosToExaltedRate = chaosToEx,
                     Prices = aggregated,
                     ArtPrices = aggregatedArt,
                     ArtNames = aggregatedArtNames,
@@ -431,6 +444,7 @@ namespace RunecraftHelper
         {
             public DateTime LastSyncUtc { get; set; }
             public double DivineToExaltedRate { get; set; }
+            public double ChaosToExaltedRate { get; set; }
             // League this snapshot was fetched for (poe.ninja API `name`). Empty in files written by
             // a pre-2026-09 build → treated as "unknown league" and rejected on load.
             public string League { get; set; } = string.Empty;

@@ -370,6 +370,16 @@ namespace RunecraftHelper
 
                     ImGui.SliderFloat(this.L("mono.price_x", "Price X offset"), ref this.Settings.OverlayXOffset, -400f, 400f, "%.0f px");
 
+                    int currency = (int)this.Settings.DisplayCurrency;
+                    string currencyItems = this.L("mono.currency_exalted", "Exalted Orb") + "\0" +
+                                           this.L("mono.currency_chaos", "Chaos Orb") + "\0" +
+                                           this.L("mono.currency_divine", "Divine Orb") + "\0";
+                    if (ImGui.Combo(this.L("mono.price_currency", "Price currency"), ref currency, currencyItems))
+                        this.Settings.DisplayCurrency = (PriceCurrency)currency;
+                    if (this.Settings.DisplayCurrency != PriceCurrency.Exalted && this.ExaltedPerDisplayUnit() <= 0)
+                        ImGui.TextDisabled(this.L("mono.currency_no_rate",
+                            "No poe.ninja rate for this currency yet: prices stay in Exalted until the next price refresh."));
+
                     ImGui.SliderFloat(this.L("mono.hide_under", "Hide rewards under (ex)"), ref this.Settings.MonolithRewardsMinExalted, 0f, 50f, "%.0f ex");
 
                     ImGui.InputFloat(this.L("mono.highlight_threshold", "Highlight threshold (ex)"), ref this.Settings.MonolithHighlightThreshold, 1f, 10f, "%.0f");
@@ -1325,7 +1335,7 @@ namespace RunecraftHelper
                 // Scale the text to the row height so it reads at any UI scale.
                 float fontPx = Math.Clamp(row.Size.Y * 0.5f, 12f, 40f);
                 float k = fontPx / ambient;
-                string text = row.Priced ? FormatExalted(row.Total) : string.Empty;
+                string text = row.Priced ? this.FormatPrice(row.Total) : string.Empty;
 
                 // An unpriced row occupies no width at the price anchor, so the rune plate below slides into
                 // the place the price box would have held -- the row's right end, where the eye already is.
@@ -1523,14 +1533,17 @@ namespace RunecraftHelper
                 return false;
             }
 
-            if (UiElementBaseFuncs.ShouldModifyPos(el.Flags))
+            bool modifyPos = UiElementBaseFuncs.ShouldModifyPos(el.Flags);
+            if (modifyPos)
                 parentPos += new Vector2(parent.PositionModifier.X, parent.PositionModifier.Y);
 
             // Scroll: the recipes list is a fixed-size mask (the resolved viewport) whose content child
-            // is translated by a scroll offset at +0x120 — NOT by RelativePosition/PositionModifier
-            // (verified live, docs/re-findings.md §3). Add it ONLY for the viewport's direct content
-            // child; without it every row sits at its unscrolled position and prices freeze on scroll.
-            if (el.ParentPtr == this.resolvedViewport)
+            // is translated by the viewport's scroll offset — which IS its PositionModifier (+0x108).
+            // 1.0: the content child carries flag bit 0x400, so the line above already applied it;
+            // adding viewportScrollOffset again DOUBLED the scroll and slid prices onto the wrong rows
+            // (live: content flags 0x542EF1, scroll -2198 unscaled = GH's single-applied position).
+            // Fall back to the explicit add only when the flag is absent (older builds).
+            if (el.ParentPtr == this.resolvedViewport && !modifyPos)
                 parentPos += this.viewportScrollOffset;
 
             if (parent.ScaleIndex == el.ScaleIndex &&
@@ -1813,17 +1826,65 @@ namespace RunecraftHelper
             return int.TryParse(metaId.AsSpan(i), out var n) ? n : -1;
         }
 
-        private static string FormatExalted(double value)
+        // Exalted value of ONE unit of the selected display currency (1 for Exalted, 0 = rate unknown).
+        // Chaos falls back to the "Chaos Orb" row itself when the cache predates the chaos rate.
+        private double ExaltedPerDisplayUnit()
+        {
+            switch (this.Settings.DisplayCurrency)
+            {
+                case PriceCurrency.Divine:
+                    return this.priceCache.DivineToExaltedRate;
+                case PriceCurrency.Chaos:
+                    if (this.priceCache.ChaosToExaltedRate > 0)
+                        return this.priceCache.ChaosToExaltedRate;
+                    return this.priceCache.TryGetExaltedPrice("Chaos Orb", out var c) && c > 0 ? c : 0;
+                default:
+                    return 1.0;
+            }
+        }
+
+        // Converts an Exalted value to the display currency; falls back to Exalted when the rate is unknown.
+        private (double Value, string Suffix) ToDisplayCurrency(double exalted)
+        {
+            var per = this.ExaltedPerDisplayUnit();
+            if (per <= 0 || this.Settings.DisplayCurrency == PriceCurrency.Exalted)
+                return (exalted, "ex");
+            return (exalted / per, this.Settings.DisplayCurrency == PriceCurrency.Divine ? "div" : "c");
+        }
+
+        // Full-precision price text ("1,0 ex", "0,25 div", "312 c").
+        private string FormatPrice(double exalted)
+        {
+            var (value, suffix) = this.ToDisplayCurrency(exalted);
+            return $"{FormatAmount(value)} {suffix}";
+        }
+
+        // Compact price text for headers / map labels: whole units, but keeps decimals below 10 so
+        // small Divine values don't all collapse to "0 div".
+        private string FormatPriceShort(double exalted)
+            => $"{this.FormatAmountShort(exalted)} {this.ToDisplayCurrency(exalted).Suffix}";
+
+        // Number only (table cells whose header names the currency).
+        private string FormatAmountShort(double exalted)
+        {
+            var (value, suffix) = this.ToDisplayCurrency(exalted);
+            return value >= 10 || suffix == "ex" ? value.ToString("F0") : FormatAmount(value);
+        }
+
+        // Suffix of the currency prices are actually shown in ("ex" while the rate is unknown).
+        private string DisplayCurrencySuffix() => this.ToDisplayCurrency(1.0).Suffix;
+
+        private static string FormatAmount(double value)
         {
             // Round by magnitude, then strip trailing zeros but keep at least one decimal for
             // sub-100 values — so a ~1ex reward reads "1,0 ex", not "1,000 ex".
-            if (value >= 100) return $"{value:F0} ex";
+            if (value >= 100) return $"{value:F0}";
             int decimals = value >= 1 ? 1 : value >= 0.1 ? 2 : 3;
             double rounded = Math.Round(value, decimals, MidpointRounding.AwayFromZero);
             string num = rounded.ToString("0.###");
             var sep = System.Globalization.CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
             if (!num.Contains(sep)) num += sep + "0";
-            return $"{num} ex";
+            return num;
         }
 
         private static string FormatRelative(DateTime utc)

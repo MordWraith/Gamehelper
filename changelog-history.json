@@ -1,6 +1,13 @@
 ﻿{
     "releases":  [
                      {
+                         "version":  "1.5.17",
+                         "published":  "2026-12-15T14:00:37.7178504Z",
+                         "changelog":  [
+                                           "Gordin Sync / YokkenUA Atlas update"
+                                       ]
+                     },
+                     {
                          "version":  "1.5.16",
                          "published":  "2026-12-14T11:53:01.1380831Z",
                          "changelog":  [

@@ -2959,21 +2959,28 @@ namespace Atlas
         }
 
         // Look up the maps.json entry for an internal MapId (null when unmapped).
-        // Ids missing from maps.json (patch-added variants such as MapMausoleum, which the client
-        // also names "Steaming Springs") fall back to GH core's English name and borrow the
-        // maps.json entry that has the same Name, so translations and classification still apply.
+        // GH core's English name (game data) is authoritative: ids missing from maps.json (patch-added
+        // variants such as MapMausoleum, which the client also names "Steaming Springs") and ids the
+        // game has since renamed (MapMezzanine: maps.json "Mezzanine", client "Decay") borrow the
+        // maps.json entry that has the game's Name, so translations and classification still apply.
         private static MapInfo GetMapInfo(string internalId)
         {
             if (string.IsNullOrWhiteSpace(internalId))
                 return null;
-            if (MapInfos.TryGetValue(internalId, out var info))
-                return info;
-            if (MapInfoAliases.TryGetValue(internalId, out info))
+            if (MapInfoAliases.TryGetValue(internalId, out var info))
                 return info;
 
+            MapInfos.TryGetValue(internalId, out var own);
+            var hasGameName = GameHelper.Utils.WorldAreaNames.TryGetDisplayName(internalId, out var english) &&
+                              !string.IsNullOrWhiteSpace(english);
+            if (own != null && (!hasGameName || string.Equals(own.Name, english, StringComparison.OrdinalIgnoreCase)))
+            {
+                MapInfoAliases[internalId] = own;
+                return own;
+            }
+
             info = null;
-            if (GameHelper.Utils.WorldAreaNames.TryGetDisplayName(internalId, out var english) &&
-                !string.IsNullOrWhiteSpace(english))
+            if (hasGameName)
             {
                 foreach (var candidate in MapInfos.Values)
                     if (candidate != null && string.Equals(candidate.Name, english, StringComparison.OrdinalIgnoreCase))
@@ -2982,8 +2989,9 @@ namespace Atlas
                         break;
                     }
 
-                // No sibling in maps.json: still show the English name rather than the raw id.
-                info ??= new MapInfo { Name = english };
+                // No sibling in maps.json: still show the English name rather than the raw id,
+                // keeping the stale entry's classification (its translations name the old map).
+                info ??= new MapInfo { Name = english, Type = own?.Type, Group = own?.Group, Tags = own?.Tags ?? new() };
             }
 
             MapInfoAliases[internalId] = info;

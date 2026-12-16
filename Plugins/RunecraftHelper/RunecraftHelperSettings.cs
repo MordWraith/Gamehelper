@@ -17,6 +17,15 @@ namespace RunecraftHelper
         Absolute = 2,
     }
 
+    // Currency the displayed prices are converted to. Internally every price stays in Exalted;
+    // conversion happens only at display time, from poe.ninja's current exchange rates.
+    public enum PriceCurrency
+    {
+        Exalted = 0,
+        Chaos = 1,
+        Divine = 2,
+    }
+
     // A named set of weights keyed by a LANGUAGE-INDEPENDENT internal id (reward MinimapIcon name, or
     // ExpeditionRelic mod id). Profiles let the user keep several presets (e.g. one buff profile per build /
     // per farming goal) and switch between them from the planner window. Storing by internal id means a client
@@ -94,6 +103,9 @@ namespace RunecraftHelper
         // Horizontal nudge (screen px) applied to the price text — lets the user slide it left/right
         // to clear long reward names or sit it wherever reads best. Negative = left, positive = right.
         public float OverlayXOffset = 0f;
+
+        // Currency the overlay / map-label / window prices are shown in (thresholds stay in Exalted).
+        public PriceCurrency DisplayCurrency = PriceCurrency.Exalted;
 
         // When the Runeshape Combinations panel is open at a SEALED (rerolled) monolith, draw a gold
         // border around the row of the locked-in recipe (the one the monolith will produce) so it's
