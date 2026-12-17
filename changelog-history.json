@@ -2,9 +2,9 @@
     "releases":  [
                      {
                          "version":  "1.5.20",
-                         "published":  "2026-12-17T14:18:41.4844658Z",
+                         "published":  "2026-12-17T17:17:28.0646738Z",
                          "changelog":  [
-                                           "Fixed pause menu detection for PoE2 1.0.0c",
+                                           "Fixed pause menu detection for PoE2 1.0.0c (also when the menu position shifts)",
                                            "Updated RitualHelper ritual shop lookup for PoE2 1.0.0c",
                                            "Conquerors: Atlas (endgame) encounter support by absolutpew (the siege slot Back 3 is not detected on the Atlas yet)"
                                        ]
