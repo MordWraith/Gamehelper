@@ -1,6 +1,22 @@
 ﻿{
     "releases":  [
                      {
+                         "version":  "1.5.20",
+                         "published":  "2026-12-17T14:18:41.4844658Z",
+                         "changelog":  [
+                                           "Fixed pause menu detection for PoE2 1.0.0c",
+                                           "Updated RitualHelper ritual shop lookup for PoE2 1.0.0c",
+                                           "Conquerors: Atlas (endgame) encounter support by absolutpew (the siege slot Back 3 is not detected on the Atlas yet)"
+                                       ]
+                     },
+                     {
+                         "version":  "1.5.19",
+                         "published":  "2026-12-17T13:12:01.1328032Z",
+                         "changelog":  [
+                                           "New Gordin Sync / Yokken Atlas update"
+                                       ]
+                     },
+                     {
                          "version":  "1.5.18",
                          "published":  "2026-12-16T18:35:40.6554542Z",
                          "changelog":  [

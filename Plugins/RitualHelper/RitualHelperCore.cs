@@ -31,6 +31,10 @@ namespace RitualHelper
         // Item entity pointer on a reward tile (same value as LootValue).
         private const int UiElementItemAddressOffset = 0x4E0;
 
+        // Ritual reward window below the game UI root (changes with game patches).
+        private const int RitualWindowRootIndex = 80;
+        private const int RitualWindowChildIndex = 13;
+
         // Signature strings that only render while the ritual tribute shop is open.
         private static readonly string[] RitualSignatureTexts = { "Rituals Remaining", "tribute to the king" };
 
@@ -312,17 +316,17 @@ namespace RitualHelper
                     return;
                 }
 
-                // FAST PATH: fixed index chain root.children[76].children[13] = ritual window.
-                // Cheap but brittle to UI patches; if the chain is structurally broken we fall back
-                // to the signature BFS (TryScanRitualWindowThrottled) below.
+                // FAST PATH: fixed index chain root.children[80].children[13] = ritual window
+                // (PoE2 1.0.0c, same path as LootValue). Cheap but brittle to UI patches; if the chain
+                // is structurally broken we fall back to the signature BFS (TryScanRitualWindowThrottled).
                 var ritualWindowAddr = IntPtr.Zero;
                 var fastChainValid = false;
-                if (mainChildren.Length > 76 &&
-                    this.readUiOffsetMethod.Invoke(this.handleObj, new object[] { mainChildren[76] }) is UiElementBaseOffset child76Offset &&
-                    this.readStdVectorMethod.Invoke(this.handleObj, new object[] { child76Offset.ChildrensPtr }) is IntPtr[] child76Children &&
-                    child76Children.Length > 13)
+                if (mainChildren.Length > RitualWindowRootIndex &&
+                    this.readUiOffsetMethod.Invoke(this.handleObj, new object[] { mainChildren[RitualWindowRootIndex] }) is UiElementBaseOffset windowParentOffset &&
+                    this.readStdVectorMethod.Invoke(this.handleObj, new object[] { windowParentOffset.ChildrensPtr }) is IntPtr[] windowParentChildren &&
+                    windowParentChildren.Length > RitualWindowChildIndex)
                 {
-                    ritualWindowAddr = child76Children[13];
+                    ritualWindowAddr = windowParentChildren[RitualWindowChildIndex];
                     fastChainValid = true;
                 }
 

@@ -36,7 +36,7 @@ namespace GameHelper.RemoteObjects.States.InGameStateObjects
     public class ImportantUiElements : RemoteObjectBase
     {
         private static readonly int[] CurrencyExchangePanelChildPath = { 114, 20, 6, 1 };
-        private static readonly int[] PauseMenuChildPath = { 103, 17 };
+        private static readonly int[] PauseMenuChildPath = { 102, 17 }; // PoE2 1.0.0c
         private static readonly int[] LeftPanelCoopPath = { 22 };
         private static readonly int[] RightPanelCoopPath = { 23 };
 
