@@ -30,17 +30,18 @@ namespace Atlas2
         // Ritual state lives on the atlas node-list container: line mode is page mode 6, line id
         // is TinyMT seed word 0, and the two vectors contain clicked-but-pending and committed
         // atlas grid coordinates respectively.
-        private const int PanelLineModeOffset = 0x677;
+        private const int PanelLineModeOffset = 0x687;
         // Current client: ritualLineToggleNode loads this into the reward-roll seed argument.
-        private const int PanelLineIdOffset = 0x680;
-        private const int PanelPendingVecOffset = 0x688;
-        private const int PanelCommittedVecOffset = 0x6A0;
+        private const int PanelLineIdOffset = 0x690;
+        private const int PanelPendingVecOffset = 0x698;
+        private const int PanelCommittedVecOffset = 0x6B0;
 
         // The game binary-searches this precomputed candidate table. Each 0x44-byte entry is
         // 17 int32 values: node (x,y), followed by five (x,y,extra) candidate triples. candIdx is
         // the candidate's lexicographic rank after (0,0) sentinels and committed nodes are removed.
-        private const int PanelCandTableBeginOffset = 0x5D0;
-        private const int PanelCandTableEndOffset = 0x5D8;
+        // 1.0.0c: this vector immediately precedes the connections vector at +0x5F8.
+        private const int PanelCandTableBeginOffset = 0x5E0;
+        private const int PanelCandTableEndOffset = PanelCandTableBeginOffset + 0x8;
         private const int CandTableEntryStride = 0x44;
         private const int CandTableMaxCandidates = 5;
         private string RitualRollLogPathname => Path.Join(DllDirectory, "config", "ritual_roll_log.jsonl");
@@ -347,9 +348,9 @@ namespace Atlas2
         // ritualLineToggleNode: panel+X -> +0x1b0 -> +0x3ca8 -> vector [+0x418 begin, +0x420 end],
         // stride 0x28 (10 int32): stat id @ +0x00, value @ +0x08. Gates the reservoir pool and gives
         // the line length (5 + map_ritual_rite_additional_maps, runtime stat id 0x6685).
-        // The first hop is a UiElement field shifted from 0x320 to 0x308 in 0.5.5. Probe both
-        // layouts and accept only a vector whose byte span is a whole number of 0x28 entries.
-        private static readonly int[] RitualStatsBaseOffsets = { 0x308, 0x320 };
+        // 1.0.0c: both Ritual selection handlers load panel + 0x310 before following +0x1B0.
+        // Keep the previous layouts as fallbacks for older clients.
+        private static readonly int[] RitualStatsBaseOffsets = { 0x310, 0x308, 0x320 };
 
         private static Dictionary<int, int> ReadRitualStats(IntPtr panel)
         {

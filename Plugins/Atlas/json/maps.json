@@ -258,7 +258,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "lineage"
+         "lineage",
+         "deadlyboss"
       ],
       "translates": {
          "english": "Sacred Reservoir",
@@ -1070,7 +1071,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "arbiter"
+         "arbiter",
+         "deadlyboss"
       ],
       "translates": {
          "english": "The Matriarch Halls",
@@ -1091,7 +1093,8 @@
       "group": "map",
       "tags": [
          "arbiter",
-         "quest"
+         "quest",
+         "deadlyboss"
       ],
       "translates": {
          "english": "The Matriarch Halls",
@@ -1111,7 +1114,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "arbiter"
+         "arbiter",
+         "deadlyboss"
       ],
       "translates": {
          "english": "The Patriarch Halls",
@@ -1132,7 +1136,8 @@
       "group": "map",
       "tags": [
          "arbiter",
-         "quest"
+         "quest",
+         "deadlyboss"
       ],
       "translates": {
          "english": "The Patriarch Halls",
@@ -2028,7 +2033,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "arbiter"
+         "arbiter",
+         "deadlyboss"
       ],
       "translates": {
          "english": "The Copper Citadel",
@@ -2068,7 +2074,7 @@
       "name": "The Withered Willow",
       "type": "normal",
       "group": "map",
-      "tags": [],
+      "tags": ["pinnacle"],
       "translates": {
          "english": "The Withered Willow",
          "french": "Le Saule flétri",
@@ -2087,7 +2093,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "traverse"
+         "traverse",
+         "pinnacle"
       ],
       "translates": {
          "english": "The Origin Tower",
@@ -2107,7 +2114,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "traverse"
+         "traverse",
+         "pinnacle"
       ],
       "translates": {
          "english": "Ruins of Kingsmarch",
@@ -2127,7 +2135,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "arbiter"
+         "arbiter",
+         "deadlyboss"
       ],
       "translates": {
          "english": "The Iron Citadel",
@@ -2147,7 +2156,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "quest"
+         "quest",
+         "deadlyboss"
       ],
       "translates": {
          "english": "Western Enigma Chamber",
@@ -2167,7 +2177,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "lineage"
+         "lineage",
+         "deadlyboss"
       ],
       "translates": {
          "english": "The Jade Isles",
@@ -2187,7 +2198,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "traverse"
+         "traverse",
+         "pinnacle"
       ],
       "translates": {
          "english": "The Burning Monolith",
@@ -2207,7 +2219,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "traverse"
+         "traverse",
+         "pinnacle"
       ],
       "translates": {
          "english": "Caer Tarth",
@@ -2227,7 +2240,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "arbiter"
+         "arbiter",
+         "deadlyboss"
       ],
       "translates": {
          "english": "The Stone Citadel",
@@ -2247,7 +2261,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "quest"
+         "quest",
+         "deadlyboss"
       ],
       "translates": {
          "english": "Eastern Enigma Chamber",
@@ -2520,7 +2535,7 @@
       "name": "Western Gateway",
       "type": "unique",
       "group": "map",
-      "tags": [],
+      "tags": ["deadlyboss"],
       "translates": {
          "english": "Western Gateway",
          "french": "Portail occidental",
@@ -2556,7 +2571,7 @@
       "name": "Eastern Gateway",
       "type": "unique",
       "group": "map",
-      "tags": [],
+      "tags": ["deadlyboss"],
       "translates": {
          "english": "Eastern Gateway",
          "french": "Portail oriental",
@@ -2719,7 +2734,8 @@
       "type": "normal",
       "group": "map",
       "tags": [
-         "lineage"
+         "lineage",
+         "deadlyboss"
       ],
       "translates": {
          "english": "Sealed Vault",
@@ -2870,7 +2886,8 @@
       "group": "map",
       "tags": [
          "boss",
-         "ritual"
+         "ritual",
+         "pinnacle"
       ],
       "translates": {
          "english": "Crux of Nothingness",
@@ -3152,7 +3169,8 @@
       "group": "map",
       "tags": [
          "boss",
-         "expedition"
+         "expedition",
+         "deadlyboss"
       ],
       "translates": {
          "english": "Sprawling Jungle",
@@ -3173,7 +3191,8 @@
       "group": "map",
       "tags": [
          "boss",
-         "expedition"
+         "expedition",
+         "deadlyboss"
       ],
       "translates": {
          "english": "Mournful Cliffside",
@@ -3194,7 +3213,8 @@
       "group": "map",
       "tags": [
          "boss",
-         "expedition"
+         "expedition",
+         "deadlyboss"
       ],
       "translates": {
          "english": "Obscure Island",
@@ -3215,7 +3235,8 @@
       "group": "map",
       "tags": [
          "boss",
-         "expedition"
+         "expedition",
+         "deadlyboss"
       ],
       "translates": {
          "english": "Secluded Temple",
@@ -3290,6 +3311,186 @@
          "spanish": "La bestia encadenada",
          "thai": "บีสต์ใต้พันธนาการ",
          "traditional chinese": "鏈纏巨獸"
+      }
+   },
+   "MapBirdColony": {
+      "name": "Colony",
+      "type": "normal",
+      "group": "map",
+      "tags": [],
+      "translates": {
+         "english": "Colony",
+         "french": "Colonie",
+         "german": "Kolonie",
+         "japanese": "コロニー",
+         "korean": "군락지",
+         "portuguese": "Colônia",
+         "russian": "Колония",
+         "spanish": "Colonia",
+         "thai": "Colony",
+         "traditional chinese": "群鳥聚落"
+      }
+   },
+   "MapCabaret": {
+      "name": "Cabaret",
+      "type": "normal",
+      "group": "map",
+      "tags": [],
+      "translates": {
+         "english": "Cabaret",
+         "french": "Cabaret",
+         "german": "Kabarett",
+         "japanese": "キャバレー",
+         "korean": "카바레",
+         "portuguese": "Cabaré",
+         "russian": "Кабаре",
+         "spanish": "Cabaret",
+         "thai": "Cabaret",
+         "traditional chinese": "歌舞廳"
+      }
+   },
+   "MapCloister": {
+      "name": "Cloister",
+      "type": "normal",
+      "group": "map",
+      "tags": [],
+      "translates": {
+         "english": "Cloister",
+         "french": "Cloister",
+         "german": "Kloster",
+         "japanese": "回廊",
+         "korean": "회랑",
+         "portuguese": "Claustro",
+         "russian": "Обитель",
+         "spanish": "Claustro",
+         "thai": "Cloister",
+         "traditional chinese": "修道院"
+      }
+   },
+   "MapDomicile": {
+      "name": "Domicile",
+      "type": "normal",
+      "group": "map",
+      "tags": [],
+      "translates": {
+         "english": "Domicile",
+         "french": "Domicile",
+         "german": "Domizil",
+         "japanese": "居住区",
+         "korean": "주거지",
+         "portuguese": "Domicílio",
+         "russian": "Domicile",
+         "spanish": "Residencia",
+         "thai": "Domicile",
+         "traditional chinese": "居所"
+      }
+   },
+   "MapGhetto": {
+      "name": "Ghetto",
+      "type": "normal",
+      "group": "map",
+      "tags": [],
+      "translates": {
+         "english": "Ghetto",
+         "french": "Ghetto",
+         "german": "Armenviertel",
+         "japanese": "ゲットー",
+         "korean": "게토",
+         "portuguese": "Gueto",
+         "russian": "Хибары",
+         "spanish": "Gueto",
+         "thai": "Ghetto",
+         "traditional chinese": "赤貧居所"
+      }
+   },
+   "MapHideoutEstate_Claimable": {
+      "name": "Estate Hideout",
+      "type": "normal",
+      "group": "map",
+      "tags": ["hideout"],
+      "translates": {
+         "english": "Estate Hideout",
+         "french": "Repaire : Domaine",
+         "german": "Verstecktes Anwesen",
+         "japanese": "邸宅の隠れ家",
+         "korean": "영지 은신처",
+         "portuguese": "Refúgio Propriedade",
+         "russian": "Убежище в усадьбе",
+         "spanish": "Guarida de hacienda",
+         "thai": "ที่ซ่อนคฤหาสน์",
+         "traditional chinese": "藏身處：莊園"
+      }
+   },
+   "MapMausoleum": {
+      "name": "Mausoleum",
+      "type": "normal",
+      "group": "map",
+      "tags": [],
+      "translates": {
+         "english": "Mausoleum",
+         "french": "Mausoleum",
+         "german": "Keller",
+         "japanese": "地下広間",
+         "korean": "능묘",
+         "portuguese": "Cripta Subterrânea",
+         "russian": "Подполье",
+         "spanish": "Bóveda",
+         "thai": "Undercroft",
+         "traditional chinese": "地窖迴廊"
+      }
+   },
+   "MapPlaza": {
+      "name": "Plaza",
+      "type": "normal",
+      "group": "map",
+      "tags": [],
+      "translates": {
+         "english": "Plaza",
+         "french": "Plaza",
+         "german": "Platz",
+         "japanese": "広場",
+         "korean": "대광장",
+         "portuguese": "Praça",
+         "russian": "Площадь",
+         "spanish": "Plaza",
+         "thai": "Plaza",
+         "traditional chinese": "廣場"
+      }
+   },
+   "MapSeptic": {
+      "name": "Septic",
+      "type": "normal",
+      "group": "map",
+      "tags": [],
+      "translates": {
+         "english": "Septic",
+         "french": "Septic",
+         "german": "Jauchegrube",
+         "japanese": "腐敗",
+         "korean": "감염지",
+         "portuguese": "Séptico",
+         "russian": "Septic",
+         "spanish": "Séptico",
+         "thai": "Septic",
+         "traditional chinese": "腐敗之地"
+      }
+   },
+   "MapWharf": {
+      "name": "Wharf",
+      "type": "normal",
+      "group": "map",
+      "tags": [],
+      "translates": {
+         "english": "Wharf",
+         "french": "Wharf",
+         "german": "Kai",
+         "japanese": "船着き場",
+         "korean": "부두",
+         "portuguese": "Cais",
+         "russian": "Пристань",
+         "spanish": "Muelle",
+         "thai": "Wharf",
+         "traditional chinese": "碼頭"
       }
    }
 }

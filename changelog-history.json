@@ -1,6 +1,13 @@
 ﻿{
     "releases":  [
                      {
+                         "version":  "1.5.18",
+                         "published":  "2026-12-16T18:35:40.6554542Z",
+                         "changelog":  [
+                                           "some improvements by YokkenUA"
+                                       ]
+                     },
+                     {
                          "version":  "1.5.17",
                          "published":  "2026-12-15T14:00:37.7178504Z",
                          "changelog":  [

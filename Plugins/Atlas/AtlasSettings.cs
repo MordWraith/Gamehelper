@@ -25,6 +25,14 @@ namespace Atlas
         public string Language = "auto";
 
         public string SearchQuery = string.Empty;
+
+        // "Find maps" content picker (canonical English content names): only maps carrying ALL of
+        // them are shown/routed, like a search. Replace so a saved list doesn't append to the default.
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<string> FindContents = [];
+
+        /// <summary>Re-read only changed / on-screen atlas nodes each refresh (see Atlas.RefreshNodeCacheIncremental).</summary>
+        public bool IncrementalNodeCache = true;
         public bool DrawLinesSearchQuery = true;
         public float DrawSearchInRange = 1.0f;
 
@@ -39,6 +47,9 @@ namespace Atlas
         // Hide maps that are accessible/runnable right now (state AccessibleNow — the green-bordered
         // nodes). On by default.
         public bool HideAvailableMaps = true;
+
+        /// <summary>Hide the whole overlay while a map's detail window (opened by clicking a node) is open.</summary>
+        public bool HideWhenMapWindowOpen = true;
         public bool HideFailedMaps = true;
         public bool ShowMapBadges = true;
         // Show a small badge with the number of content markers on each node (Essence/Breach/
@@ -60,6 +71,18 @@ namespace Atlas
         // DEBUG/RE: draw the node's child-index (its number in the atlas-panel child list) as a small
         // badge to the LEFT of the map name, so a node called out by number is easy to find on-screen.
         public bool ShowNodeIndex = false;
+        // Compact label: one rounded pill [hops | name + content icons | rating] instead of the
+        // name box with separate pills / an icon row above it.
+        public bool CompactLabels = true;
+        // Castle-league faction standings window on the atlas (web.poecdn.com/api/endgame-castles/<league>).
+        public bool ShowFactionPanel = true;
+        public string FactionLeague = "Conquerors of Wraeclast";
+        public bool FactionPanelCompact = true;   // narrow layout that fits beside the game's army window
+        public int FactionRefreshMinutes = 30;    // API poll period, 5..60 in steps of 5
+        // Window position once the user drags it; null = auto (pinned beside the XP bar like LootTracker).
+        public Vector2? FactionPanelPos = null;
+        // While any Expedition mod route is selected, drop the labels of Ocean (sea) maps that carry none.
+        public bool HideSeaMapsWithoutMod = true;
         public bool ShowBiomeBorder = true;
         public float BiomeBorderThickness = 2.0f;
 
@@ -67,16 +90,17 @@ namespace Atlas
         // highlights the map nodes of its 16x16 atlas chunk — the exact set a logbook used there
         // reveals (the hidden maps are already assigned client-side) — as their connection graph,
         // drawn like "Show node connections" but thicker. See obsidian poe2/Atlas.md §"Sea / ships".
-        public bool ShowUnchartedLeylines = false;
-        public Vector4 UnchartedLeylineColor = new(0.35f, 0.85f, 1f, 0.75f);
-        public float UnchartedLeylineThickness = 3.5f;
+        // Fixed (not in the UI, not persisted): always on with these values.
+        [JsonIgnore] public bool ShowUnchartedLeylines = true;
+        [JsonIgnore] public Vector4 UnchartedLeylineColor = new(0.35f, 0.85f, 1f, 0.75f);
+        [JsonIgnore] public float UnchartedLeylineThickness = 3.5f;
 
         // Draw an icon (icons\UnchartedShip.png; fallback marker when absent) at sea ships the
         // game does NOT currently render (deep fog), one per uncharted chunk — so upcoming
         // Uncharted Waters spots are visible before you sail close. Hovering the icon also
         // triggers the leyline highlight when that toggle is on.
-        public bool ShowShipsInFog = false;
-        public float ShipIconSize = 64f;   // slider range 32..96; out-of-range saves migrate back to 64
+        [JsonIgnore] public bool ShowShipsInFog = true;
+        [JsonIgnore] public float ShipIconSize = 48f;
 
         // Per-map rating (0 = normal … 10 = terrible) drawn as a colored number pill to the RIGHT
         // of the map name. Ratings are keyed by the map's canonical ENGLISH display name (the

@@ -78,9 +78,9 @@ namespace Atlas
             if (hideoutCache.Count == 0 || !Settings.ShowHideoutRewardsWindow)
                 return;
 
-            var graph = BuildConnectionGraph(atlasPanelAddr);
-            var sources = new HashSet<StdTuple2D<int>>();
-            var blocked = new HashSet<StdTuple2D<int>>();
+            var graph = GetConnectionGraph(atlasPanelAddr);
+            var sources = new HashSet<StdTuple2D<int>>(GridEq);
+            var blocked = new HashSet<StdTuple2D<int>>(GridEq);
             foreach (var nd in nodeCache)
             {
                 if (nd.State == AtlasNodeState.AccessibleNow)
@@ -170,6 +170,8 @@ namespace Atlas
                 string text = "★ " + h.Reward;
                 var ts = ImGui.CalcTextSize(text);
                 var pos = new Vector2(center.X - ts.X * 0.5f, center.Y - sz.Y * 0.5f - ts.Y - 6f * uiScale);
+                if (popupRects.Count > 0 && IsUnderPopup(new RectangleF(pos.X - 4, pos.Y - 2, ts.X + 8, ts.Y + 4)))
+                    continue;
                 bool sel = hideoutSelected is { } s && s.Equals(h.Grid);
                 drawList.AddRectFilled(pos - new Vector2(4, 2), pos + ts + new Vector2(4, 2),
                     ImGuiHelper.Color(sel ? new Vector4(0.45f, 0.3f, 0f, 0.92f) : new Vector4(0.1f, 0.08f, 0.02f, 0.88f)), 3f);

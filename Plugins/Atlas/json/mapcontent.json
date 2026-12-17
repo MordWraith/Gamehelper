@@ -3421,5 +3421,59 @@
         "desc": "區域含有一個大型探險"
       }
     }
+  },
+  "pseudo:DeadlyMapBoss": {
+    "name": "Deadly Map Boss",
+    "icon": "AtlasIconContentMapBossSpecial",
+    "desc": "Area contains a Deadly Map Boss.",
+    "translates": {
+      "french": {
+        "name": "Boss de Carte mortel",
+        "desc": "La zone contient un Boss de Carte mortel."
+      },
+      "german": {
+        "name": "Tödlicher Kartenboss",
+        "desc": "Gebiet enthält einen Tödlichen Kartenboss"
+      },
+      "japanese": {
+        "name": "致命的なマップボス",
+        "desc": "エリアには致命的なマップボスが出現する"
+      },
+      "korean": {
+        "name": "강력한 지도 보스",
+        "desc": "지역에 강력한 지도 보스가 등장합니다."
+      },
+      "portuguese": {
+        "name": "Chefe Mortal de Mapa",
+        "desc": "A área contém um chefe mortal de mapa"
+      },
+      "russian": {
+        "name": "Смертоносный босс карты",
+        "desc": "В области можно встретить смертоносного босса карты."
+      },
+      "spanish": {
+        "name": "Jefe de mapa letal",
+        "desc": "El área contiene un jefe de mapa letal."
+      },
+      "thai": {
+        "name": "บอสประจำแผนที่มฤตยู",
+        "desc": "ด่านมี บอสประจำแผนที่มฤตยู"
+      },
+      "traditional chinese": {
+        "name": "致命地圖頭目",
+        "desc": "區域含有一個致命地圖頭目。"
+      }
+    }
+  },
+  "pseudo:PinnacleMapBoss": {
+    "name": "Pinnacle Map Boss",
+    "icon": "AtlasIconContentMapBossSpecial",
+    "desc": "Area contains a Pinnacle Boss",
+    "translates": {
+      "russian": {
+        "name": "Пиннакл-босс карты",
+        "desc": "В области можно встретить пиннакл-босса"
+      }
+    }
   }
 }
