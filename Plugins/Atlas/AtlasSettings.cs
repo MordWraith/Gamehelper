@@ -31,6 +31,11 @@ namespace Atlas
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<string> FindContents = [];
 
+        // "Find maps" biome picker (biome ids from biome.json): only maps of one of these biomes are
+        // shown/routed. Combined with FindContents (maps need the content AND one of the biomes).
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<byte> FindBiomes = [];
+
         /// <summary>Re-read only changed / on-screen atlas nodes each refresh (see Atlas.RefreshNodeCacheIncremental).</summary>
         public bool IncrementalNodeCache = true;
         public bool DrawLinesSearchQuery = true;

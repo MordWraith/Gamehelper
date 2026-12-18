@@ -103,5 +103,20 @@
   "atlas.show_connections": "Knotenverbindungen anzeigen",
   "atlas.show_connections_hint": "Zeichnet den Verbindungsgraph des Atlas — eine dezente Linie entlang jeder Kante zwischen benachbarten Kartenknoten, unter den Beschriftungen und Routen.",
   "atlas.connection_color": "Verbindungsfarbe",
-  "atlas.connection_thickness": "Verbindungsdicke"
+  "atlas.connection_thickness": "Verbindungsdicke",
+  "atlas.biome.water": "Wasser",
+  "atlas.biome.mountain": "Gebirge",
+  "atlas.biome.grass": "Grasland",
+  "atlas.biome.forest": "Wald",
+  "atlas.biome.swamp": "Sumpf",
+  "atlas.biome.desert": "Wüste",
+  "atlas.biome.ezomyte_city": "Ezomyten-Stadt",
+  "atlas.biome.faridun_city": "Faridun-Stadt",
+  "atlas.biome.vaal_city": "Vaal-Stadt",
+  "atlas.biome.breach_city": "Breach-Stadt",
+  "atlas.biome.ocean": "Ozean",
+  "atlas.biome.island": "Insel",
+  "atlas.biome.oriath_city": "Oriath-Stadt",
+  "atlas.biome.unknown": "Biom {0}",
+  "atlas.find.biomes_hint": "Biome ankreuzen, um nur deren Karten zu zeigen (mehrere = Karten eines davon); kombiniert mit dem unten gewählten Inhalt."
 }

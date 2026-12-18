@@ -227,5 +227,20 @@
   "atlas.tab.unique": "Unique maps",
   "atlas.tab.ritual": "Ritual",
   "atlas.tab.hideouts": "Player Hideouts",
-  "atlas.expedition_sea": "Uncharted waters"
+  "atlas.expedition_sea": "Uncharted waters",
+  "atlas.biome.water": "Water",
+  "atlas.biome.mountain": "Mountain",
+  "atlas.biome.grass": "Grass",
+  "atlas.biome.forest": "Forest",
+  "atlas.biome.swamp": "Swamp",
+  "atlas.biome.desert": "Desert",
+  "atlas.biome.ezomyte_city": "Ezomyte City",
+  "atlas.biome.faridun_city": "Faridun City",
+  "atlas.biome.vaal_city": "Vaal City",
+  "atlas.biome.breach_city": "Breach City",
+  "atlas.biome.ocean": "Ocean",
+  "atlas.biome.island": "Island",
+  "atlas.biome.oriath_city": "Oriath City",
+  "atlas.biome.unknown": "Biome {0}",
+  "atlas.find.biomes_hint": "Tick biomes to show only their maps (several = maps of any of them); combines with the content picked below."
 }

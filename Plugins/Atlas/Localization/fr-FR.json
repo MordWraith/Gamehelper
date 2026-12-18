@@ -103,5 +103,20 @@
   "atlas.show_connections": "Afficher les connexions des nœuds",
   "atlas.show_connections_hint": "Trace le graphe de connexions de l'atlas — une ligne discrète le long de chaque arête entre nœuds de carte adjacents, sous les libellés et les itinéraires.",
   "atlas.connection_color": "Couleur des connexions",
-  "atlas.connection_thickness": "Épaisseur des connexions"
+  "atlas.connection_thickness": "Épaisseur des connexions",
+  "atlas.biome.water": "Eau",
+  "atlas.biome.mountain": "Montagne",
+  "atlas.biome.grass": "Prairie",
+  "atlas.biome.forest": "Forêt",
+  "atlas.biome.swamp": "Marais",
+  "atlas.biome.desert": "Désert",
+  "atlas.biome.ezomyte_city": "Cité ézomyte",
+  "atlas.biome.faridun_city": "Cité de Faridun",
+  "atlas.biome.vaal_city": "Cité vaal",
+  "atlas.biome.breach_city": "Cité de la Brèche",
+  "atlas.biome.ocean": "Océan",
+  "atlas.biome.island": "Île",
+  "atlas.biome.oriath_city": "Cité d'Oriath",
+  "atlas.biome.unknown": "Biome {0}",
+  "atlas.find.biomes_hint": "Cochez des biomes pour n'afficher que leurs cartes (plusieurs = cartes de l'un d'eux) ; se combine avec le contenu choisi ci-dessous."
 }

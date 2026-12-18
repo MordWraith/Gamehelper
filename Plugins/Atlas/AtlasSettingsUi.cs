@@ -90,12 +90,17 @@
         private int findFoundMaps;         // nodes matching the current search + content selection
         private string findFoundKey = null;
 
-        private bool FindActive => Settings.FindContents is { Count: > 0 };
+        private readonly Dictionary<byte, int> findBiomeCounts = new();
 
-        // A node matches the content selection when it carries EVERY selected content (chips narrow).
-        private bool MatchesFindContents(string[] contentNames)
+        private bool FindActive => Settings.FindContents is { Count: > 0 } || Settings.FindBiomes is { Count: > 0 };
+
+        // A node matches the selection when it is of one of the selected biomes (if any) and carries
+        // EVERY selected content (chips narrow).
+        private bool MatchesFind(string[] contentNames, byte biomeId)
         {
-            if (!FindActive)
+            if (Settings.FindBiomes is { Count: > 0 } && !Settings.FindBiomes.Contains(biomeId))
+                return false;
+            if (Settings.FindContents is not { Count: > 0 })
                 return true;
             if (contentNames is not { Length: > 0 })
                 return false;
@@ -118,16 +123,18 @@
 
         private void RefreshFindCounts()
         {
-            var searchKey = $"{nodeCacheStamp}|{Settings.SearchQuery}|{string.Join('|', Settings.FindContents)}";
+            var searchKey = $"{nodeCacheStamp}|{Settings.SearchQuery}|{string.Join('|', Settings.FindContents)}|{string.Join(',', Settings.FindBiomes)}";
             if (findCountsStamp != nodeCacheStamp)
             {
                 findCounts.Clear();
+                findBiomeCounts.Clear();
                 findOpenMaps = 0;
                 foreach (var nd in nodeCache)
                 {
                     if (nd.State == AtlasNodeState.CompletedBase || !nd.Drawable)
                         continue;
                     findOpenMaps++;
+                    findBiomeCounts[nd.BiomeId] = findBiomeCounts.TryGetValue(nd.BiomeId, out var bc) ? bc + 1 : 1;
                     if (nd.ContentNames is not { Length: > 0 } names)
                         continue;
                     foreach (var n in names)
@@ -148,7 +155,7 @@
                     continue;
                 if (terms.Count > 0 && !NodeMatchesTerms(nd.MapName, nd.ContentNames, terms))
                     continue;
-                if (!MatchesFindContents(nd.ContentNames))
+                if (!MatchesFind(nd.ContentNames, nd.BiomeId))
                     continue;
                 findFoundMaps++;
             }
@@ -170,6 +177,89 @@
         {
             if (!Settings.FindContents.Remove(content))
                 Settings.FindContents.Add(content);
+        }
+
+        private void ToggleFindBiome(byte biomeId)
+        {
+            if (!Settings.FindBiomes.Remove(biomeId))
+                Settings.FindBiomes.Add(biomeId);
+        }
+
+        // Biome name in the UI language (biome.json labels are English; "atlas.biome.<label>" keys).
+        private string LocalizedBiome(byte biomeId)
+        {
+            if (!Biomes.TryGetValue(biomeId, out var biome) || string.IsNullOrWhiteSpace(biome.Label))
+                return this.LF("atlas.biome.unknown", "Biome {0}", biomeId);
+            var key = "atlas.biome." + biome.Label.Trim().ToLowerInvariant().Replace(' ', '_');
+            return this.L(key, biome.Label);
+        }
+
+        // "Biomes" block of the Maps content tab: one entry per biome (colour square = its border
+        // colour), count of not-completed maps; ticking narrows the map hits to the ticked biomes.
+        private void DrawFindBiomes()
+        {
+            if (Biomes.Count == 0)
+                return;
+
+            var ids = Biomes.Keys.ToList();
+            ids.Sort((a, b) =>
+            {
+                findBiomeCounts.TryGetValue(a, out var ca);
+                findBiomeCounts.TryGetValue(b, out var cb);
+                int byCount = cb.CompareTo(ca);
+                return byCount != 0 ? byCount : string.Compare(LocalizedBiome(a), LocalizedBiome(b), StringComparison.CurrentCultureIgnoreCase);
+            });
+            int present = ids.Count(id => findBiomeCounts.ContainsKey(id));
+
+            ImGui.Spacing();
+            ImGui.SeparatorText($"{this.L("atlas.biomes", "Biomes")}   {this.LF("atlas.find.of", "{0} of {1} on this Atlas", present, ids.Count)}");
+            Hint("atlas.find.biomes_hint", "Tick biomes to show only their maps (several = maps of any of them); combines with the content picked below.");
+
+            if (!ImGui.BeginTable("##find_biomes", 3, ImGuiTableFlags.SizingStretchSame))
+                return;
+
+            float sq = ImGui.GetFontSize() * 0.75f;
+            foreach (var id in ids)
+            {
+                ImGui.TableNextColumn();
+                findBiomeCounts.TryGetValue(id, out var count);
+                bool selected = Settings.FindBiomes.Contains(id);
+                bool absent = count == 0 && !selected;
+                ImGui.PushID($"biome{id}");
+
+                bool check = selected;
+                if (ImGui.Checkbox("##sel", ref check))
+                    ToggleFindBiome(id);
+                ImGui.SameLine();
+
+                // Colour square in the biome's border colour.
+                var p = ImGui.GetCursorScreenPos();
+                float y = p.Y + (ImGui.GetFrameHeight() - sq) * 0.5f;
+                var color = Biomes[id].BdColor;
+                color.W = absent ? 0.4f : 1f;
+                ImGui.GetWindowDrawList().AddRectFilled(new Vector2(p.X, y), new Vector2(p.X + sq, y + sq), ImGuiHelper.Color(color), 2f);
+                ImGui.Dummy(new Vector2(sq, ImGui.GetFrameHeight()));
+                ImGui.SameLine(0f, 4f);
+
+                string countText = count > 0 ? count.ToString() : this.L("atlas.find.none", "none");
+                float countW = ImGui.CalcTextSize(countText).X;
+                float nameW = MathF.Max(20f, ImGui.GetContentRegionAvail().X - countW - ImGui.GetStyle().ItemSpacing.X);
+                if (absent)
+                    ImGui.PushStyleColor(ImGuiCol.Text, ImGui.GetStyle().Colors[(int)ImGuiCol.TextDisabled]);
+                ImGui.AlignTextToFramePadding();
+                if (ImGui.Selectable($"{LocalizedBiome(id)}##name", selected, ImGuiSelectableFlags.None, new Vector2(nameW, 0f)))
+                    ToggleFindBiome(id);
+                if (absent)
+                    ImGui.PopStyleColor();
+                ImGui.SameLine();
+                if (count > 0)
+                    ImGui.TextColored(new Vector4(0.5f, 0.9f, 0.5f, 1f), countText);
+                else
+                    ImGui.TextDisabled(countText);
+
+                ImGui.PopID();
+            }
+            ImGui.EndTable();
         }
 
         private string FindSectionTitle(FindSection s) => s switch
@@ -203,6 +293,7 @@
             {
                 Settings.SearchQuery = string.Empty;
                 Settings.FindContents.Clear();
+                Settings.FindBiomes.Clear();
             }
             // Search routing is always on (the old "Draw Lines to Search in range" toggle is hidden).
             Settings.DrawLinesSearchQuery = true;
@@ -216,10 +307,23 @@
             float iconH = ImGui.GetFontSize();
             if (FindActive)
             {
+                bool firstChip = true;
+                for (int i = 0; i < Settings.FindBiomes.Count; i++)
+                {
+                    var b = Settings.FindBiomes[i];
+                    if (!firstChip) ImGui.SameLine();
+                    firstChip = false;
+                    if (ImGui.SmallButton($"{LocalizedBiome(b)}  x##biomechip{b}"))
+                    {
+                        Settings.FindBiomes.RemoveAt(i);
+                        break;
+                    }
+                }
                 for (int i = 0; i < Settings.FindContents.Count; i++)
                 {
                     var c = Settings.FindContents[i];
-                    if (i > 0) ImGui.SameLine();
+                    if (!firstChip) ImGui.SameLine();
+                    firstChip = false;
                     if (DrawContentIconInline(c, iconH)) ImGui.SameLine(0f, 3f);
                     if (ImGui.SmallButton($"{LocalizedName(c)}  x##chip{c}"))
                     {
@@ -242,6 +346,8 @@
                     : this.LF("atlas.find.open_maps", "{0} maps not completed on this Atlas", findOpenMaps));
             Hint("atlas.find.hint",
                 "Click a content type to show only the maps that have it (several = maps with all of them); click again to remove it. Counts skip completed maps.");
+
+            DrawFindBiomes();
 
             var findTerms = SearchTerms();
             foreach (var section in FindSectionOrder)

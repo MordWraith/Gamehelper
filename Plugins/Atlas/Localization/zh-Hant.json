@@ -103,5 +103,20 @@
   "atlas.show_connections": "顯示節點連線",
   "atlas.show_connections_hint": "繪製地圖冊連線圖——在相鄰地圖節點之間的每條連線上畫一條淡線，位於標籤與路線下方。",
   "atlas.connection_color": "連線顏色",
-  "atlas.connection_thickness": "連線粗細"
+  "atlas.connection_thickness": "連線粗細",
+  "atlas.biome.water": "水域",
+  "atlas.biome.mountain": "山地",
+  "atlas.biome.grass": "草原",
+  "atlas.biome.forest": "森林",
+  "atlas.biome.swamp": "沼澤",
+  "atlas.biome.desert": "沙漠",
+  "atlas.biome.ezomyte_city": "艾茲麥城市",
+  "atlas.biome.faridun_city": "法里頓城市",
+  "atlas.biome.vaal_city": "瓦爾城市",
+  "atlas.biome.breach_city": "裂痕城市",
+  "atlas.biome.ocean": "海洋",
+  "atlas.biome.island": "島嶼",
+  "atlas.biome.oriath_city": "奧瑞亞城市",
+  "atlas.biome.unknown": "生態區 {0}",
+  "atlas.find.biomes_hint": "勾選生態區以只顯示其地圖（多個 = 任一生態區的地圖）；可與下方選擇的內容組合。"
 }

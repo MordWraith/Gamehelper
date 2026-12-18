@@ -103,5 +103,20 @@
   "atlas.show_connections": "ノード接続を表示",
   "atlas.show_connections_hint": "アトラスの接続グラフを描画します。隣接するマップノード間の各エッジに沿って、ラベルやルートの下に薄い線を引きます。",
   "atlas.connection_color": "接続の色",
-  "atlas.connection_thickness": "接続の太さ"
+  "atlas.connection_thickness": "接続の太さ",
+  "atlas.biome.water": "水辺",
+  "atlas.biome.mountain": "山岳",
+  "atlas.biome.grass": "草原",
+  "atlas.biome.forest": "森林",
+  "atlas.biome.swamp": "沼地",
+  "atlas.biome.desert": "砂漠",
+  "atlas.biome.ezomyte_city": "エゾミアの都市",
+  "atlas.biome.faridun_city": "ファリダンの都市",
+  "atlas.biome.vaal_city": "ヴァールの都市",
+  "atlas.biome.breach_city": "ブリーチの都市",
+  "atlas.biome.ocean": "海洋",
+  "atlas.biome.island": "島",
+  "atlas.biome.oriath_city": "オリアスの都市",
+  "atlas.biome.unknown": "バイオーム {0}",
+  "atlas.find.biomes_hint": "バイオームにチェックを入れると、そのマップだけを表示します（複数 = いずれかのマップ）。下で選んだコンテンツと組み合わせられます。"
 }

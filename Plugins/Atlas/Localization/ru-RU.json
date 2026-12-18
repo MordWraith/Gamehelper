@@ -254,5 +254,20 @@
   "atlas.tab.unique": "Уникальные карты",
   "atlas.tab.ritual": "Ритуал",
   "atlas.tab.hideouts": "Убежища игроков",
-  "atlas.expedition_sea": "Неизведанные воды"
+  "atlas.expedition_sea": "Неизведанные воды",
+  "atlas.biome.water": "Вода",
+  "atlas.biome.mountain": "Горы",
+  "atlas.biome.grass": "Луга",
+  "atlas.biome.forest": "Лес",
+  "atlas.biome.swamp": "Болото",
+  "atlas.biome.desert": "Пустыня",
+  "atlas.biome.ezomyte_city": "Город Эзомитов",
+  "atlas.biome.faridun_city": "Город Фаридун",
+  "atlas.biome.vaal_city": "Город Ваал",
+  "atlas.biome.breach_city": "Город Разлома",
+  "atlas.biome.ocean": "Океан",
+  "atlas.biome.island": "Остров",
+  "atlas.biome.oriath_city": "Город Ориат",
+  "atlas.biome.unknown": "Биом {0}",
+  "atlas.find.biomes_hint": "Отметьте биомы, чтобы показывать только их карты (несколько = карты любого из них); сочетается с выбранным ниже контентом."
 }

@@ -785,7 +785,8 @@ namespace Atlas
                 bool hideSeaWithoutMod = Settings.HideSeaMapsWithoutMod && ExpeditionModSelected();
                 // Label of the search/Find pointer: the picked content (localized) and/or the typed query.
                 string searchPointerLabel = !doSearch ? null
-                    : string.Join(", ", Settings.FindContents.Select(LocalizedName)
+                    : string.Join(", ", Settings.FindBiomes.Select(LocalizedBiome)
+                        .Concat(Settings.FindContents.Select(LocalizedName))
                         .Concat(doTextSearch ? new[] { Settings.SearchQuery.Trim() } : Array.Empty<string>()));
                 int oceanBiomeId = OceanBiomeId();
                 var routeTargetNames = RouteNamesScratch;   // target map name per node route (hover card "via")
@@ -817,7 +818,7 @@ namespace Atlas
 
                     bool searchHit = doSearch
                         && (!doTextSearch || NodeMatchesTerms(mapName, nd.ContentNames, searchList))
-                        && MatchesFindContents(nd.ContentNames);
+                        && MatchesFind(nd.ContentNames, nd.BiomeId);
                     if (doSearch && !searchHit)
                         continue;
 

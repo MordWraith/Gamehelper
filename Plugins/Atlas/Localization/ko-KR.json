@@ -103,5 +103,20 @@
   "atlas.show_connections": "노드 연결 표시",
   "atlas.show_connections_hint": "아틀라스 연결 그래프를 그립니다. 인접한 맵 노드 사이의 각 간선을 따라 라벨과 경로 아래에 옅은 선을 그립니다.",
   "atlas.connection_color": "연결 색상",
-  "atlas.connection_thickness": "연결 두께"
+  "atlas.connection_thickness": "연결 두께",
+  "atlas.biome.water": "물",
+  "atlas.biome.mountain": "산악",
+  "atlas.biome.grass": "초원",
+  "atlas.biome.forest": "숲",
+  "atlas.biome.swamp": "늪",
+  "atlas.biome.desert": "사막",
+  "atlas.biome.ezomyte_city": "에조미어 도시",
+  "atlas.biome.faridun_city": "파리둔 도시",
+  "atlas.biome.vaal_city": "바알 도시",
+  "atlas.biome.breach_city": "균열 도시",
+  "atlas.biome.ocean": "대양",
+  "atlas.biome.island": "섬",
+  "atlas.biome.oriath_city": "오리아스 도시",
+  "atlas.biome.unknown": "생물군계 {0}",
+  "atlas.find.biomes_hint": "생물군계를 선택하면 해당 지도만 표시합니다(여러 개 = 그중 하나에 속한 지도). 아래에서 선택한 콘텐츠와 함께 적용됩니다."
 }

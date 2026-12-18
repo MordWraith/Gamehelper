@@ -103,5 +103,20 @@
   "atlas.show_connections": "Mostrar conexões dos nós",
   "atlas.show_connections_hint": "Desenha o grafo de conexões do atlas — uma linha tênue ao longo de cada aresta entre nós de mapa adjacentes, abaixo dos rótulos e rotas.",
   "atlas.connection_color": "Cor da conexão",
-  "atlas.connection_thickness": "Espessura da conexão"
+  "atlas.connection_thickness": "Espessura da conexão",
+  "atlas.biome.water": "Água",
+  "atlas.biome.mountain": "Montanha",
+  "atlas.biome.grass": "Campo",
+  "atlas.biome.forest": "Floresta",
+  "atlas.biome.swamp": "Pântano",
+  "atlas.biome.desert": "Deserto",
+  "atlas.biome.ezomyte_city": "Cidade Ezomita",
+  "atlas.biome.faridun_city": "Cidade de Faridun",
+  "atlas.biome.vaal_city": "Cidade Vaal",
+  "atlas.biome.breach_city": "Cidade da Brecha",
+  "atlas.biome.ocean": "Oceano",
+  "atlas.biome.island": "Ilha",
+  "atlas.biome.oriath_city": "Cidade de Oriath",
+  "atlas.biome.unknown": "Bioma {0}",
+  "atlas.find.biomes_hint": "Marque biomas para mostrar apenas os mapas deles (vários = mapas de qualquer um); combina com o conteúdo escolhido abaixo."
 }

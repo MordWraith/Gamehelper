@@ -103,5 +103,20 @@
   "atlas.show_connections": "แสดงการเชื่อมต่อโหนด",
   "atlas.show_connections_hint": "วาดกราฟการเชื่อมต่อของแอตลาส — เส้นจาง ๆ ตามแต่ละขอบระหว่างโหนดแผนที่ที่อยู่ติดกัน ใต้ป้ายชื่อและเส้นทาง",
   "atlas.connection_color": "สีการเชื่อมต่อ",
-  "atlas.connection_thickness": "ความหนาการเชื่อมต่อ"
+  "atlas.connection_thickness": "ความหนาการเชื่อมต่อ",
+  "atlas.biome.water": "ผืนน้ำ",
+  "atlas.biome.mountain": "ภูเขา",
+  "atlas.biome.grass": "ทุ่งหญ้า",
+  "atlas.biome.forest": "ป่า",
+  "atlas.biome.swamp": "หนองน้ำ",
+  "atlas.biome.desert": "ทะเลทราย",
+  "atlas.biome.ezomyte_city": "เมืองเอโซไมต์",
+  "atlas.biome.faridun_city": "เมืองฟาริดุน",
+  "atlas.biome.vaal_city": "เมืองวาล",
+  "atlas.biome.breach_city": "เมืองรอยแยก",
+  "atlas.biome.ocean": "มหาสมุทร",
+  "atlas.biome.island": "เกาะ",
+  "atlas.biome.oriath_city": "เมืองโอไรอัธ",
+  "atlas.biome.unknown": "ไบโอม {0}",
+  "atlas.find.biomes_hint": "ติ๊กไบโอมเพื่อแสดงเฉพาะแผนที่ของไบโอมนั้น (หลายอัน = แผนที่ของไบโอมใดก็ได้) ใช้ร่วมกับคอนเทนต์ที่เลือกด้านล่าง"
 }
