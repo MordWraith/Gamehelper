@@ -1,4 +1,4 @@
-# Prueft nach rebuild-and-publish, ob Release und Quellcode auf GitHub passen.
+# Prueft nach dem Publish, ob Release und Quellcode auf GitHub passen.
 param(
     [Parameter(Mandatory = $true)]
     [string]$ExpectedVersion,

@@ -1,0 +1,81 @@
+diff --git a/GameHelper/RemoteObjects/States/InGameStateObjects/ImportantUiElements.cs b/GameHelper/RemoteObjects/States/InGameStateObjects/ImportantUiElements.cs
+index c632ed5..19ddd80 100644
+--- a/GameHelper/RemoteObjects/States/InGameStateObjects/ImportantUiElements.cs
++++ b/GameHelper/RemoteObjects/States/InGameStateObjects/ImportantUiElements.cs
+@@ -36,7 +36,12 @@ namespace GameHelper.RemoteObjects.States.InGameStateObjects
+     public class ImportantUiElements : RemoteObjectBase
+     {
+         private static readonly int[] CurrencyExchangePanelChildPath = { 114, 20, 6, 1 };
+-        private static readonly int[] PauseMenuChildPath = { 103, 17 };
++        // The root index of the Esc menu moves (101, 102 and 103 have all been seen on PoE2 1.0.0c),
++        // so it is located by shape instead: a panel with 20 children whose child 17 has 3.
++        private const int PauseMenuParentChildCount = 20;
++        private const int PauseMenuChildIndex = 17;
++        private const int PauseMenuChildCount = 3;
++        private int pauseMenuRootIndex = -1;
+         private static readonly int[] LeftPanelCoopPath = { 22 };
+         private static readonly int[] RightPanelCoopPath = { 23 };
+ 
+@@ -513,7 +518,7 @@ namespace GameHelper.RemoteObjects.States.InGameStateObjects
+             // Children are the toggle, full menu and compact banner. Their labels are localized.
+             this.PauseMenu.Address = Core.GHSettings.EnableControllerMode
+                 ? IntPtr.Zero
+-                : ResolveChildAddress(this.Address, PauseMenuChildPath);
++                : this.FindPauseMenuAddress();
+             var reader = Core.Process.Handle;
+             var data1 = reader.ReadMemory<ImportantUiElementsOffsets>(Core.GHSettings.IsTaiwanClient ? this.Address - 0x08 : this.Address);
+             if (Core.GHSettings.EnableControllerMode)
+@@ -554,6 +559,53 @@ namespace GameHelper.RemoteObjects.States.InGameStateObjects
+             this.UpdateAtlasMapData();
+         }
+ 
++        private IntPtr FindPauseMenuAddress()
++        {
++            // The last match is checked first, the full scan only runs after the menu moved.
++            var address = this.PauseMenuAt(this.pauseMenuRootIndex);
++            if (address != IntPtr.Zero)
++            {
++                return address;
++            }
++
++            var rootChildren = ChildCount(this.Address);
++            for (var i = 0; i < rootChildren; i++)
++            {
++                address = this.PauseMenuAt(i);
++                if (address != IntPtr.Zero)
++                {
++                    this.pauseMenuRootIndex = i;
++                    return address;
++                }
++            }
++
++            return IntPtr.Zero;
++        }
++
++        private IntPtr PauseMenuAt(int rootIndex)
++        {
++            var parent = ResolveChildAddress(this.Address, [rootIndex]);
++            if (ChildCount(parent) != PauseMenuParentChildCount)
++            {
++                return IntPtr.Zero;
++            }
++
++            var menu = ResolveChildAddress(parent, [PauseMenuChildIndex]);
++            return ChildCount(menu) == PauseMenuChildCount ? menu : IntPtr.Zero;
++        }
++
++        private static int ChildCount(IntPtr address)
++        {
++            if (address == IntPtr.Zero ||
++                !Core.Process.Handle.TryReadMemory<UiElementBaseOffset>(address, out var data))
++            {
++                return 0;
++            }
++
++            var count = data.ChildrensPtr.TotalElements(IntPtr.Size);
++            return count is > 0 and <= 1000 ? (int)count : 0;
++        }
++
+         private void UpdateMapAddresses(IntPtr mapParent)
+         {
+             this.LargeMap.Address = ResolveChildAddress(mapParent, [0]);

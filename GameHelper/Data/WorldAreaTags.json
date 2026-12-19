@@ -1,6 +1,6 @@
 {
    "MapAcademy":{
-      "name":"Academy",
+      "name":"Epitaph",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -123,7 +123,7 @@
       ]
    },
    "MapCabaret":{
-      "name":"Seepage",
+      "name":"Cabaret",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -153,7 +153,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "lineage"
+         "lineage",
+         "deadlyboss"
       ]
    },
    "MapCenotes":{
@@ -197,7 +198,7 @@
       ]
    },
    "MapCloister":{
-      "name":"Hidden Grotto",
+      "name":"Cloister",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -259,7 +260,7 @@
       ]
    },
    "MapDivineHeights":{
-      "name":"Divine Heights",
+      "name":"Lofty Summit",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -277,7 +278,7 @@
       "tags":[]
    },
    "MapDomicile":{
-      "name":"Bastille",
+      "name":"Domicile",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -332,7 +333,7 @@
       ]
    },
    "MapGhetto":{
-      "name":"Blooming Field",
+      "name":"Ghetto",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -458,7 +459,7 @@
       ]
    },
    "MapKingdomsEdge":{
-      "name":"Kingdom's Edge",
+      "name":"Deserted",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -486,7 +487,7 @@
       ]
    },
    "MapMarooned":{
-      "name":"Marooned",
+      "name":"Sandspit",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -499,7 +500,7 @@
       ]
    },
    "MapMausoleum":{
-      "name":"Steaming Springs",
+      "name":"Mausoleum",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -513,7 +514,7 @@
       ]
    },
    "MapMezzanine":{
-      "name":"Decay",
+      "name":"Mezzanine",
       "type":"normal",
       "group":"map",
       "tags":[
@@ -552,7 +553,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "arbiter"
+         "arbiter",
+         "deadlyboss"
       ]
    },
    "MapMothersoul_Female_Quest":{
@@ -560,7 +562,9 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "arbiter", "quest"
+         "arbiter",
+         "quest",
+         "deadlyboss"
       ]
    },
    "MapMothersoul_Male":{
@@ -568,7 +572,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "arbiter"
+         "arbiter",
+         "deadlyboss"
       ]
    },
    "MapMothersoul_Male_Quest":{
@@ -576,7 +581,9 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "arbiter", "quest"
+         "arbiter",
+         "quest",
+         "deadlyboss"
       ]
    },
    "MapNecropolis":{
@@ -622,7 +629,7 @@
       ]
    },
    "MapOverlook":{
-      "name":"Overlook",
+      "name":"Vaal City",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -649,7 +656,7 @@
       ]
    },
    "MapPlaza":{
-      "name":"Decay",
+      "name":"Plaza",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -662,7 +669,7 @@
       ]
    },
    "MapPrecipice":{
-      "name":"Precipice",
+      "name":"Forge",
       "type":"normal",
       "group":"map",
       "tags":[
@@ -808,7 +815,7 @@
       ]
    },
    "MapSeptic":{
-      "name":"Epitaph",
+      "name":"Septic",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -891,7 +898,7 @@
       ]
    },
    "MapSuburb":{
-      "name":"Suburb",
+      "name":"Necropolis",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -940,7 +947,7 @@
       ]
    },
    "MapTrail":{
-      "name":"Trail",
+      "name":"Creek",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -957,7 +964,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "arbiter"
+         "arbiter",
+         "deadlyboss"
       ]
    },
    "MapUberBoss_CopperCitadel_Quest":{
@@ -973,6 +981,7 @@
       "type":"normal",
       "group":"map",
       "tags":[
+         "pinnacle"
       ]
    },
    "MapUberBoss_Divinity":{
@@ -980,7 +989,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "traverse"
+         "traverse",
+         "pinnacle"
       ]
    },
    "MapUberBoss_FallenStar":{
@@ -988,7 +998,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "traverse"
+         "traverse",
+         "pinnacle"
       ]
    },
    "MapUberBoss_IronCitadel":{
@@ -996,7 +1007,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "arbiter"
+         "arbiter",
+         "deadlyboss"
       ]
    },
    "MapUberBoss_IronCitadel_Quest":{
@@ -1004,7 +1016,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "quest"
+         "quest",
+         "deadlyboss"
       ]
    },
    "MapUberBoss_JadeCitadel":{
@@ -1012,7 +1025,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "lineage"
+         "lineage",
+         "deadlyboss"
       ]
    },
    "MapUberBoss_Monolith":{
@@ -1020,7 +1034,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "traverse"
+         "traverse",
+         "pinnacle"
       ]
    },
    "MapUberBoss_Ritual":{
@@ -1028,7 +1043,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "traverse"
+         "traverse",
+         "pinnacle"
       ]
    },
    "MapUberBoss_StoneCitadel":{
@@ -1036,7 +1052,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "arbiter"
+         "arbiter",
+         "deadlyboss"
       ]
    },
    "MapUberBoss_StoneCitadel_Quest":{
@@ -1044,7 +1061,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "quest"
+         "quest",
+         "deadlyboss"
       ]
    },
    "MapUniqueCastaway":{
@@ -1163,6 +1181,7 @@
       "type":"unique",
       "group":"map",
       "tags":[
+         "deadlyboss"
       ]
    },
    "MapUniqueReactor_02":{
@@ -1177,6 +1196,7 @@
       "type":"unique",
       "group":"map",
       "tags":[
+         "deadlyboss"
       ]
    },
    "MapUniqueReactor_04":{
@@ -1215,7 +1235,7 @@
       ]
    },
    "MapUrbanPark":{
-      "name":"Urban Park",
+      "name":"Riverhold",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -1246,7 +1266,8 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "lineage"
+         "lineage",
+         "deadlyboss"
       ]
    },
    "MapVaalVillage":{
@@ -1279,7 +1300,7 @@
       ]
    },
    "MapWharf":{
-      "name":"Port",
+      "name":"Wharf",
       "type":"normal",
       "group":"map",
       "tags":[]
@@ -1311,7 +1332,9 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "boss", "ritual"
+         "boss",
+         "ritual",
+         "pinnacle"
       ]
    },
    "ChayulaLeague_Tower":{
@@ -1423,7 +1446,9 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "boss", "expedition"
+         "boss",
+         "expedition",
+         "deadlyboss"
       ]
     },
    "ExpeditionSubArea_VoranaBoss":{
@@ -1431,7 +1456,9 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "boss", "expedition"
+         "boss",
+         "expedition",
+         "deadlyboss"
       ]
     },
    "ExpeditionSubArea_OlrothBoss":{
@@ -1439,7 +1466,9 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "boss", "expedition"
+         "boss",
+         "expedition",
+         "deadlyboss"
       ]
     },
    "ExpeditionSubArea_UhtredBoss":{
@@ -1447,7 +1476,9 @@
       "type":"normal",
       "group":"map",
       "tags":[
-         "boss", "expedition"
+         "boss",
+         "expedition",
+         "deadlyboss"
       ]
     },
    "ExpeditionSubArea_BlackKnightBoss":{

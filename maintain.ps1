@@ -8,7 +8,8 @@ param(
         "Menu", "Status", "Build", "Run",
         "SyncGordinCore", "SyncGordinPlugins", "SyncGordinAll",
         "SyncPlugins", "SyncPluginsMordWraith", "SyncPluginsUpstream", "SyncPluginsMulti",
-        "Publish", "PushSource", "VerifyPublish", "BuildDownloader"
+        "Publish", "PushSource", "VerifyPublish", "BuildDownloader",
+        "BuildTest", "RunTest", "Release"
     )]
     [string]$Action = "Menu",
     [ValidateSet("Debug", "Release")]
@@ -18,7 +19,9 @@ param(
     [string]$PluginOnly = "",
     [string]$PluginMulti = "",
     [switch]$Gui,
-    [switch]$Console
+    [switch]$Console,
+    [string]$SnapshotPath = "",
+    [switch]$SnapshotExpanded
 )
 
 $ErrorActionPreference = "Stop"
@@ -84,6 +87,29 @@ function Invoke-MaintainAction {
             Start-Process $exe -WorkingDirectory (Join-Path $Root "publish")
             return
         }
+        "BuildTest" {
+            Invoke-Script (Join-Path $Scripts "build.ps1") @{ Configuration = $Configuration; OutputDir = "Test" }
+            $testExe = Join-Path $Root "Test\GameHelper.exe"
+            if (-not (Test-Path $testExe)) { throw "GameHelper.exe fehlt in Test. Build unvollstaendig." }
+            Write-Host "Testbuild OK -> $testExe" -ForegroundColor Green
+            return
+        }
+        "RunTest" {
+            $testExe = Join-Path $Root "Test\GameHelper.exe"
+            if (-not (Test-Path $testExe)) { throw "Noch kein Testbuild vorhanden. Zuerst 'Testbuild' ausfuehren." }
+            Start-Process $testExe -WorkingDirectory (Join-Path $Root "Test")
+            Write-Host "Gestartet: $testExe" -ForegroundColor Green
+            return
+        }
+        "Release" {
+            # Publish (GitHub-Release) und danach Quellcode pushen - immer zusammen.
+            Invoke-MaintainAction "Publish"
+            if ([string]::IsNullOrWhiteSpace($script:CommitMessage)) {
+                $script:CommitMessage = "Release v$($script:Version) source"
+            }
+            Invoke-MaintainAction "PushSource"
+            return
+        }
         "SyncGordinCore" {
             Invoke-Script (Join-Path $Scripts "sync-gordin.ps1") @{ Mode = "CoreOnly" }
             return
@@ -135,7 +161,6 @@ function Invoke-MaintainAction {
                         if ($pgs -isnot [array]) { $pgs = @($pgs) }
                         foreach ($pg in $pgs) {
                             if ($pg.Version)         { $pg.Version         = $script:Version }
-                            if ($pg.AssemblyVersion) { $pg.AssemblyVersion = "$($script:Version).0" }
                             if ($pg.FileVersion)     { $pg.FileVersion     = "$($script:Version).0" }
                         }
                         $xml.Save($csprojPath)
@@ -213,10 +238,6 @@ function Update-MaintainGuiStatus {
 
     $b.Version.Text      = "Version: $ver"
     $b.Version.ForeColor = $clrText
-    $b.Repo.Text         = "Repo: $($repo -replace ' \(not configured\)','')"
-    $b.Repo.ForeColor    = if ($repo -notlike "*(not configured*") { $clrOk } else { $clrWarn }
-    $b.Publish.Text      = "publish: $(if (Test-Path $publishExe) { 'vorhanden' } else { 'fehlt' })"
-    $b.Publish.ForeColor = if (Test-Path $publishExe) { $clrOk } else { $clrWarn }
     $b.Signatur.Text     = "Signatur: $(if ($signOk) { 'OK' } else { 'fehlt' })"
     $b.Signatur.ForeColor = if ($signOk) { $clrOk } else { $clrWarn }
     $b.GitHub.Text       = "GitHub: $(if ($ghAuth) { 'angemeldet' } elseif ($gh) { 'nicht angemeldet' } else { 'CLI fehlt' })"
@@ -827,8 +848,8 @@ public class Win32ConsoleStable {
     $fMono   = New-Object System.Drawing.Font("Consolas", 9)
 
     $form = New-Object System.Windows.Forms.Form
-    $form.Text            = "Gamehelper Stabil - Wartung"
-    $form.Size            = New-Object System.Drawing.Size(800, 760)
+    $form.Text            = "Gamehelper - Wartung"
+    $form.Size            = New-Object System.Drawing.Size(700, 780)
     $form.FormBorderStyle = "FixedSingle"
     $form.MaximizeBox     = $false
     $form.StartPosition   = "CenterScreen"
@@ -870,7 +891,7 @@ public class Win32ConsoleStable {
     # --- Statusleiste ---
     $statusPanel = New-Object System.Windows.Forms.Panel
     $statusPanel.Dock      = "Top"
-    $statusPanel.Height    = 80
+    $statusPanel.Height    = 46
     $statusPanel.BackColor = [System.Drawing.Color]::FromArgb(16, 18, 24)
     $statusPanel.Padding   = New-Object System.Windows.Forms.Padding(12, 8, 12, 6)
     $statusFlow = New-Object System.Windows.Forms.FlowLayoutPanel
@@ -880,7 +901,7 @@ public class Win32ConsoleStable {
     $statusFlow.WrapContents  = $true
     $statusPanel.Controls.Add($statusFlow)
     $guiBadges = @{}
-    foreach ($bKey in @("Version","Repo","Publish","Signatur","GitHub","Git")) {
+    foreach ($bKey in @("Version","Signatur","GitHub","Git")) {
         $bl = New-Object System.Windows.Forms.Label
         $bl.AutoSize  = $true
         $bl.Padding   = New-Object System.Windows.Forms.Padding(10,3,10,3)
@@ -918,7 +939,7 @@ public class Win32ConsoleStable {
     $log.ReadOnly    = $true
     $log.ScrollBars  = "Vertical"
     $log.Dock        = "Bottom"
-    $log.Height      = 130
+    $log.Height      = 150
     $log.BackColor   = [System.Drawing.Color]::FromArgb(18,22,30)
     $log.ForeColor   = [System.Drawing.Color]::FromArgb(170,220,170)
     $log.Font        = $fMono
@@ -959,14 +980,55 @@ public class Win32ConsoleStable {
         }
     } catch {}
 
-    # --- Abschnitt: Commit-Nachricht + Version ---
-    $commitPanel = New-SectionPanel 160
-    $cLabel = New-SectionLabel "Changelog (eine Zeile pro Eintrag, leer = release-notes.txt):"
-    $cLabel.Location = New-Object System.Drawing.Point(14, 8)
-    $commitPanel.Controls.Add($cLabel)
+    # --- Hilfsfunktion: Buttons nebeneinander anordnen (mit Zeilenumbruch) ---
+    function Add-ButtonRows($Panel, $Buttons, [int]$Top = 32) {
+        $x = 14; $y = $Top; $rowH = 0
+        foreach ($b in $Buttons) {
+            if ($x -gt 14 -and ($x + $b.Width) -gt 660) { $x = 14; $y += $rowH + 6; $rowH = 0 }
+            $b.Location = New-Object System.Drawing.Point($x, $y)
+            $Panel.Controls.Add($b)
+            $x += $b.Width + 10
+            if ($b.Height -gt $rowH) { $rowH = $b.Height }
+        }
+        return ($y + $rowH + 12)
+    }
+
+    # --- Schritt 1: Gordin ---
+    $btnGCheck = New-Btn "Gordin pruefen"     $false 170
+    $btnGAll   = New-Btn "Gordin uebernehmen" $false 210
+    $gordinPanel = New-SectionPanel 80
+    $gl = New-SectionLabel "1  Gordin  (Core + Gordin-Plugins aus Gordin/GameHelper2)"
+    $gl.Location = New-Object System.Drawing.Point(14, 8)
+    $gordinPanel.Controls.Add($gl)
+    $gordinPanel.Height = Add-ButtonRows $gordinPanel @($btnGCheck, $btnGAll)
+
+    # --- Schritt 2: Plugins ---
+    $btnPAll = New-Btn "Alle Plugins aktualisieren" $false 260
+    $pluginsPanel = New-SectionPanel 80
+    $plbl = New-SectionLabel "2  Plugins  (MordWraith + Upstream aus GitHub)"
+    $plbl.Location = New-Object System.Drawing.Point(14, 8)
+    $pluginsPanel.Controls.Add($plbl)
+    $pluginsPanel.Height = Add-ButtonRows $pluginsPanel @($btnPAll)
+
+    # --- Schritt 3: Testen + Veroeffentlichen ---
+    $btnBuildTest = New-Btn "Testbuild"          $false 160
+    $btnRunTest   = New-Btn "Testbuild starten"  $false 180
+    $btnRelease   = New-Btn "Veroeffentlichen"   $true  230
+    $releasePanel = New-SectionPanel 230
+    $rl = New-SectionLabel "3  Testen && veroeffentlichen"
+    $rl.Location = New-Object System.Drawing.Point(14, 8)
+    $releasePanel.Controls.Add($rl)
+
+    $cLabel = New-Object System.Windows.Forms.Label
+    $cLabel.Text      = "Changelog (eine Zeile pro Eintrag, leer = release-notes.txt)"
+    $cLabel.Location  = New-Object System.Drawing.Point(14, 34)
+    $cLabel.AutoSize  = $true
+    $cLabel.ForeColor = $cMuted
+    $cLabel.Font      = New-Object System.Drawing.Font("Segoe UI", 8.5)
+    $releasePanel.Controls.Add($cLabel)
     $commitBox = New-Object System.Windows.Forms.TextBox
-    $commitBox.Location    = New-Object System.Drawing.Point(14, 26)
-    $commitBox.Size        = New-Object System.Drawing.Size(530, 88)
+    $commitBox.Location    = New-Object System.Drawing.Point(14, 54)
+    $commitBox.Size        = New-Object System.Drawing.Size(630, 70)
     $commitBox.BackColor   = [System.Drawing.Color]::FromArgb(22,25,32)
     $commitBox.ForeColor   = $cText
     $commitBox.Font        = $fUI
@@ -975,110 +1037,76 @@ public class Win32ConsoleStable {
     $commitBox.ScrollBars  = "Vertical"
     $commitBox.AcceptsReturn = $true
     $commitBox.Text        = $existingChangelog
-    $commitPanel.Controls.Add($commitBox)
+    $releasePanel.Controls.Add($commitBox)
 
-    $vLabel = New-SectionLabel "Version:"
-    $vLabel.Location = New-Object System.Drawing.Point(14, 122)
-    $commitPanel.Controls.Add($vLabel)
+    $vLabel = New-Object System.Windows.Forms.Label
+    $vLabel.Text      = "Version:"
+    $vLabel.Location  = New-Object System.Drawing.Point(14, 136)
+    $vLabel.AutoSize  = $true
+    $vLabel.ForeColor = $cText
+    $vLabel.Font      = $fBold
+    $releasePanel.Controls.Add($vLabel)
     $versionBox = New-Object System.Windows.Forms.TextBox
-    $versionBox.Location    = New-Object System.Drawing.Point(80, 120)
+    $versionBox.Location    = New-Object System.Drawing.Point(80, 134)
     $versionBox.Size        = New-Object System.Drawing.Size(100, 22)
     $versionBox.BackColor   = [System.Drawing.Color]::FromArgb(22,25,32)
     $versionBox.ForeColor   = $cText
     $versionBox.Font        = $fUI
     $versionBox.BorderStyle = "FixedSingle"
     $versionBox.Text        = $currentVersion
-    $commitPanel.Controls.Add($versionBox)
+    $releasePanel.Controls.Add($versionBox)
+    $releasePanel.Height = Add-ButtonRows $releasePanel @($btnBuildTest, $btnRunTest, $btnRelease) 170
 
-    $vHint = New-Object System.Windows.Forms.Label
-    $vHint.Text      = "(leer = behalten, Timestamp triggert trotzdem Update)"
-    $vHint.Location  = New-Object System.Drawing.Point(190, 123)
-    $vHint.AutoSize  = $true
-    $vHint.ForeColor = [System.Drawing.Color]::FromArgb(120,125,140)
-    $vHint.Font      = New-Object System.Drawing.Font("Segoe UI", 8.5)
-    $commitPanel.Controls.Add($vHint)
+    # --- Erweitert (einklappbar) ---
+    $btnAdv = New-Btn "Erweitert  [einblenden]" $false 230 32
+    $advToggle = New-SectionPanel 50
+    $advToggle.BackColor = $cBg
+    $btnAdv.Location = New-Object System.Drawing.Point(14, 8)
+    $advToggle.Controls.Add($btnAdv)
 
-    # --- Abschnitt: Gordin sync ---
-    $gordinPanel = New-SectionPanel 100
-    $gl = New-SectionLabel "1a  Gordin syncen (Core + Gordin-Plugins aus Gordin/GameHelper2)"
-    $gl.Location = New-Object System.Drawing.Point(14, 8)
-    $gordinPanel.Controls.Add($gl)
-    $btnGCore    = New-Btn "Core holen"      $false 150
-    $btnGPlugins = New-Btn "Plugins holen"   $false 150
-    $btnGAll     = New-Btn "Alles holen"     $false 150
-    $btnGCheck   = New-Btn "Update pruefen?" $false 160
-    $btnGCore.Location    = New-Object System.Drawing.Point(14, 32)
-    $btnGPlugins.Location = New-Object System.Drawing.Point(174, 32)
-    $btnGAll.Location     = New-Object System.Drawing.Point(334, 32)
-    $btnGCheck.Location   = New-Object System.Drawing.Point(14, 70)
-    $gordinPanel.Controls.AddRange(@($btnGCore, $btnGPlugins, $btnGAll, $btnGCheck))
+    $btnGCore    = New-Btn "Core holen"            $false 150 30
+    $btnGPlugins = New-Btn "Plugins holen"         $false 150 30
+    $btnPMord    = New-Btn "MordWraith"            $false 150 30
+    $btnPUp      = New-Btn "Upstream"              $false 150 30
+    $btnPSingle  = New-Btn "Einzeln..."            $false 150 30
+    $btnPAdd     = New-Btn "+ Plugin hinzu..."     $false 170 30
+    $btnPRem     = New-Btn "- Plugin entfernen"    $false 170 30
+    $btnPSln     = New-Btn "SLN: Plugin eintragen" $false 200 30
+    $btnPushCore = New-Btn "Nur Quellcode pushen"  $false 200 30
 
-    # --- Abschnitt: Plugin-Repos sync ---
-    $pluginsPanel = New-SectionPanel 136
-    $plbl = New-SectionLabel "1b  Plugin-Repos syncen (MordWraith + Upstream aus GitHub)"
-    $plbl.Location = New-Object System.Drawing.Point(14, 8)
-    $pluginsPanel.Controls.Add($plbl)
-    $btnPAll      = New-Btn "Alle holen"            $false 150
-    $btnPMord     = New-Btn "MordWraith"             $false 140
-    $btnPUp       = New-Btn "Upstream"               $false 130
-    $btnPSingle   = New-Btn "Einzeln..."             $false 120
-    $btnPAdd      = New-Btn "+ Plugin hinzu..."      $false 160
-    $btnPRem      = New-Btn "- Plugin entfernen"    $false 170
-    $btnPSln      = New-Btn "SLN: Plugin eintragen" $false 200
-    $btnPAll.Location    = New-Object System.Drawing.Point(14, 32)
-    $btnPMord.Location   = New-Object System.Drawing.Point(174, 32)
-    $btnPUp.Location     = New-Object System.Drawing.Point(324, 32)
-    $btnPSingle.Location = New-Object System.Drawing.Point(464, 32)
-    $btnPAdd.Location    = New-Object System.Drawing.Point(14, 70)
-    $btnPRem.Location    = New-Object System.Drawing.Point(194, 70)
-    $btnPSln.Location    = New-Object System.Drawing.Point(14, 106)
-    $pluginsPanel.Controls.AddRange(@($btnPAll, $btnPMord, $btnPUp, $btnPSingle, $btnPAdd, $btnPRem, $btnPSln))
-
-    # --- Abschnitt: Push + Publish ---
-    $pushPanel = New-SectionPanel 72
-    $pushLbl = New-SectionLabel "2  Pushen && Publish nach GitHub (MordWraith/Gamehelper)"
-    $pushLbl.Location = New-Object System.Drawing.Point(14, 8)
-    $pushPanel.Controls.Add($pushLbl)
-    $btnPushCore = New-Btn "Source pushen"   $false 160
-    $btnPublish  = New-Btn "Publish Release" $true  160
-    $btnPushCore.Location = New-Object System.Drawing.Point(14, 30)
-    $btnPublish.Location  = New-Object System.Drawing.Point(184, 30)
-    $pushPanel.Controls.AddRange(@($btnPushCore, $btnPublish))
-
-    # --- Abschnitt: Lokal ---
-    $localPanel = New-SectionPanel 72
-    $ll = New-SectionLabel "3  Lokal bauen && testen"
-    $ll.Location = New-Object System.Drawing.Point(14, 8)
-    $localPanel.Controls.Add($ll)
-    $btnBuild  = New-Btn "Build (Release)" $true  180
-    $btnRun    = New-Btn "Starten"         $false 150
-    $btnStatus = New-Btn "Status"          $false 130
-    $btnBuild.Location  = New-Object System.Drawing.Point(14, 30)
-    $btnRun.Location    = New-Object System.Drawing.Point(204, 30)
-    $btnStatus.Location = New-Object System.Drawing.Point(364, 30)
-    $localPanel.Controls.AddRange(@($btnBuild, $btnRun, $btnStatus))
+    $advPanel = New-SectionPanel 100
+    $advPanel.Visible = $false
+    $y = 8
+    foreach ($grp in @(
+        @("Gordin einzeln",   @($btnGCore, $btnGPlugins)),
+        @("Plugins einzeln",  @($btnPMord, $btnPUp, $btnPSingle)),
+        @("Plugin-Liste",     @($btnPAdd, $btnPRem, $btnPSln)),
+        @("Quellcode",        @($btnPushCore))
+    )) {
+        $gLbl = New-Object System.Windows.Forms.Label
+        $gLbl.Text      = $grp[0]
+        $gLbl.Location  = New-Object System.Drawing.Point(14, $y)
+        $gLbl.AutoSize  = $true
+        $gLbl.ForeColor = $cMuted
+        $gLbl.Font      = New-Object System.Drawing.Font("Segoe UI", 8.5)
+        $advPanel.Controls.Add($gLbl)
+        $y = Add-ButtonRows $advPanel $grp[1] ($y + 20)
+    }
+    $advPanel.Height = $y + 4
 
     # --- Scroll-Inhalt (letztes Control = ganz oben) ---
     $scroll.Controls.Clear()
-    foreach ($p in @($localPanel, $pushPanel, $commitPanel, $pluginsPanel, $gordinPanel)) {
+    foreach ($p in @($advPanel, $advToggle, $releasePanel, $pluginsPanel, $gordinPanel)) {
         $sep = New-Object System.Windows.Forms.Panel
         $sep.Dock = "Top"; $sep.Height = 8; $sep.BackColor = $cBg
         $scroll.Controls.Add($sep)
         $scroll.Controls.Add($p)
     }
-    $titleLbl = New-Object System.Windows.Forms.Label
-    $titleLbl.Text      = "Gamehelper Stabil - Gordin sync, Plugin-Repos, build, publish"
-    $titleLbl.Dock      = "Top"
-    $titleLbl.Height    = 28
-    $titleLbl.ForeColor = $cMuted
-    $titleLbl.Font      = $fUI
-    $titleLbl.Padding   = New-Object System.Windows.Forms.Padding(14,6,0,0)
-    $scroll.Controls.Add($titleLbl)
 
     $form.Controls.Add($scroll)
     $form.Controls.Add($runningLabel)
-    $form.Controls.Add($log)
     $form.Controls.Add($logLabel)
+    $form.Controls.Add($log)
     $form.Controls.Add($statusPanel)
 
     $script:MaintainGui = @{
@@ -1098,7 +1126,7 @@ public class Win32ConsoleStable {
     function Invoke-GuiWithCommit([string]$Act) {
         $msg = $commitBox.Text.Trim()
         if (-not $msg) {
-            [System.Windows.Forms.MessageBox]::Show("Bitte eine Commit-Nachricht eingeben.",
+            [System.Windows.Forms.MessageBox]::Show("Bitte eine Commit-Nachricht (Changelog) eingeben.",
                 "Commit-Nachricht fehlt", [System.Windows.Forms.MessageBoxButtons]::OK,
                 [System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
             return
@@ -1106,29 +1134,35 @@ public class Win32ConsoleStable {
         try { Invoke-MaintainGuiAction -ActionName $Act -CommitMessage $msg } catch {}
     }
 
-    # Gordin
+    $btnAdv.Add_Click({
+        $advPanel.Visible = -not $advPanel.Visible
+        $btnAdv.Text = if ($advPanel.Visible) { "Erweitert  [ausblenden]" } else { "Erweitert  [einblenden]" }
+    })
+
+    # Schritt 1: Gordin
+    $btnGAll.Add_Click({     try { Invoke-Gui "SyncGordinAll" }     catch {} })
     $btnGCore.Add_Click({    try { Invoke-Gui "SyncGordinCore" }    catch {} })
     $btnGPlugins.Add_Click({ try { Invoke-Gui "SyncGordinPlugins" } catch {} })
-    $btnGAll.Add_Click({     try { Invoke-Gui "SyncGordinAll" }     catch {} })
     $btnGCheck.Add_Click({
         try {
             if ($script:MaintainGui -and $script:MaintainGui['ActionRunning']) { return }
             $log.Clear()
-            $log.AppendText("Pruefe Gordin/GameHelper2 auf Updates...`r`n")
-            $remoteHash = (git ls-remote https://github.com/Gordin/GameHelper2.git HEAD 2>$null) -replace '\s.*',''
-            $syncFile   = Join-Path $Root ".gordin-last-sync"
-            $localHash  = if (Test-Path $syncFile) { (Get-Content $syncFile -Raw).Trim() } else { "" }
-            if (-not $remoteHash) {
+            $log.AppendText("Pruefe Gordin/GameHelper2 auf neues Release...`r`n")
+            . (Join-Path $Scripts "gordin-release.ps1")
+            $latest = Get-GordinLatestRelease
+            $last   = Get-GordinLastSync -Root $Root
+            $lastName = if ($last.Tag) { $last.Tag } elseif ($last.Commit) { $last.Commit.Substring(0,7) } else { "(noch nie gesynct)" }
+            if (-not $latest) {
                 $log.AppendText("Kein Zugriff auf GitHub (offline?).")
-            } elseif ($remoteHash -eq $localHash) {
-                $log.AppendText("Gordin ist aktuell. Kein Sync noetig.`r`n($remoteHash)")
+            } elseif ($latest.Commit -eq $last.Commit) {
+                $log.AppendText("Gordin ist aktuell: $($latest.Tag). Kein Sync noetig.")
             } else {
-                $log.AppendText("Gordin hat Aenderungen!`r`nRemote: $remoteHash`r`nLokal:  $(if ($localHash) { $localHash } else { '(noch nie gesynct)' })`r`n`r`nEmpfehlung: 'Alles holen' druecken.")
+                $log.AppendText("Neues Gordin-Release: $($latest.Tag)`r`nZuletzt uebernommen: $lastName`r`n`r`nEmpfehlung: 'Gordin uebernehmen' druecken.")
             }
         } catch { $log.AppendText("Fehler: $($_.Exception.Message)") }
     })
 
-    # Plugin-Repos
+    # Schritt 2: Plugins
     $btnPAll.Add_Click({    try { Invoke-Gui "SyncPlugins" }          catch {} })
     $btnPMord.Add_Click({   try { Invoke-Gui "SyncPluginsMordWraith" } catch {} })
     $btnPUp.Add_Click({     try { Invoke-Gui "SyncPluginsUpstream" }  catch {} })
@@ -1155,24 +1189,43 @@ public class Win32ConsoleStable {
         } catch { $log.AppendText("Fehler: $($_.Exception.Message)") }
     })
 
-    # Push + Publish
-    $btnPushCore.Add_Click({ try { Invoke-GuiWithCommit "PushSource" } catch {} })
-    $btnPublish.Add_Click({
+    # Schritt 3: Testen + Veroeffentlichen
+    $btnBuildTest.Add_Click({ try { Invoke-Gui "BuildTest" } catch {} })
+    $btnRunTest.Add_Click({   try { Invoke-Gui "RunTest" }   catch {} })
+    $btnRelease.Add_Click({
         try {
             if ($script:MaintainGui -and $script:MaintainGui['ActionRunning']) { return }
-            $msg = $commitBox.Text.Trim()
-            $ver   = $versionBox.Text.Trim()
-            $extra = if ($ver) { "-Version `"$ver`"" } else { "" }
-            Invoke-MaintainGuiAction -ActionName "Publish" -ExtraArgs $extra -CommitMessage $msg
+            $ver = $versionBox.Text.Trim()
+            if (-not $ver) { $ver = $currentVersion }
+            $answer = [System.Windows.Forms.MessageBox]::Show(
+                "Version $ver als GitHub-Release veroeffentlichen und den Quellcode nach MordWraith/Gamehelper pushen?`n`nDas ist fuer alle Nutzer sichtbar.",
+                "Veroeffentlichen", [System.Windows.Forms.MessageBoxButtons]::YesNo,
+                [System.Windows.Forms.MessageBoxIcon]::Question)
+            if ($answer -ne [System.Windows.Forms.DialogResult]::Yes) { return }
+            Invoke-MaintainGuiAction -ActionName "Release" -ExtraArgs "-Version `"$ver`"" -CommitMessage $commitBox.Text.Trim()
         } catch {}
     })
 
-    # Lokal
-    $btnBuild.Add_Click({  try { Invoke-Gui "Build" }  catch {} })
-    $btnRun.Add_Click({    try { Invoke-Gui "Run" }    catch {} })
-    $btnStatus.Add_Click({ try { Invoke-Gui "Status" } catch {} })
+    # Erweitert
+    $btnPushCore.Add_Click({ try { Invoke-GuiWithCommit "PushSource" } catch {} })
 
     try { Update-MaintainGuiStatus } catch {}
+
+    # Nur fuer Entwicklung: Fenster als PNG speichern statt anzeigen.
+    if ($SnapshotPath) {
+        $form.Height = 1100
+        $form.Show()
+        [System.Windows.Forms.Application]::DoEvents()
+        if ($SnapshotExpanded) { $btnAdv.PerformClick() }
+        Start-Sleep -Milliseconds 500
+        [System.Windows.Forms.Application]::DoEvents()
+        $bmp = New-Object System.Drawing.Bitmap($form.Width, $form.Height)
+        $form.DrawToBitmap($bmp, (New-Object System.Drawing.Rectangle(0, 0, $form.Width, $form.Height)))
+        $bmp.Save($SnapshotPath, [System.Drawing.Imaging.ImageFormat]::Png)
+        $bmp.Dispose()
+        $form.Close()
+        return
+    }
     try { [void]$form.ShowDialog() } catch {}
 }
 

@@ -1,12 +1,21 @@
 # Pull upstream Gordin/GameHelper2 into this fork (maintainer workflow).
+# Standard: neuestes Release-Tag (vX.Y.Z). Mit -Ref main wird stattdessen der Branch-Stand geholt.
 param(
     [string]$TargetRoot = (Split-Path $PSScriptRoot -Parent),
+    [string]$Ref = "",
     [ValidateSet("CoreOnly", "Plugins", "AllGordinPlugins")]
     [string]$Mode = "CoreOnly",
     [string[]]$PluginNames = @("AutoHotKeyTrigger", "Radar", "HealthBars", "PreloadAlert", "LootValue", "PickupHelper")  # nur fuer Mode=Plugins relevant
 )
 
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "gordin-release.ps1")
+
+# Diese Plugins in Gordins Repo NICHT uebernehmen:
+#  RunecraftHelper: Yokkens Version (kommt ueber sync-plugin-repos)
+#  SamplePluginTemplate: nur Vorlage;  WorldDrawing: wuerde fuer alle automatisch aktiv
+# Gordins Standard-Plugins (u.a. PlayerBuffBar) haben Vorrang vor gleichnamigen eigenen Plugins.
+$ExcludedGordinPlugins = @("RunecraftHelper", "SamplePluginTemplate", "WorldDrawing")
 
 function Invoke-RobocopyMirror {
     param([string]$Source, [string]$Destination)
@@ -18,7 +27,18 @@ function Invoke-RobocopyMirror {
 
 $upstream = Join-Path $env:TEMP "gordin-gh2-sync"
 if (Test-Path $upstream) { Remove-Item $upstream -Recurse -Force }
-git clone --depth 1 --progress https://github.com/Gordin/GameHelper2.git $upstream
+if ([string]::IsNullOrWhiteSpace($Ref)) {
+    $release = Get-GordinLatestRelease
+    if (-not $release) { throw "Kein Gordin-Release gefunden (offline?)." }
+    $Ref = $release.Tag
+    Write-Host "Neuestes Gordin-Release: $Ref" -ForegroundColor Cyan
+}
+if ($Ref -eq "main") {
+    git clone --depth 1 --progress $script:GordinRepoUrl $upstream
+} else {
+    git clone --depth 1 --branch $Ref --progress $script:GordinRepoUrl $upstream
+}
+if ($LASTEXITCODE -ne 0) { throw "git clone fehlgeschlagen (Ref $Ref)." }
 
 # Eigene Version vor dem Sync merken
 $csprojPath   = Join-Path $TargetRoot "GameHelper\GameHelper.csproj"
@@ -55,12 +75,13 @@ if ($savedVersion -and (Test-Path $csprojPath)) {
             $vNode.Version = $savedVersion
             $xml.Save($csprojPath)
         }
+        # FileVersion = eigene Zaehlung (der Launcher vergleicht sie fuer Updates).
+        # AssemblyVersion bleibt bei Gordins Core-Version: sein Plugin-Updater prueft plugin.json "min" dagegen.
         foreach ($pg in $pgs) {
-            if ($pg.AssemblyVersion) { $pg.AssemblyVersion = "$savedVersion.0" }
-            if ($pg.FileVersion)     { $pg.FileVersion     = "$savedVersion.0" }
+            if ($pg.FileVersion) { $pg.FileVersion = "$savedVersion.0" }
         }
         $xml.Save($csprojPath)
-        Write-Host "Version wiederhergestellt: $gordinVer (Gordin) -> $savedVersion (stabil)" -ForegroundColor Cyan
+        Write-Host "Version: Datei/Produkt $savedVersion (eigene Zaehlung), Assembly $gordinVer (Gordin-Core)" -ForegroundColor Cyan
     } catch {
         Write-Warning "Version konnte nicht wiederhergestellt werden: $_"
     }
@@ -70,6 +91,7 @@ if ($Mode -eq "AllGordinPlugins") {
     # Automatisch alle Plugins aus Gordins Repo erkennen
     $PluginNames = @(Get-ChildItem (Join-Path $upstream "Plugins") -Directory -ErrorAction SilentlyContinue |
         Where-Object { Get-ChildItem $_.FullName -Filter "*.csproj" -ErrorAction SilentlyContinue } |
+        Where-Object { $ExcludedGordinPlugins -notcontains $_.Name } |
         Select-Object -ExpandProperty Name)
     Write-Host "Gordin Plugins erkannt: $($PluginNames -join ', ')" -ForegroundColor DarkGray
 }
@@ -114,8 +136,34 @@ if ($Mode -eq "Plugins" -or $Mode -eq "AllGordinPlugins") {
     }
 }
 
+# Eigene Anpassungen an Gordins Code (scripts\gordin-patches\*.patch) erneut einspielen.
+$patchDir = Join-Path $PSScriptRoot "gordin-patches"
+$patchProblems = @()
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"   # git schreibt bei --check nach stderr; das ist hier kein Fehler
+if (Test-Path $patchDir) {
+    foreach ($patch in (Get-ChildItem $patchDir -Filter "*.patch" | Sort-Object Name)) {
+        & git -C $TargetRoot apply --check --reverse $patch.FullName 2>$null
+        if ($LASTEXITCODE -eq 0) { Write-Host "Patch bereits enthalten: $($patch.Name)" -ForegroundColor DarkGray; continue }
+        & git -C $TargetRoot apply --check $patch.FullName 2>$null
+        if ($LASTEXITCODE -eq 0) {
+            & git -C $TargetRoot apply $patch.FullName
+            Write-Host "Patch angewendet: $($patch.Name)" -ForegroundColor Cyan
+        } else {
+            $patchProblems += $patch.Name
+            Write-Warning "Patch passt nicht mehr: $($patch.Name) - bitte von Hand anpassen und neu erzeugen."
+        }
+    }
+}
+$ErrorActionPreference = $prevEap
+$global:LASTEXITCODE = 0
+
 $syncFile = Join-Path $TargetRoot ".gordin-last-sync"
 try { (git -C $upstream rev-parse HEAD 2>$null).Trim() | Set-Content $syncFile -Encoding ASCII } catch {}
+try { $Ref | Set-Content (Join-Path $TargetRoot ".gordin-last-sync-tag") -Encoding ASCII } catch {}
 
 Write-Host ""
-Write-Host "sync-gordin complete ($Mode)." -ForegroundColor Green
+Write-Host "sync-gordin complete ($Mode, $Ref)." -ForegroundColor Green
+if ($patchProblems.Count -gt 0) {
+    Write-Host "ACHTUNG: Patches nicht angewendet: $($patchProblems -join ', ')" -ForegroundColor Yellow
+}

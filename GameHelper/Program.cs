@@ -26,8 +26,25 @@ namespace GameHelper
             return !string.Equals(myExe, "GameHelper.exe", StringComparison.OrdinalIgnoreCase);
         }
 
-        private static async Task Main()
+        private static async Task Main(string[] args)
         {
+            // Gordins Plugin-Packaging (Plugins/Directory.Build.targets ruft GameHelper.dll --pack-plugin auf).
+            // Ohne diese Abzweigung wuerde der Overlay starten und der Build haengen.
+            if (args is ["--pack-plugin", var inputs])
+            {
+                try
+                {
+                    Plugin.PluginBuilder.Build(inputs);
+                }
+                catch (Exception ex)
+                {
+                    Console.Error.WriteLine($"Plugin packaging failed: {ex.Message}");
+                    Environment.ExitCode = 1;
+                }
+
+                return;
+            }
+
             // If the user started GameHelper.exe directly (not via launcher),
             // redirect to GameHelper.App.exe so they get update checks.
             if (!WasStartedByLauncher())

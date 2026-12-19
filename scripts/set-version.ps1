@@ -75,7 +75,10 @@ function Set-ProjectVersion {
 
         $xml = Get-Content $csproj -Raw
         $xml = $xml -replace '<Version>[^<]+</Version>', "<Version>$Version</Version>"
-        $xml = $xml -replace '<AssemblyVersion>[^<]+</AssemblyVersion>', "<AssemblyVersion>$assemblyVersion</AssemblyVersion>"
+        # GameHelper.dll behaelt die AssemblyVersion von Gordins Core (Plugin-Updater vergleicht plugin.json "min" damit).
+        if ((Split-Path $csproj -Leaf) -ne "GameHelper.csproj") {
+            $xml = $xml -replace '<AssemblyVersion>[^<]+</AssemblyVersion>', "<AssemblyVersion>$assemblyVersion</AssemblyVersion>"
+        }
         $xml = $xml -replace '<FileVersion>[^<]+</FileVersion>', "<FileVersion>$fileVersion</FileVersion>"
         Set-Content $csproj $xml -Encoding UTF8
         Write-Host "  Version $Version -> $(Split-Path $csproj -Parent | Split-Path -Leaf)" -ForegroundColor DarkGray

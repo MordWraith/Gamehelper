@@ -34,16 +34,24 @@ namespace Conquerors
     internal sealed record Card(Rect Bounds, Stack? Stack);
 
     // Keep a four-slot stride for both rows, even on smaller battlefields.
-    internal readonly record struct FormationLayout(int Columns, bool RequiresSiege)
+    internal readonly record struct FormationLayout(int Columns, int? SiegeColumn = null)
     {
+        // Columns count from one on the left. Both Picts Ritual battlefields mirror
+        // the catapult placement. Back 2 was observed in the campaign version.
+        public static FormationLayout ForSiege(int columns, string missionId)
+        {
+            var column = missionId is "Conquerors_G3Q3_PictsRitual" or "Conquerors_Picts_Ritual_Endgame" ? 2 : 3;
+            return new FormationLayout(columns, column <= columns ? column : null);
+        }
+
         public bool InGrid(int slot) => slot % 4 < this.Columns;
-        public bool IsSiegeSlot(int slot) => this.RequiresSiege && slot == 6; // Back 3
+        public bool IsSiegeSlot(int slot) => this.SiegeColumn is int column && slot == 4 + (column - 1);
         public bool CanPlace(int slot) => this.InGrid(slot) && !this.IsSiegeSlot(slot);
     }
 
     internal sealed record Enemy(string Name, Stack?[] Slots, int RequiredPower)
     {
-        public FormationLayout Layout { get; init; } = new(4, false);
+        public FormationLayout Layout { get; init; } = new(4);
         public int Power => this.Slots.Sum(s => s?.Power ?? 0);
     }
 
@@ -62,6 +70,7 @@ namespace Conquerors
         [StructLayout(LayoutKind.Explicit, Pack = 1)]
         private struct MissionRow
         {
+            [FieldOffset(0)] public nint Id;
             [FieldOffset(24)] public nint Name;
             [FieldOffset(40)] public byte RequiresSiege;
             [FieldOffset(41)] public int RequiredPower;
@@ -163,9 +172,25 @@ namespace Conquerors
             return this.types[address] = troop;
         }
 
+        private static bool IsFormation(UiElementBase? grid) => grid?.TotalChildrens is 4 or 6 or 8;
+
+        private static UiElementBase? FindMissions(UiElementBase map)
+        {
+            // The mission layer moves among the map's children (15 or 18 on observed layouts).
+            // Identify it by the army bar, which remains present even without a selection.
+            for (var i = 0; i < map.TotalChildrens; i++)
+            {
+                if (map[i] is { TotalChildrens: >= 4, IsVisible: true } layer &&
+                    IsFormation(layer[3]?[1]))
+                    return layer;
+            }
+
+            return null;
+        }
+
         private Card[]? ReadCards(UiElementBase? grid, bool reserve = false)
         {
-            if (grid == null || (reserve ? grid.TotalChildrens > 256 : grid.TotalChildrens is not (4 or 6 or 8))) return null;
+            if (grid == null || (reserve ? grid.TotalChildrens > 256 : !IsFormation(grid))) return null;
             var cards = new Card[grid.TotalChildrens];
             for (var i = 0; i < cards.Length; i++)
             {
@@ -220,33 +245,55 @@ namespace Conquerors
             return int.TryParse(new string(text.Where(char.IsAsciiDigit).ToArray()), out var n) ? n : 0;
         }
 
-        private static FormationLayout ReadLayout(string name, int requiredPower, int gridWidth, params ReadOnlySpan<nint> controllers)
+        private static FormationLayout ReadLayout(nint controller, string name, int requiredPower, int gridWidth)
         {
-            foreach (var controller in controllers)
+            if (Core.Process.TryRead<nint>(controller + SelectedMissionOffset, out var address) &&
+                address != 0 && Core.Process.TryRead<MissionRow>(address, out var mission) &&
+                mission.Rows == 2 && mission.Columns is >= 2 and <= 4 && mission.RequiresSiege <= 1 &&
+                (mission.RequiredPower == 0 || requiredPower == 0 || mission.RequiredPower == requiredPower) &&
+                (Text(mission.Name) is not { Length: > 0 } title || title == name))
             {
-                if (controller != 0 &&
-                    Core.Process.TryRead<nint>(controller + SelectedMissionOffset, out var address) &&
-                    address != 0 && Core.Process.TryRead<MissionRow>(address, out var mission) &&
-                    mission.Rows == 2 && mission.Columns is >= 2 and <= 4 && mission.RequiresSiege <= 1 &&
-                    (mission.RequiredPower == 0 || requiredPower == 0 || mission.RequiredPower == requiredPower) &&
-                    (Text(mission.Name) is not { Length: > 0 } title || string.Equals(title, name, StringComparison.OrdinalIgnoreCase)))
+                return mission.RequiresSiege == 1
+                    ? FormationLayout.ForSiege(mission.Columns, Text(mission.Id))
+                    : new FormationLayout(mission.Columns);
+            }
+
+            return new FormationLayout(gridWidth);
+        }
+
+        private Enemy? ReadEnemy(UiElementBase? controller)
+        {
+            if (controller is not { IsVisible: true }) return null;
+            var panel = controller[0];
+            if (panel is not { IsVisible: true }) return null;
+            var body = panel[0]?[1]?[0]?[0];
+            if (body == null) return null;
+
+            // Requirements can appear above the power and formation or below both.
+            // Match the sections without relying on localized text or display order.
+            UiElementBase? grid = null;
+            var required = 0;
+            var shown = 0;
+            for (var i = 0; i < body.TotalChildrens; i++)
+            {
+                var section = body[i];
+                if (section is { TotalChildrens: 3 })
+                    required = Number(section[2]?[1]?[1]);
+                else if (section is { TotalChildrens: 1 } && section[0] is { } content)
                 {
-                    return new FormationLayout(mission.Columns, mission.RequiresSiege == 1 && mission.Columns >= 3);
+                    if (IsFormation(content))
+                        grid = content;
+                    else if (content[0] is { TotalChildrens: 3 } power)
+                        shown = Number(power[2]);
                 }
             }
 
-            return new FormationLayout(gridWidth, false);
-        }
+            var cards = this.ReadCards(grid);
+            if (cards == null) return null;
 
-        private static Enemy? BuildEnemy(
-            string name,
-            Card[] cards,
-            int required,
-            int shown,
-            int width,
-            FormationLayout layout)
-        {
-            if (name.Length == 0) return null;
+            var name = UiElementBase.ReadLabelText(panel[1]?[2]?.Address ?? 0);
+            var width = cards.Length / 2;
+            var layout = ReadLayout(controller.Address, name, required, width);
             // Row II is above row I. Corrupted Hamlet still has eight UI children,
             // with columns 3 and 4 hidden at the end of each row.
             var slots = new Stack?[8];
@@ -257,53 +304,18 @@ namespace Conquerors
             }
 
             var enemy = new Enemy(name, slots, required) { Layout = layout };
-            return enemy.Power > 0 && (shown == 0 || shown == enemy.Power) ? enemy : null;
-        }
-
-        private Enemy? ReadEnemy(UiElementBase? controller)
-        {
-            if (controller is not { IsVisible: true }) return null;
-            var panel = controller[0];
-            if (panel is not { IsVisible: true }) return null;
-            var body = panel[0]?[1]?[0]?[0];
-            var cards = this.ReadCards(body?[3]?[0]);
-            if (cards == null) return null;
-
-            var name = UiElementBase.ReadLabelText(panel[1]?[2]?.Address ?? 0);
-            var required = Number(body?[1]?[2]?[1]?[1]);
-            var shown = Number(body?[2]?[0]?[0]?[2]);
-            var width = cards.Length / 2;
-            var layout = ReadLayout(name, required, width, controller.Address);
-            return BuildEnemy(name, cards, required, shown, width, layout);
-        }
-
-        private Enemy? ReadAtlasEnemy(UiElementBase popup)
-        {
-            var panel = popup[1];
-            if (panel is not { IsVisible: true }) return null;
-            var body = panel[25];
-            if (body is not { IsVisible: true } || body[2] is not { IsVisible: true } gridParent) return null;
-            var cards = this.ReadCards(gridParent[0]);
-            if (cards == null) return null;
-
-            var name = panel[0] is { IsVisible: true } title ? UiElementBase.ReadLabelText(title.Address) : string.Empty;
-            var required = Number(body[3]?[2]?[0]?[1]);
-            var shown = Number(body[1]?[0]?[0]?[2]);
-            var width = cards.Length / 2;
-            var layout = ReadLayout(name, required, width, popup.Address, panel.Address, body.Address);
-            return BuildEnemy(name, cards, required, shown, width, layout);
+            return name.Length > 0 && enemy.Power > 0 && (shown == 0 || shown == enemy.Power) ? enemy : null;
         }
 
         public Battle? Read(ImportantUiElements ui, UiElementBase map, bool pinned)
         {
-            var missions = map[15];
-            if (missions is not { IsVisible: true }) return null;
+            var missions = FindMissions(map);
+            if (missions == null) return null;
             var enemy = this.ReadEnemy(missions[0]);
             // Completed missions only expose the tooltip. Prefer an explicit
             // selection if the mouse happens to cross another map icon.
-            // Atlas (Endgame) encounters open in map[20][1] instead of map[15][0].
             if (enemy == null && map[20] is { IsVisible: true } tooltip)
-                enemy = this.ReadEnemy(tooltip[2]) ?? this.ReadAtlasEnemy(tooltip);
+                enemy = this.ReadEnemy(tooltip[2]);
             if (!Core.Process.TryRead<nint>(ui.Address + ArmyPanelOffset, out var address)) return null;
             var selector = ui.GetPanelAt(address);
             var editing = selector?.IsVisible == true;

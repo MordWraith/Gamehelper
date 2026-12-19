@@ -1,9 +1,0 @@
-{
-  "name": "Atlas",
-  "version": "1.0.1",
-  "description": "Atlas overlay: map labels, content search and routes, Expedition, Ritual, hideouts and factions.",
-  "repository": "https://github.com/yokkenUA/Atlas",
-  "gameHelper": {
-    "min": "3.0.8"
-  }
-}

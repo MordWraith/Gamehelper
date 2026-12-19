@@ -31,7 +31,6 @@ namespace Downloader
 
             {
 
-              "Atlas": { "Enable": true, "AutoStart": true },
 
               "AutoHotKeyTrigger": { "Enable": false, "AutoStart": false },
 
@@ -41,7 +40,6 @@ namespace Downloader
 
               "Hiveblood": { "Enable": true, "AutoStart": true },
 
-              "LootTracker": { "Enable": true, "AutoStart": true },
 
               "LootValue": { "Enable": true, "AutoStart": true },
 
@@ -53,7 +51,6 @@ namespace Downloader
 
               "RitualHelper": { "Enable": true, "AutoStart": true },
 
-              "RunecraftHelper": { "Enable": true, "AutoStart": true },
 
               "SekhemaHelper": { "Enable": true, "AutoStart": true },
 

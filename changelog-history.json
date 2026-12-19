@@ -1,6 +1,22 @@
 ﻿{
     "releases":  [
                      {
+                         "version":  "1.5.22",
+                         "published":  "2026-12-19T20:18:40.9571487Z",
+                         "changelog":  [
+                                           "Update to Gordin v3.0.10 (Radar map content, Conquerors updates, built-in plugin updater)",
+                                           "Settings header now shows the Gordin base version",
+                                           "Atlas, LootTracker and RunecraftHelper are no longer bundled: add them via Settings \u003e Plugins \u003e Add from GitHub (existing installs keep their copy)"
+                                       ]
+                     },
+                     {
+                         "version":  "1.5.21",
+                         "published":  "2026-12-18T14:21:00.8188118Z",
+                         "changelog":  [
+                                           "Yokken Update"
+                                       ]
+                     },
+                     {
                          "version":  "1.5.20",
                          "published":  "2026-12-17T17:17:28.0646738Z",
                          "changelog":  [

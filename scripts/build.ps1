@@ -200,7 +200,7 @@ function Remove-DeployDirectory {
         $details = ($blockers | ForEach-Object { "$($_.ProcessName).exe (PID $($_.Id))" }) -join ', '
         throw @"
 Deploy nach '$TargetDir' blockiert: GameHelper laeuft noch aus diesem Ordner ($details).
-Bitte GameHelper schliessen und rebuild-test erneut ausfuehren.
+Bitte GameHelper schliessen und den Test-Build erneut starten (maintain: Testbuild).
 "@
     }
 
@@ -214,7 +214,7 @@ Bitte GameHelper schliessen und rebuild-test erneut ausfuehren.
     catch {
         throw @"
 Ordner '$TargetDir' konnte nicht geleert werden. Meist blockiert ein noch laufender GameHelper oder Antivirus die DLLs.
-Bitte GameHelper schliessen, ggf. PoE beenden, und rebuild-test erneut starten.
+Bitte GameHelper schliessen, ggf. PoE beenden, und den Test-Build erneut starten (maintain: Testbuild).
 Details: $($_.Exception.Message)
 "@
     }
@@ -243,6 +243,21 @@ function Test-LauncherDeploy {
     }
 }
 
+function Remove-PluginManifests {
+    # Gordins Plugin-Updater behandelt Ordner mit plugin.json als "verwaltet" (neue Installationen
+    # starten dort deaktiviert). Diese Verteilung liefert die Plugins selbst aus -> plugin.json entfernen.
+    param([string]$TargetPublishDir)
+    $pluginsRoot = Join-Path $TargetPublishDir "Plugins"
+    if (-not (Test-Path $pluginsRoot)) { return }
+    Get-ChildItem $pluginsRoot -Directory | ForEach-Object {
+        $manifest = Join-Path $_.FullName "plugin.json"
+        if (Test-Path $manifest) {
+            Remove-Item $manifest -Force
+            Write-Host "  plugin.json entfernt: $($_.Name)" -ForegroundColor DarkGray
+        }
+    }
+}
+
 function Test-PluginDeploy {
     param([string]$TargetPublishDir)
 
@@ -251,11 +266,8 @@ function Test-PluginDeploy {
         @{ Plugin = "HealthBars"; Files = @("HealthBars.dll", "Textures\full_bar.png", "Textures\hollow_bar.png") },
         @{ Plugin = "Radar"; Files = @("Radar.dll", "icons.png", "important_tgt_files.txt") },
         @{ Plugin = "RitualHelper"; Files = @("RitualHelper.dll", "item_names.json") },
-        @{ Plugin = "RunecraftHelper"; Files = @("RunecraftHelper.dll") },
         @{ Plugin = "SekhemaHelper"; Files = @("SekhemaHelper.dll") },
         @{ Plugin = "AuraTracker"; Files = @("AuraTracker.dll") },
-        @{ Plugin = "Atlas"; Files = @("Atlas.dll") },
-        @{ Plugin = "LootTracker"; Files = @("LootTracker.dll") },
         @{ Plugin = "LootValue"; Files = @("LootValue.dll") },
         @{ Plugin = "StashValueByZx0"; Files = @("StashValueByZx0.dll") },
         @{ Plugin = "AmanamuVoidAlert"; Files = @("AmanamuVoidAlert.dll") },
@@ -338,8 +350,7 @@ function Repair-PluginsJson {
 }
 
 if (-not (Test-Path $Solution)) {
-    Write-Host "Solution nicht gefunden. Fuehre zuerst setup-project.ps1 aus." -ForegroundColor Red
-    & (Join-Path $Root "setup-project.ps1")
+    throw "Solution nicht gefunden: $Solution"
 }
 
 Write-Host "=== Build ($Configuration) -> $PublishDir ===" -ForegroundColor Cyan
@@ -422,6 +433,7 @@ try {
     }
 
     Seed-PluginDefaultConfigs -ProjectRoot $Root -TargetPublishDir $PublishDir
+    Remove-PluginManifests -TargetPublishDir $PublishDir
     Test-LauncherDeploy -TargetPublishDir $PublishDir
     Test-PluginDeploy -TargetPublishDir $PublishDir
 

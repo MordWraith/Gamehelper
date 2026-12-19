@@ -55,6 +55,7 @@ namespace Radar
         private ActiveCoroutine? onGameClose;
         private ActiveCoroutine? onAreaChange;
         private IntPtr observedAreaInstanceAddress;
+        private MapContent mapContent = new();
         private string observedAreaHash = string.Empty;
 
         private string currentAreaName = string.Empty;
@@ -102,15 +103,28 @@ namespace Radar
         // instance. Fed by the awake-entity pass and a throttled scan of the game's larger-range
         // SleepingEntities map, so they appear well beyond the network bubble and persist once seen.
         private const int TrackedScanIntervalMs = 1000;
+        private static bool IsSupplyDoodad(string path) =>
+            path is "Metadata/MiscellaneousObjects/Doodad" or "Metadata/MiscellaneousObjects/Conquerors/Doodad_Conquerors";
+
+        private const string SupplyModelPrefix = "Metadata/Terrain/Doodads/Leagues/Conquerors/Supplies/";
+        private long nextSupplyScanTime;
+        private long nextAbyssScanTime;
+        private AbyssScatter abyssScatter = new();
         private readonly record struct TrackedNode(Vector2 GridPos, float Height, string Category, string IconKey)
         {
             public bool IsOpened { get; init; }
+            public bool IsClosed { get; init; }
+            public bool IsEstimate { get; init; }
         }
 
         private readonly Dictionary<string, ConcurrentDictionary<string, TrackedNode>> trackedNodesByArea = new();
         private ConcurrentDictionary<string, TrackedNode> trackedNodes = new();
         private long nextTrackedScanTime;
         private Task? pendingTrackedScanTask;
+
+        // Sleeping markers only survive until the next scan, unlike cached static markers.
+        private readonly record struct SleepingMarker(EntityNodeKey Key, Vector2 GridPos, float Height, string IconKey, string? Rewards = null);
+        private volatile SleepingMarker[] sleepingMarkers = [];
 
         private string SettingPathname => Path.Join(this.DllDirectory, "config", "settings.txt");
 
@@ -231,6 +245,13 @@ namespace Radar
 
             ImGui.Separator();
             ImGui.NewLine();
+            ImGui.Checkbox(this.PluginText.Label("settings.map_content", "Show map content", "RadarMapContent"), ref this.Settings.ShowMapContent);
+            if (this.Settings.ShowMapContent)
+            {
+                ImGui.DragFloat2(this.PluginText.Label("settings.content_offset", "Map content offset", "RadarContentOffset"), ref this.Settings.MapContentOffset, 1f);
+                ImGui.SliderFloat(this.PluginText.Label("settings.content_size", "Map content icon size", "RadarContentSize"), ref this.Settings.MapContentSize, 20, 72);
+            }
+
             ImGui.Checkbox(this.PluginText.Label("settings.hide_network_bubble", "Hide Entities outside the network bubble", "RadarHideNetworkBubble"), ref this.Settings.HideOutsideNetworkBubble);
             ImGui.Checkbox(this.PluginText.Label("settings.show_player_names", "Show Player Names", "RadarShowPlayerNames"), ref this.Settings.ShowPlayersNames);
             ImGuiHelper.ToolTip(this.PluginText.T("settings.show_player_names.tooltip", "This button will not work while Player is in the Scourge."));
@@ -319,6 +340,12 @@ namespace Radar
                     this.PluginText);
 
                 this.Settings.DrawIconsSettingToImGui(
+                    this.PluginText.T("icons.essence", "Essence Icons"),
+                    this.Settings.EssenceIcons,
+                    this.PluginText.T("icons.essence.help", "Show crystals and paths until the encounter is activated."),
+                    this.PluginText);
+
+                this.Settings.DrawIconsSettingToImGui(
                     this.PluginText.T("icons.ritual", "Ritual Icons"),
                     this.Settings.RitualIcons,
                     this.PluginText.T("icons.ritual.help", "Icon for Ritual rune objects."),
@@ -327,7 +354,7 @@ namespace Radar
                 this.Settings.DrawIconsSettingToImGui(
                     this.PluginText.T("icons.abyss", "Abyss Icons"),
                     this.Settings.AbyssIcons,
-                    this.PluginText.T("icons.abyss.help", "Icons for Abyss nodes. 'Other' matches any remaining Abyss-path entity."),
+                    this.PluginText.T("icons.abyss.help", "Dim pit icons are estimates. Radar hides closed pits and shows a path only to the nearest remaining pit."),
                     this.PluginText);
 
                 this.Settings.DrawIconsSettingToImGui(
@@ -430,8 +457,16 @@ namespace Radar
 
             var trackingHeight = playerRender.TerrainHeight;
 
-            // Remember supplies before path collection, even when neither map is visible.
+            var content = this.Settings.ShowMapContent && !areaDetails.IsHideout && !areaDetails.IsTown
+                ? this.mapContent : null;
+            this.mapContent.Breaches.Clear();
+            this.mapContent.Essences.Clear();
+            // The Breach path also needs the preload signal when the summary is hidden.
+            this.mapContent.ReadArea(currentAreaInstance, RunestoneTgtPrefix);
+
+            // Remember static entities before path collection, even when neither map is visible.
             var findPois = this.Settings.ShowImportantPOI && this.entityPois.HasMissing;
+            var suppliesEnabled = this.Settings.SuppliesIcons.TryGetValue(RadarSettings.SuppliesChestKey, out var suppliesIcon) && suppliesIcon.Draw;
             Entity? playerOther = null;
             foreach (var entry in currentAreaInstance.AwakeEntities)
             {
@@ -441,14 +476,24 @@ namespace Radar
                     this.entityPois.Observe(entity);
                 }
 
+                if (entity.IsValid && (content != null || MapContent.IsBreachTarget(entity.Path) || entity.Path == MapContent.EssencePath))
+                {
+                    this.mapContent.Observe(entity);
+                }
+
                 if (entity.EntitySubtype == EntitySubtypes.PlayerOther)
                 {
                     playerOther ??= entity;
                 }
+                else if (entity.IsValid && entity.Path.Contains("AbyssFinalNodeBase", StringComparison.Ordinal) &&
+                         entity.TryGetComponent<Render>(out var pitRender))
+                {
+                    ObservePit(this.trackedNodes, entity, pitRender);
+                }
                 else if (entity.EntitySubtype == EntitySubtypes.SuppliesChest &&
                          entity.TryGetComponent<Render>(out var suppliesRender))
                 {
-                    RecordSuppliesChest(this.trackedNodes, entity, suppliesRender);
+                    ObserveSupplyOpening(this.trackedNodes, entity, suppliesRender);
                 }
             }
 
@@ -461,9 +506,44 @@ namespace Radar
                 }
             }
 
+            foreach (var marker in this.sleepingMarkers)
+            {
+                if (marker.IconKey == "Essence")
+                {
+                    if (!this.Settings.HideOutsideNetworkBubble &&
+                        (!currentAreaInstance.AwakeEntities.TryGetValue(marker.Key, out var awake) || !awake.IsValid))
+                    {
+                        this.mapContent.ObserveEssence(marker.Key.id, marker.GridPos, marker.Height, marker.Rewards);
+                    }
+                }
+                else if (MapContent.IsBreachTarget(marker.IconKey))
+                {
+                    if (!this.Settings.HideOutsideNetworkBubble)
+                    {
+                        this.mapContent.ObserveBreach(marker.GridPos, marker.Height, marker.IconKey == MapContent.BreachStabiliserPath);
+                    }
+                }
+                else
+                {
+                    content?.ObserveSpirit(marker.IconKey, marker.Key.id);
+                }
+            }
+
+            if (this.mapContent.BreachPreview is { } preview)
+            {
+                var heights = currentAreaInstance.GridHeightData;
+                var height = (uint)preview.Y < heights.Length && (uint)preview.X < heights[(int)preview.Y].Length
+                    ? heights[(int)preview.Y][(int)preview.X] : 0f;
+                this.mapContent.Breaches[preview] = height;
+            }
+
             this.CollectEntityPaths();
             this.RebuildEntityPaths();
-            this.RebuildTrackedNodes();
+            this.RebuildTrackedNodes(suppliesEnabled);
+            if (content != null && !Core.States.InGameStateObject.GameUi.WorldMapPanel.IsVisible)
+            {
+                content.Draw(this.Settings, this.PluginText);
+            }
 
             if (largeMap.IsVisible && !Core.States.InGameStateObject.GameUi.WorldMapPanel.IsVisible)
             {
@@ -915,7 +995,7 @@ namespace Radar
                 // Only launch if no previous task is still running
                 if (this.pendingPathTask == null || this.pendingPathTask.IsCompleted)
                 {
-                    // Skip reached POIs — see the note in RebuildEntityPaths. Safe because the
+                    // Skip reached POIs â€” see the note in RebuildEntityPaths. Safe because the
                     // previous task has completed and this is a private list for the new task.
                     var snap = this.poiSnapshot.Where(p => !this.IsReached(p.cacheKey)).ToList();
                     var wd = walkableData;
@@ -1165,7 +1245,7 @@ namespace Radar
                     hasAzmeriMinimapIcon = true;
                 }
 
-                if (this.Settings.HideOutsideNetworkBubble && !entityValue.IsValid)
+                if (!entityValue.IsValid && (this.Settings.HideOutsideNetworkBubble || isAzmeriSpiritCandidate))
                 {
                     continue;
                 }
@@ -1210,21 +1290,8 @@ namespace Radar
                         icon.UV1);
                 }
 
-                IconPicker? azmeriSpiritIcon = null;
-                if (isAzmeriSpiritCandidate && hasAzmeriMinimapIcon)
-                {
-                    foreach (var (spiritPath, displayKey) in RadarSettings.AzmeriSpiritPathMap)
-                    {
-                        if (entityValue.Path.StartsWith(spiritPath, StringComparison.Ordinal) &&
-                            azmeriSpiritIcons.TryGetValue(displayKey, out var spiritIcon))
-                        {
-                            azmeriSpiritIcon = spiritIcon;
-                            break;
-                        }
-                    }
-                }
-
-                if (azmeriSpiritIcon != null)
+                if (hasAzmeriMinimapIcon && SpiritIconKey(entityValue.Path) is { } spiritKey &&
+                    azmeriSpiritIcons.TryGetValue(spiritKey, out var azmeriSpiritIcon))
                 {
                     DrawIcon(azmeriSpiritIcon);
                     continue;
@@ -1274,7 +1341,7 @@ namespace Radar
                         if (strongboxKey != null)
                         {
                             // Record into the tracked cache (drawn from there so it persists and
-                            // merges with the sleeping scan — strongboxes are static).
+                            // merges with the sleeping scan â€” strongboxes are static).
                             this.RecordTrackedNode("strongbox", strongboxKey, ePos, entityRender.TerrainHeight);
                             break;
                         }
@@ -1500,23 +1567,10 @@ namespace Radar
                         }
                         else if (entityValue.EntityCustomGroup == RadarSettings.AbyssGroup)
                         {
-                            // Cracks and the pit are static: record them into the per-map cache
-                            // (drawn from there so they persist and merge with the sleeping scan).
+                            // Pits are observed before path selection even while the map is hidden.
                             if (entityValue.Path.Contains("AbyssCrack"))
                             {
                                 this.RecordTrackedNode("abyss", "Abyss Crack", ePos, entityRender.TerrainHeight);
-                            }
-                            else if (entityValue.Path.Contains("AbyssFinalNodeBase"))
-                            {
-                                this.RecordTrackedNode("abyss", "Abyss Pit", ePos, entityRender.TerrainHeight);
-                            }
-                        }
-                        else if (entityValue.EntityCustomGroup == RadarSettings.BreachInitiatorGroup)
-                        {
-                            if (this.Settings.BreachIcons.TryGetValue("Breach", out var breachIcon) &&
-                                breachIcon.Draw)
-                            {
-                                DrawIcon(breachIcon);
                             }
                         }
                         else if (entityValue.EntityCustomGroup == RadarSettings.SekhemasGroup)
@@ -1546,6 +1600,38 @@ namespace Radar
                 }
             }
 
+            if (!this.Settings.HideOutsideNetworkBubble)
+            {
+                foreach (var marker in this.sleepingMarkers)
+                {
+                    if (currentAreaInstance.AwakeEntities.TryGetValue(marker.Key, out var awake) && awake.IsValid)
+                    {
+                        continue;
+                    }
+
+                    if (azmeriSpiritIcons.TryGetValue(marker.IconKey, out var icon) && icon.Draw)
+                    {
+                        DrawMarker(marker.GridPos, marker.Height, icon, 0xFFFFFFFFu);
+                    }
+                }
+            }
+
+            if (this.Settings.EssenceIcons.TryGetValue("Essence", out var essenceIcon) && essenceIcon.Draw)
+            {
+                foreach (var (id, crystal) in this.mapContent.Essences)
+                {
+                    DrawMarker(crystal.Position, crystal.Height, essenceIcon, 0xFFFFFFFFu, this.mapContent.RewardsFor(id));
+                }
+            }
+
+            if (breachIcons.TryGetValue("Breach", out var breachIcon) && breachIcon.Draw)
+            {
+                foreach (var (position, height) in this.mapContent.Breaches)
+                {
+                    DrawMarker(position, height, breachIcon, this.mapContent.BreachPreview == position ? 0x99FFFFFFu : 0xFFFFFFFFu);
+                }
+            }
+
             // Draw cached tracked nodes persisted per map,
             // fed by the awake pass above and the throttled sleeping-entity scan. Static objects, so
             // cached positions stay valid.
@@ -1558,23 +1644,30 @@ namespace Radar
                     continue;
                 }
 
-                // Abyss nodes are cached after their entities disappear, so retire their stable
-                // per-map key once reached instead of drawing the stale cached icon forever.
-                if (category == "abyss" && this.IsAbyssNodeReached(node.Key, reachedCheckPos, gridPos))
+                if (node.Value.IconKey == "Abyss Crack" && this.IsAbyssNodeReached(node.Key, reachedCheckPos, gridPos))
                 {
                     continue;
                 }
 
+                DrawMarker(gridPos, height, icon, node.Value.IsEstimate ? 0x99FFFFFFu : 0xFFFFFFFFu);
+            }
+
+            void DrawMarker(Vector2 gridPos, float height, IconPicker icon, uint tint, string? rewards = null)
+            {
                 var fpos = Helper.DeltaInWorldToMapDelta(gridPos - pPos, height - trackingHeight);
                 var sp = mapCenter + fpos;
                 if (sp.X < clipMin.X - clipPadding || sp.X > clipMax.X + clipPadding ||
                     sp.Y < clipMin.Y - clipPadding || sp.Y > clipMax.Y + clipPadding)
                 {
-                    continue;
+                    return;
                 }
 
                 var scaled = Vector2.One * iconSizeMultiplier * icon.IconScale;
-                fgDraw.AddImage(icon.TexturePtr, sp - scaled, sp + scaled, icon.UV0, icon.UV1);
+                fgDraw.AddImage(icon.TexturePtr, sp - scaled, sp + scaled, icon.UV0, icon.UV1, tint);
+                if (rewards != null && ImGui.IsMouseHoveringRect(sp - scaled, sp + scaled, false))
+                {
+                    MapContent.ShowTooltip(rewards);
+                }
             }
         }
 
@@ -1620,7 +1713,7 @@ namespace Radar
                 var ev = entity.Value;
                 var isLoathsomeMire = ev.Path.StartsWith(LoathsomeMirePath, StringComparison.Ordinal);
                 var isDeliriumShardBoss = ev.Path.StartsWith(DeliriumShardBossPath, StringComparison.Ordinal);
-                if (this.Settings.HideOutsideNetworkBubble && !ev.IsValid)
+                if (!ev.IsValid && this.Settings.HideOutsideNetworkBubble)
                 {
                     continue;
                 }
@@ -1756,6 +1849,10 @@ namespace Radar
                         break;
 
                     case EntityTypes.OtherImportantObjects:
+                        if (ev.EntityCustomGroup == RadarSettings.AbyssGroup)
+                        {
+                            break; // Tracked separately below, never add a second generic object path.
+                        }
                         if (ev.EntityCustomGroup == RadarSettings.ExpeditionMarkerGroup)
                         {
                             // Known reward chest (post-detonation, via MinimapIcon).
@@ -1839,14 +1936,6 @@ namespace Radar
                                 TryAdd(eId, ePos, ritualIcon);
                             }
                         }
-                        else if (ev.EntityCustomGroup == RadarSettings.BreachInitiatorGroup)
-                        {
-                            if (this.Settings.BreachIcons.TryGetValue("Breach", out var breachIcon) &&
-                                breachIcon.Draw)
-                            {
-                                TryAdd(eId, ePos, breachIcon);
-                            }
-                        }
                         else if (ev.EntityCustomGroup == RadarSettings.SekhemasGroup)
                         {
                             if (this.Settings.SekhemasIcons.TryGetValue("Sacred Water", out var sacredWaterIcon) &&
@@ -1868,7 +1957,7 @@ namespace Radar
 
                         break;
 
-                    // Renderable entities have no icon — skip
+                    // Renderable entities have no icon â€” skip
                 }
             }
 
@@ -1909,10 +1998,31 @@ namespace Radar
                 }
             }
 
-            // --- Tracked-node paths (Abyss cracks/pit, Strongboxes) from the persisted cache ---
-            // Paths come from the cache rather than the awake-entity pass, so far nodes — which
-            // usually live only in SleepingEntities and never become awake — still get a path.
-            // Reused through the tile-path machinery (computed + drawn the same way).
+            if (this.Settings.EssenceIcons.TryGetValue("Essence", out var essenceIcon))
+            {
+                foreach (var (id, crystal) in this.mapContent.Essences)
+                {
+                    TryAdd(id, crystal.Position, essenceIcon);
+                }
+            }
+
+            if (this.Settings.BreachIcons.TryGetValue("Breach", out var breachIcon) && breachIcon.Draw && breachIcon.ShowPath)
+            {
+                foreach (var position in this.mapContent.Breaches.Keys)
+                {
+                    var ring = this.mapContent.StrongholdApproaches != null && this.mapContent.IsStronghold(position);
+                    var prefix = ring ? "stronghold" : "breach";
+                    var key = $"{prefix}|{(int)position.X}|{(int)position.Y}";
+                    var destination = ring && this.tileIconPathCache.TryGetValue(key, out var route) && route is { Count: > 0 }
+                        ? route[^1] : position;
+                    this.MarkReachedIfClose(key, pPos, destination);
+                    this.tileIconPathSnapshot.Add((key, position, breachIcon.PathColor));
+                }
+            }
+
+            // Compare all pit markers by grid distance, independent of the order of the cache.
+            (string key, Vector2 pos, Vector4 color)? nearest = null;
+            var bestDistance = float.PositiveInfinity;
             foreach (var node in this.trackedNodes)
             {
                 var (gridPos, _, category, _) = node.Value;
@@ -1922,20 +2032,36 @@ namespace Radar
                     continue;
                 }
 
-                // Unlike general path hiding, a reached Abyss node is fully retired: neither
-                // its cached icon nor its path should return during this map instance.
+                if (node.Value.IconKey == RadarSettings.AbyssPitKey)
+                {
+                    var distance = Vector2.DistanceSquared(pPos, gridPos);
+                    if (distance < bestDistance ||
+                        (distance == bestDistance && string.CompareOrdinal(node.Key, nearest?.key) < 0))
+                    {
+                        nearest = (node.Key, gridPos, icon.PathColor);
+                        bestDistance = distance;
+                    }
+
+                    continue;
+                }
+
                 if (category == "abyss" && this.IsAbyssNodeReached(node.Key, pPos, gridPos))
                 {
                     continue;
                 }
 
-                // Supplies stay routable until opened, even if the player walks past.
+                // Supplies stay routable while their icon is visible, even after reaching them.
                 if (category != "supplies")
                 {
                     this.MarkReachedIfClose(node.Key, pPos, gridPos);
                 }
 
                 this.tileIconPathSnapshot.Add((node.Key, gridPos, icon.PathColor));
+            }
+
+            if (nearest.HasValue)
+            {
+                this.tileIconPathSnapshot.Add(nearest.Value);
             }
         }
 
@@ -2001,6 +2127,7 @@ namespace Radar
             var segs = forceFull ? 0 : this.Settings.PathRecomputeSegments;
             var oldEntityCache = this.entityPathCache;
             var oldTileCache = this.tileIconPathCache;
+            var approaches = this.mapContent.StrongholdApproaches;
             var wd = walkableData;
             var bpr = bytesPerRow;
             var pp = pPos;
@@ -2019,6 +2146,18 @@ namespace Radar
                 foreach (var (key, pos, _) in tileSnap)
                 {
                     oldTileCache.TryGetValue(key, out var prev);
+                    if (approaches != null && key.StartsWith("stronghold|", StringComparison.Ordinal))
+                    {
+                        // Keep the selected wall even on full path refreshes.
+                        var route = prev is { Count: > 0 }
+                            ? ComputePath(wd, bpr, pp, prev[^1], doors, prev, segs, float.PositiveInfinity)
+                            : null;
+                        newTileCache[key] = route ?? Pathfinder.FindPath(
+                            wd, bpr, (int)Math.Round(pp.X), (int)Math.Round(pp.Y), (int)pos.X, (int)pos.Y,
+                            doors, maxDistance: float.PositiveInfinity, approachCells: approaches);
+                        continue;
+                    }
+
                     var maxDistance = key.StartsWith("supplies|", StringComparison.Ordinal)
                         ? float.PositiveInfinity
                         : Pathfinder.DefaultMaxDistance;
@@ -2063,7 +2202,7 @@ namespace Radar
             foreach (var (entityId, _, color) in this.entityPathSnapshot)
             {
                 // Reached targets are excluded from recompute, so they fall out of the cache
-                // on the next swap and the lookup below skips them — no explicit check needed.
+                // on the next swap and the lookup below skips them â€” no explicit check needed.
                 if (!this.entityPathCache.TryGetValue(entityId, out var cachedPath) ||
                     cachedPath == null || cachedPath.Count <= 1)
                 {
@@ -2161,6 +2300,11 @@ namespace Radar
         /// </summary>
         private void SwitchReachedPathsToCurrentArea()
         {
+            this.mapContent = new();
+            this.sleepingMarkers = [];
+            this.nextSupplyScanTime = 0;
+            this.nextAbyssScanTime = 0;
+            this.abyssScatter = new();
             var areaHash = Core.States.InGameStateObject.CurrentAreaInstance.AreaHash;
             if (string.IsNullOrEmpty(areaHash))
             {
@@ -2197,30 +2341,113 @@ namespace Radar
             this.trackedNodes[key] = new TrackedNode(gridPos, height, category, iconKey);
         }
 
-        private static void RecordSuppliesChest(ConcurrentDictionary<string, TrackedNode> target, Entity entity, Render render)
+        private static void ObservePit(ConcurrentDictionary<string, TrackedNode> target, Entity entity, Render render)
         {
-            if (!entity.TryGetComponent<Chest>(out var chest))
+            var grid = render.GridPosition;
+            if (!(grid.X > 0 && grid.Y > 0) || !float.IsFinite(grid.X) || !float.IsFinite(grid.Y))
+            {
+                return;
+            }
+
+            var key = $"abyss|{RadarSettings.AbyssPitKey}|{(int)grid.X}|{(int)grid.Y}";
+            // AbyssNodeBase.ot: 1 is untouched, 2 is spawning, 3/4 close on failure/success.
+            // A late sleeping scan cannot undo a confirmed closure.
+            var closed = entity.TryGetComponent<Transitionable>(out var transition) &&
+                transition.CurrentState is 3 or 4;
+            var node = new TrackedNode(new Vector2(grid.X, grid.Y), render.TerrainHeight, "abyss", RadarSettings.AbyssPitKey)
+            {
+                IsClosed = closed,
+            };
+            if (closed)
+            {
+                target[key] = node;
+            }
+            else
+            {
+                target.TryAdd(key, node);
+            }
+        }
+
+        // The same model appears in several rotated room templates. Use its actual position
+        // as an approximate target and never infer an opened state from a decoration.
+        private static void RecordSupplyDecoration(ConcurrentDictionary<string, TrackedNode> target, Entity entity, SupplyRooms rooms)
+        {
+            if (!entity.TryGetComponent<Animated>(out var animated))
+            {
+                return;
+            }
+
+            var dedicated = animated.ModelPath.StartsWith(SupplyModelPrefix, StringComparison.OrdinalIgnoreCase);
+            if ((!dedicated && !SupplyRooms.Uses(animated.ModelPath)) || !entity.TryGetComponent<Render>(out var render))
+            {
+                return;
+            }
+
+            var grid = render.GridPosition;
+            if (grid.X <= 0 || grid.Y <= 0 || !float.IsFinite(grid.X) || !float.IsFinite(grid.Y))
+            {
+                return;
+            }
+
+            var pos = new Vector2(grid.X, grid.Y);
+            if (dedicated)
+            {
+                RecordSupplyLocation(target, pos, render.TerrainHeight);
+            }
+            else
+            {
+                rooms.Add(animated.ModelPath, pos, render.TerrainHeight);
+            }
+        }
+
+        private static void RecordSupplyLocation(ConcurrentDictionary<string, TrackedNode> target, Vector2 pos, float height)
+        {
+            var key = $"supplies|{RadarSettings.SuppliesChestKey}|{(int)pos.X}|{(int)pos.Y}";
+            if (target.ContainsKey(key))
+            {
+                return;
+            }
+
+            // Serialize with opening observations from the other scan. An opened chest
+            // can be observed before its decoration, especially on an area revisit.
+            lock (target)
+            {
+                if (!target.Any(pair => MatchesSupply(pair.Value, pos)))
+                {
+                    target.TryAdd(key, new TrackedNode(pos, height, "supplies", RadarSettings.SuppliesChestKey));
+                }
+            }
+        }
+
+        // The chest and its decoration occupy different positions in the room.
+        private static bool MatchesSupply(TrackedNode node, Vector2 pos) =>
+            node.Category == "supplies" && Vector2.DistanceSquared(node.GridPos, pos) <= 24f * 24f;
+
+        private static void ObserveSupplyOpening(ConcurrentDictionary<string, TrackedNode> target, Entity entity, Render render)
+        {
+            if (!entity.TryGetComponent<Chest>(out var chest) || !chest.IsOpened)
             {
                 return;
             }
 
             var grid = render.GridPosition;
             var pos = new Vector2(grid.X, grid.Y);
-            var key = $"supplies|{RadarSettings.SuppliesChestKey}|{(int)pos.X}|{(int)pos.Y}";
-            if (target.TryGetValue(key, out var existing) && existing.IsOpened)
+            var key = $"opened|supplies|{(int)pos.X}|{(int)pos.Y}";
+            if (target.ContainsKey(key))
             {
                 return;
             }
 
-            var node = new TrackedNode(pos, render.TerrainHeight, "supplies", RadarSettings.SuppliesChestKey);
-            // Opening is permanent for this map. A late sleeping scan must not undo it.
-            if (chest.IsOpened)
+            lock (target)
             {
-                target[key] = node with { IsOpened = true };
-            }
-            else
-            {
-                target.TryAdd(key, node);
+                target[key] = new TrackedNode(pos, render.TerrainHeight, "supplies", RadarSettings.SuppliesChestKey) { IsOpened = true };
+                foreach (var pair in target)
+                {
+                    if (!pair.Value.IsOpened && MatchesSupply(pair.Value, pos))
+                    {
+                        target[pair.Key] = pair.Value with { IsOpened = true };
+                    }
+                }
             }
         }
 
@@ -2259,7 +2486,15 @@ namespace Radar
         /// </summary>
         private IconPicker? ResolveTrackedIcon(TrackedNode node)
         {
-            if (node.IsOpened)
+            // Keep closed pits in the cache so they still suppress nearby terrain estimates.
+            if (node.IsOpened || node.IsClosed)
+            {
+                return null;
+            }
+
+            if (node.IsEstimate &&
+                this.trackedNodes.Any(pair => !pair.Value.IsEstimate && pair.Value.IconKey == RadarSettings.AbyssPitKey &&
+                    Vector2.DistanceSquared(pair.Value.GridPos, node.GridPos) <= 23f * 23f))
             {
                 return null;
             }
@@ -2273,20 +2508,41 @@ namespace Radar
             return dict.TryGetValue(node.IconKey, out var icon) ? icon : null;
         }
 
+        internal static string? SpiritIconKey(string path)
+        {
+            // Match the base name before @level, excluding PossesedDaemon variants.
+            var level = path.IndexOf('@');
+            var basePath = level < 0 ? path.AsSpan() : path.AsSpan(0, level);
+            foreach (var (spiritPath, key) in RadarSettings.AzmeriSpiritPathMap)
+            {
+                if (basePath.SequenceEqual(spiritPath.AsSpan()))
+                {
+                    return key;
+                }
+            }
+
+            return null;
+        }
+
         /// <summary>
-        /// Throttled background scan of the game's SleepingEntities map for tracked static objects
-        /// and campaign POIs.
+        /// Throttled background scan for sleeping spirits, static objects and campaign POIs.
         /// Found nodes are merged into the per-map cache so they're revealed at the larger
         /// sleeping-entity radius and persist once seen.
         /// </summary>
-        private void RebuildTrackedNodes()
+        private void RebuildTrackedNodes(bool suppliesEnabled)
         {
             var pois = this.entityPois;
             var findPois = this.Settings.ShowImportantPOI && pois.HasMissing;
+            var findAbyss = this.Settings.AbyssIcons.TryGetValue(RadarSettings.AbyssPitKey, out var encounter) && encounter.Draw;
+            var findSpirits = this.Settings.ShowMapContent ||
+                (!this.Settings.HideOutsideNetworkBubble && this.Settings.AzmeriSpiritIcons.Values.Any(i => i.Draw));
+            var findBreaches = this.Settings.ShowMapContent || (!this.Settings.HideOutsideNetworkBubble &&
+                this.Settings.BreachIcons.TryGetValue("Breach", out var breach) && breach.Draw);
+            var findEssences = this.Settings.ShowMapContent || (!this.Settings.HideOutsideNetworkBubble &&
+                this.Settings.EssenceIcons.TryGetValue("Essence", out var essence) && essence.Draw);
             var anyEnabled =
-                findPois ||
+                findEssences || findBreaches || findSpirits || findPois || findAbyss ||
                 (this.Settings.AbyssIcons.TryGetValue("Abyss Crack", out var crackIcon) && crackIcon.Draw) ||
-                (this.Settings.AbyssIcons.TryGetValue("Abyss Pit", out var pitIcon) && pitIcon.Draw) ||
                 this.Settings.StrongboxIcons.Values.Any(i => i.Draw) ||
                 this.Settings.SuppliesIcons.Values.Any(i => i.Draw);
             if (!anyEnabled)
@@ -2309,15 +2565,131 @@ namespace Radar
 
             var areaInstance = Core.States.InGameStateObject.CurrentAreaInstance;
             var target = this.trackedNodes;
+            var heights = areaInstance.GridHeightData;
+            var scatter = findAbyss && now >= this.nextAbyssScanTime && heights.Length > 0 ? this.abyssScatter : null;
+            if (scatter != null)
+            {
+                this.nextAbyssScanTime = now + 5000;
+                foreach (var entry in areaInstance.AwakeEntities)
+                {
+                    if (entry.Value.IsValid && entry.Value.Path == AbyssScatter.EntityPath)
+                    {
+                        scatter.Observe(entry.Value, heights);
+                    }
+                }
+            }
+            // Reading animated models for hundreds of generic decorations is more expensive
+            // than classifying by entity path. Retry periodically as the area loads.
+            SupplyRooms? rooms = null;
+            if (suppliesEnabled && now >= this.nextSupplyScanTime)
+            {
+                this.nextSupplyScanTime = now + 5000;
+                rooms = new SupplyRooms();
+                foreach (var entry in areaInstance.AwakeEntities)
+                {
+                    if (entry.Value.IsValid && IsSupplyDoodad(entry.Value.Path))
+                    {
+                        RecordSupplyDecoration(target, entry.Value, rooms);
+                    }
+                }
+            }
+
+            var areaHash = areaInstance.AreaHash;
+            var content = this.mapContent;
+            const string doodad = "Metadata/MiscellaneousObjects/Doodad";
+            var camp = content.ShouldCheckCamps(now) ? new ConcurrentBag<Vector2>() : null;
+
+            var walls = content.NeedsStrongholdScan ? new ConcurrentBag<Vector2>() : null;
+
+            void ObserveBreachDecoration(Entity entity)
+            {
+                if (walls != null && entity.Path == MapContent.BreachBlockerPath &&
+                    entity.TryGetComponent<Render>(out var wall))
+                {
+                    var position = wall.GridPosition;
+                    walls.Add(new Vector2(position.X, position.Y));
+                    return;
+                }
+
+                if (camp != null && entity.Path == doodad &&
+                    entity.TryGetComponent<Animated>(out var animated) &&
+                    animated.ModelPath.StartsWith("Metadata/Terrain/Doodads/Leagues/Expedition/Encampment/", StringComparison.OrdinalIgnoreCase) &&
+                    entity.TryGetComponent<Render>(out var render))
+                {
+                    var grid = render.GridPosition;
+                    camp.Add(new Vector2(grid.X, grid.Y));
+                }
+            }
+
+            if (camp != null || walls != null)
+            {
+                foreach (var entry in areaInstance.AwakeEntities)
+                {
+                    if (entry.Value.IsValid)
+                    {
+                        ObserveBreachDecoration(entry.Value);
+                    }
+                }
+            }
+
             this.pendingTrackedScanTask = Task.Run(() =>
             {
+                var markers = new ConcurrentBag<SleepingMarker>();
                 areaInstance.ScanSleepingEntities(
-                    p => ClassifyTrackedPath(p) != null || (findPois && pois.MayMatch(p)),
+                    p => (camp != null && p == doodad) ||
+                         (findEssences && p == MapContent.EssencePath) ||
+                         (findBreaches && MapContent.IsBreachTarget(p)) ||
+                         (walls != null && p == MapContent.BreachBlockerPath) ||
+                         (findSpirits && p.StartsWith(RadarSettings.AzmeriSpiritPathPrefix, StringComparison.Ordinal)) ||
+                         (rooms != null && IsSupplyDoodad(p)) ||
+                         (scatter != null && p == AbyssScatter.EntityPath) ||
+                         ClassifyTrackedPath(p) != null || (findPois && pois.MayMatch(p)),
                     (key, entity) =>
                     {
                         if (findPois)
                         {
                             pois.Observe(entity);
+                        }
+
+                        ObserveBreachDecoration(entity);
+
+                        if (findEssences && entity.Path == MapContent.EssencePath &&
+                            entity.TryGetComponent<Targetable>(out var targetable) && targetable.IsTargetable &&
+                            entity.TryGetComponent<Render>(out var crystal))
+                        {
+                            var grid = crystal.GridPosition;
+                            entity.TryGetComponent<Monolith>(out var monolith);
+                            markers.Add(new SleepingMarker(key, new Vector2(grid.X, grid.Y), crystal.TerrainHeight, "Essence", monolith?.Rewards));
+                            return;
+                        }
+
+                        if (findBreaches && MapContent.IsBreachTarget(entity.Path) &&
+                            entity.TryGetComponent<Render>(out var initiator))
+                        {
+                            var grid = initiator.GridPosition;
+                            markers.Add(new SleepingMarker(key, new Vector2(grid.X, grid.Y), initiator.TerrainHeight, entity.Path));
+                            return;
+                        }
+
+                        if (findSpirits && entity.Path.StartsWith(RadarSettings.AzmeriSpiritPathPrefix, StringComparison.Ordinal) &&
+                            SpiritIconKey(entity.Path) is { } spiritKey && entity.TryGetComponent<MinimapIcon>(out _) &&
+                            entity.TryGetComponent<Render>(out var render))
+                        {
+                            var grid = render.GridPosition;
+                            markers.Add(new SleepingMarker(key, new Vector2(grid.X, grid.Y), render.TerrainHeight, spiritKey));
+                            return;
+                        }
+
+                        if (scatter != null && entity.Path == AbyssScatter.EntityPath)
+                        {
+                            scatter.Observe(entity, heights);
+                            return;
+                        }
+
+                        if (rooms != null && IsSupplyDoodad(entity.Path))
+                        {
+                            RecordSupplyDecoration(target, entity, rooms);
+                            return;
                         }
 
                         var classified = ClassifyTrackedPath(entity.Path);
@@ -2332,9 +2704,20 @@ namespace Radar
                         }
 
                         var (category, iconKey) = classified.Value;
+                        if (category == "abyss")
+                        {
+                            content.ObserveAbyss();
+                        }
+
+                        if (iconKey == RadarSettings.AbyssPitKey)
+                        {
+                            ObservePit(target, entity, r);
+                            return;
+                        }
+
                         if (category == "supplies")
                         {
-                            RecordSuppliesChest(target, entity, r);
+                            ObserveSupplyOpening(target, entity, r);
                             return;
                         }
 
@@ -2342,6 +2725,46 @@ namespace Radar
                         var k = $"{category}|{iconKey}|{(int)gridPos.X}|{(int)gridPos.Y}";
                         target[k] = new TrackedNode(gridPos, r.TerrainHeight, category, iconKey);
                     });
+                if (areaHash == areaInstance.AreaHash && ReferenceEquals(target, this.trackedNodes))
+                {
+                    if (camp != null)
+                    {
+                        content.ExcludeCamps(camp);
+                    }
+
+                    if (walls != null)
+                    {
+                        content.ObserveStrongholdWalls(walls);
+                    }
+
+                    this.sleepingMarkers = markers.ToArray();
+                }
+
+                rooms?.Find((pos, height) => RecordSupplyLocation(target, pos, height));
+                if (scatter != null && ReferenceEquals(target, this.trackedNodes) && ReferenceEquals(scatter, this.abyssScatter))
+                {
+                    var targets = scatter.Targets(areaInstance.GridWalkableData, areaInstance.TerrainMetadata.BytesPerRow);
+                    var keys = new HashSet<string>();
+                    foreach (var position in targets)
+                    {
+                        if ((uint)position.Y < heights.Length && (uint)position.X < heights[(int)position.Y].Length)
+                        {
+                            var height = heights[(int)position.Y][(int)position.X];
+                            var key = $"abyss|scatter|{(int)position.X}|{(int)position.Y}";
+                            keys.Add(key);
+                            content.ObserveAbyss();
+                            target[key] = new TrackedNode(position, height, "abyss", RadarSettings.AbyssPitKey) { IsEstimate = true };
+                        }
+                    }
+
+                    foreach (var pair in target)
+                    {
+                        if (pair.Value.IsEstimate && !keys.Contains(pair.Key))
+                        {
+                            target.TryRemove(pair.Key, out _);
+                        }
+                    }
+                }
             });
         }
 
@@ -2375,7 +2798,7 @@ namespace Radar
             this.Settings.HideReachedPaths && this.reachedPathKeys.Contains(key);
 
         /// <summary>
-        /// Whether a cached Abyss crack or pit has been reached. Abyss entities can disappear
+        /// Whether a cached Abyss crack has been reached. Abyss entities can disappear
         /// while their tracked nodes intentionally remain cached, so this uses the node's stable
         /// position key and the per-area reached set to keep both its icon and path retired after
         /// leaving and returning to the same map instance.
@@ -2459,7 +2882,7 @@ namespace Radar
 
             if (partialPath == null || partialPath.Count == 0)
             {
-                // Partial path failed — fall back to full recompute
+                // Partial path failed â€” fall back to full recompute
                 var lineResult = LineWalker.CheckLine(walkableData, bytesPerRow, playerPos, targetPos, doorOverrides);
                 if (lineResult.IsClear)
                 {

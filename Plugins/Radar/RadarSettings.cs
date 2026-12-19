@@ -141,6 +141,10 @@ namespace Radar
         /// </summary>
         public bool DrawWhenNotPaused = true;
 
+        public bool ShowMapContent = true;
+        public Vector2 MapContentOffset = new(15, 15);
+        public float MapContentSize = 55;
+
         /// <summary>
         /// Hides all the entities that are outside the network bubble.
         /// </summary>
@@ -395,11 +399,14 @@ namespace Radar
         /// </summary>
         public Dictionary<string, IconPicker> RitualIcons = new();
 
+        public Dictionary<string, IconPicker> EssenceIcons = new();
+
         /// <summary>
         /// Icons to display on the map for Abyss nodes. "Abyss Crack" and "Abyss Pit"
         /// match specific paths; "Other" matches any other entity with "Abyss" in its path.
         /// </summary>
         public Dictionary<string, IconPicker> AbyssIcons = new();
+        internal const string AbyssPitKey = "Abyss Pit";
 
         /// <summary>
         /// Icons to display on the map for Sanctum (Trial of the Sekhemas) objects.
@@ -537,12 +544,6 @@ namespace Radar
         /// </summary>
         [JsonIgnore]
         public const int AbyssGroup = 105;
-
-        /// <summary>
-        /// The group number used for Breach initiators in SpecialMiscObjPaths.
-        /// </summary>
-        [JsonIgnore]
-        public const int BreachInitiatorGroup = 106;
 
         /// <summary>
         /// The group number used for Sanctum (Sekhemas) objects in SpecialMiscObjPaths.
@@ -757,8 +758,11 @@ namespace Radar
             this.AddDefaultExpeditionRemnantIcons(basicIconPathName);
             this.AddDefaultRunestoneIcons(basicIconPathName);
             this.AddDefaultRitualIcons(basicIconPathName);
+            this.EssenceIcons.TryAdd("Essence", new IconPicker(basicIconPathName, 13, 1, 50, IconSize,
+                showPath: true, pathColor: new Vector4(0.25f, 0.8f, 1f, 1f)));
             this.AddDefaultAbyssIcons(basicIconPathName);
             this.AddDefaultStrongboxIcons(basicIconPathName);
+            this.SuppliesIcons.Remove("Supplies Preview"); // Retire the temporary comparison icon.
             this.SuppliesIcons.TryAdd(SuppliesChestKey, new IconPicker(basicIconPathName, 5, 85, 50, IconSize, showPath: true));
             this.AddDefaultSekhemasIcons(basicIconPathName);
             this.AddDefaultTempleIcons(basicIconPathName);
@@ -794,8 +798,11 @@ namespace Radar
             this.BaseIcons.TryAdd("Stairs", new IconPicker(iconPathName, 4, 1, 40, IconSize));
         }
 
+        internal const string UnknownSpiritKey = "Unidentified Spirit";
+
         private void AddDefaultAzmeriSpiritIcons(string iconPathName)
         {
+            this.AzmeriSpiritIcons.TryAdd(UnknownSpiritKey, new IconPicker(iconPathName, 6, 32, 40, IconSize));
             this.AddDefaultAzmeriSpiritIcon(
                 TormentedSpiritOfTheOxWildPath,
                 AzmeriSpiritPathMap[TormentedSpiritOfTheOxWildPath],
@@ -946,11 +953,10 @@ namespace Radar
 
         private void AddDefaultAbyssIcons(string iconPathName)
         {
-            var abyssCrack = new IconPicker(iconPathName, 5, 63, 40, IconSize,
-                showPath: false,
-                pathColor: new System.Numerics.Vector4(140f / 255f, 1f, 0f, 1f));
-            abyssCrack.Show = false; // hidden by default (icon + path off)
-            this.AbyssIcons.TryAdd("Abyss Crack", abyssCrack);
+            this.AbyssIcons.Remove("Abyss Encounter");
+            this.AbyssIcons.Remove("Abyss Preview");
+            this.AbyssIcons.TryAdd("Abyss Crack", new IconPicker(iconPathName, 5, 63, 40, IconSize,
+                showPath: false, pathColor: new Vector4(0.55f, 1f, 0f, 1f)) { Show = false });
             this.AbyssIcons.TryAdd("Abyss Pit", new IconPicker(iconPathName, 7, 63, 50, IconSize,
                 showPath: true,
                 pathColor: new System.Numerics.Vector4(140f / 255f, 1f, 0f, 1f)));

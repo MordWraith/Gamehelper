@@ -5,14 +5,10 @@
                        "AmanamuVoidAlert":  "MordWraith/AmanamuVoidAlert",
                        "Autopot":  "MordWraith/Autopot",
                        "Hiveblood":  "MordWraith/Hiveblood",
-                       "PlayerBuffBar":  "MordWraith/PlayerBuffBar",
                        "RitualHelper":  "MordWraith/RitualHelper",
                        "SimpleBars":  "MordWraith/SimpleBars"
                    },
     "upstream":  {
-                     "Atlas":  "yokkenUA/Atlas",
-                     "LootTracker":  "yokkenUA/LootTracker",
-                     "RunecraftHelper":  "yokkenUA/RunecraftHelper",
                      "SekhemaHelper":  "yokkenUA/SekhemaHelper",
                      "StashValueByZx0":  "zx0CF1/StashValue",
                      "StashUtility":  "AlexanderHel/StashUtility"

@@ -1,4 +1,4 @@
-# Quellcode nach GitHub pushen (manuell — nicht mehr Teil von rebuild-and-publish.ps1).
+# Quellcode nach GitHub pushen (maintain: Veroeffentlichen bzw. Erweitert -> Nur Quellcode pushen).
 # Erzeugt Bulk-Commits wie "Release vX source"; bevorzugt normales git mit [Core]/[Radar]-Messages.
 param(
     [string]$Repository = "MordWraith/Gamehelper",
