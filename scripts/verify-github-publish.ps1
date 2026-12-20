@@ -118,7 +118,7 @@ Write-Host "  Prüfe $($knownPlugins.Count) Plugins auf GitHub..." -ForegroundCo
 foreach ($plugin in ($knownPlugins | Sort-Object)) {
     $prevEap = $ErrorActionPreference
     $ErrorActionPreference = "SilentlyContinue"
-    gh api "repos/$Repository/contents/Plugins/$plugin?ref=$Branch" 2>$null | Out-Null
+    gh api "repos/$Repository/contents/Plugins/${plugin}?ref=$Branch" 2>$null | Out-Null
     $ok = ($LASTEXITCODE -eq 0)
     $ErrorActionPreference = $prevEap
     Test-Check "Plugin: $plugin" $ok

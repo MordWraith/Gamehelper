@@ -49,8 +49,6 @@ namespace Downloader
 
               "Radar": { "Enable": true, "AutoStart": true },
 
-              "RitualHelper": { "Enable": true, "AutoStart": true },
-
 
               "SekhemaHelper": { "Enable": true, "AutoStart": true },
 

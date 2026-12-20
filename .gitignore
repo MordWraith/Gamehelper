@@ -23,8 +23,6 @@ configs/
 Plugins/*/config/
 Plugins/*/price_cache.json
 Plugins/*/prices.json
-Plugins/RitualHelper/bin/
-Plugins/RitualHelper/obj/
 Plugins/RuneforgeHelper/bin/
 Plugins/RuneforgeHelper/obj/
 Plugins/AuraTracker/bin/

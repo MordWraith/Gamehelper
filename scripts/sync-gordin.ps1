@@ -61,6 +61,13 @@ if ($Mode -eq "CoreOnly" -or $Mode -eq "Plugins" -or $Mode -eq "AllGordinPlugins
         Invoke-RobocopyMirror -Source (Join-Path $upstream $dir) -Destination (Join-Path $TargetRoot $dir)
         Write-Host "Synced $dir from Gordin"
     }
+
+    # Gemeinsame Plugin-Build-Regeln (Plugin-Updater-Paket fuer Plugins mit PluginRepository)
+    $upTargets = Join-Path $upstream "Plugins\Directory.Build.targets"
+    if (Test-Path $upTargets) {
+        Copy-Item $upTargets (Join-Path $TargetRoot "Plugins\Directory.Build.targets") -Force
+        Write-Host "Synced Plugins\Directory.Build.targets from Gordin"
+    }
 }
 
 # Version nach dem Sync wiederherstellen
