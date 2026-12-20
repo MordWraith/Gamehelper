@@ -9,7 +9,6 @@
                    },
     "upstream":  {
                      "SekhemaHelper":  "yokkenUA/SekhemaHelper",
-                     "StashValueByZx0":  "zx0CF1/StashValue",
                      "StashUtility":  "AlexanderHel/StashUtility"
                  }
 }
