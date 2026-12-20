@@ -1,6 +1,14 @@
 ﻿{
     "releases":  [
                      {
+                         "version":  "1.5.23",
+                         "published":  "2026-12-20T09:46:34.8948008Z",
+                         "changelog":  [
+                                           "RitualHelper is no longer bundled. Add it in the plugin updater (Settings → Plugins → Add from GitHub): MordWraith/RitualHelper.",
+                                           "New in RitualHelper: defer marking (frames only, no automation)."
+                                       ]
+                     },
+                     {
                          "version":  "1.5.22",
                          "published":  "2026-12-19T20:18:40.9571487Z",
                          "changelog":  [
