@@ -258,6 +258,23 @@ function Remove-PluginManifests {
     }
 }
 
+function Remove-UnlistedPlugins {
+    # Die Build-Ausgabe wird nie geleert: Ordner von Plugins, die nicht mehr in der SLN stehen,
+    # wuerden sonst weiter ausgeliefert. Nur Plugins mit Projekt in der SLN bleiben im Paket.
+    param([string]$SolutionPath, [string]$TargetPublishDir)
+    $pluginsRoot = Join-Path $TargetPublishDir "Plugins"
+    if (-not (Test-Path $pluginsRoot)) { return }
+
+    $listed = @([regex]::Matches((Get-Content $SolutionPath -Raw), '"Plugins\\[^"]+\.csproj"') |
+        ForEach-Object { [System.IO.Path]::GetFileNameWithoutExtension($_.Value.Trim('"')) })
+    if ($listed.Count -eq 0) { throw "Keine Plugin-Projekte in der SLN gefunden: $SolutionPath" }
+
+    Get-ChildItem $pluginsRoot -Directory | Where-Object { $listed -notcontains $_.Name } | ForEach-Object {
+        Remove-Item $_.FullName -Recurse -Force
+        Write-Host "  Nicht in der SLN, nicht ausgeliefert: $($_.Name)" -ForegroundColor DarkYellow
+    }
+}
+
 function Test-PluginDeploy {
     param([string]$TargetPublishDir)
 
@@ -381,6 +398,7 @@ try {
     Remove-DeployDirectory -TargetDir $PublishDir
     New-Item -ItemType Directory -Path $PublishDir -Force | Out-Null
     Invoke-Robocopy $outDir, $PublishDir, "/E", "/NFL", "/NDL", "/NJH", "/NJS", "/nc", "/ns", "/np"
+    Remove-UnlistedPlugins -SolutionPath $Solution -TargetPublishDir $PublishDir
 
     Repair-PluginsJson -JsonPath (Join-Path $PublishDir "configs\plugins.json")
 

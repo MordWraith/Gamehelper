@@ -19,10 +19,36 @@ $ExcludedGordinPlugins = @("RunecraftHelper", "SamplePluginTemplate", "WorldDraw
 
 function Invoke-RobocopyMirror {
     param([string]$Source, [string]$Destination)
-    & robocopy $Source $Destination /MIR /XD bin obj .git .vs publish configs /XF Program.cs StashValueByZx0.csproj /NFL /NDL /NJH /NJS /nc /ns /np | Out-Null
+    # Nur die Program.cs direkt im Stammordner ausnehmen (unsere GameHelper\Program.cs).
+    # Unterprojekte wie PoBCompare\Worker brauchen ihre eigene Program.cs.
+    $keepSource = Join-Path $Source "Program.cs"
+    $keepDestination = Join-Path $Destination "Program.cs"
+    & robocopy $Source $Destination /MIR /XD bin obj .git .vs publish configs /XF $keepSource $keepDestination StashValueByZx0.csproj /NFL /NDL /NJH /NJS /nc /ns /np | Out-Null
     $rc = $LASTEXITCODE
     $global:LASTEXITCODE = 0
     if ($rc -ge 8) { throw "robocopy failed ($rc): $Source -> $Destination" }
+}
+
+# Traegt ein Plugin-Projekt in die SLN ein (Ordner "Plugins"), falls es dort noch fehlt.
+function Add-SlnProject {
+    param([string]$SlnPath, [string]$RelativePath)
+    if (-not (Test-Path $SlnPath)) { return }
+    $slnContent = [System.IO.File]::ReadAllText($SlnPath)
+    if ($slnContent -match [regex]::Escape($RelativePath)) { return }
+
+    $pluginsVF  = "{9FA3D6BD-1EC1-3BA5-80CB-CE02773A58D5}"
+    $projType   = "{9A19103F-16F7-4668-BE54-9A1E7A4F7556}"
+    $projName   = [System.IO.Path]::GetFileNameWithoutExtension($RelativePath)
+    $guid       = [System.Guid]::NewGuid().ToString("B").ToUpper()
+    $block      = "Project(`"$projType`") = `"$projName`", `"$RelativePath`", `"$guid`"`r`nEndProject`r`n"
+    $cfgBlock   = "`t`t$guid.Debug|Any CPU.ActiveCfg = Debug|Any CPU`r`n`t`t$guid.Debug|Any CPU.Build.0 = Debug|Any CPU`r`n`t`t$guid.Release|Any CPU.ActiveCfg = Release|Any CPU`r`n`t`t$guid.Release|Any CPU.Build.0 = Release|Any CPU`r`n"
+    $nested     = "`t`t$guid = $pluginsVF`r`n"
+    $insertPos  = $slnContent.IndexOf("`nProject(`"")
+    $slnContent = $slnContent.Insert($insertPos + 1, $block)
+    $slnContent = $slnContent.Replace("GlobalSection(ProjectConfigurationPlatforms) = postSolution`r`n", "GlobalSection(ProjectConfigurationPlatforms) = postSolution`r`n$cfgBlock")
+    $slnContent = $slnContent.Replace("GlobalSection(NestedProjects) = preSolution`r`n", "GlobalSection(NestedProjects) = preSolution`r`n$nested")
+    [System.IO.File]::WriteAllText($SlnPath, $slnContent)
+    Write-Host "  -> SLN: $projName eingetragen" -ForegroundColor Cyan
 }
 
 $upstream = Join-Path $env:TEMP "gordin-gh2-sync"
@@ -104,9 +130,7 @@ if ($Mode -eq "AllGordinPlugins") {
 }
 
 if ($Mode -eq "Plugins" -or $Mode -eq "AllGordinPlugins") {
-    $slnPath    = Join-Path $TargetRoot "GameOverlay.sln"
-    $pluginsVF  = "{9FA3D6BD-1EC1-3BA5-80CB-CE02773A58D5}"
-    $projType   = "{9A19103F-16F7-4668-BE54-9A1E7A4F7556}"
+    $slnPath = Join-Path $TargetRoot "GameOverlay.sln"
 
     foreach ($name in $PluginNames) {
         $src = Join-Path $upstream "Plugins\$name"
@@ -118,28 +142,16 @@ if ($Mode -eq "Plugins" -or $Mode -eq "AllGordinPlugins") {
         Invoke-RobocopyMirror -Source $src -Destination $dst
         Write-Host "Synced plugin $name from Gordin"
 
-        # Automatisch in SLN eintragen wenn noch nicht vorhanden
-        if (Test-Path $slnPath) {
-            $slnContent = [System.IO.File]::ReadAllText($slnPath)
-            $relPath = "Plugins\$name\$name.csproj"
-            if ($slnContent -notmatch [regex]::Escape($relPath)) {
-                $csprojActual = Get-ChildItem $dst -Filter "*.csproj" -ErrorAction SilentlyContinue | Select-Object -First 1
-                if ($csprojActual) {
-                    $csprojName = [System.IO.Path]::GetFileNameWithoutExtension($csprojActual.Name)
-                    $relPath    = "Plugins\$name\$csprojName.csproj"
-                    $guid       = [System.Guid]::NewGuid().ToString("B").ToUpper()
-                    $block      = "Project(`"$projType`") = `"$csprojName`", `"$relPath`", `"$guid`"`r`nEndProject`r`n"
-                    $cfgBlock   = "		$guid.Debug|Any CPU.ActiveCfg = Debug|Any CPU`r`n		$guid.Debug|Any CPU.Build.0 = Debug|Any CPU`r`n		$guid.Release|Any CPU.ActiveCfg = Release|Any CPU`r`n		$guid.Release|Any CPU.Build.0 = Release|Any CPU`r`n"
-                    $nested     = "`t`t$guid = $pluginsVF`r`n"
-                    $insertPos  = $slnContent.IndexOf("`nProject(`"")
-                    $slnContent = $slnContent.Insert($insertPos + 1, $block)
-                    $slnContent = $slnContent.Replace("GlobalSection(ProjectConfigurationPlatforms) = postSolution`r`n", "GlobalSection(ProjectConfigurationPlatforms) = postSolution`r`n$cfgBlock")
-                    $slnContent = $slnContent.Replace("GlobalSection(NestedProjects) = preSolution`r`n", "GlobalSection(NestedProjects) = preSolution`r`n$nested")
-                    [System.IO.File]::WriteAllText($slnPath, $slnContent)
-                    Write-Host "  -> SLN: $csprojName eingetragen" -ForegroundColor Cyan
-                }
-            }
-        }
+        # Automatisch in SLN eintragen: das Plugin selbst und seine Unterprojekte (z.B. PoBCompare\Worker).
+        # Ohne Eintrag wuerde ein Unterprojekt beim Release-Build nur als Debug gebaut und nicht mitkopiert.
+        $srcRoot = (Get-Item $src).FullName
+        $main = Get-ChildItem $srcRoot -Filter "*.csproj" -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -ne "StashValueByZx0.csproj" } | Select-Object -First 1
+        $nestedProjects = @(Get-ChildItem $srcRoot -Recurse -Filter "*.csproj" -ErrorAction SilentlyContinue |
+            ForEach-Object { $_.FullName.Substring($srcRoot.Length + 1) } |
+            Where-Object { $_ -match '\\' -and $_ -notmatch '(^|\\)(bin|obj)\\' })
+        if ($main) { Add-SlnProject -SlnPath $slnPath -RelativePath "Plugins\$name\$($main.Name)" }
+        foreach ($relative in $nestedProjects) { Add-SlnProject -SlnPath $slnPath -RelativePath "Plugins\$name\$relative" }
     }
 }
 
