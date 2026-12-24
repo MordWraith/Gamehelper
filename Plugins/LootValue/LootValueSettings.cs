@@ -18,11 +18,23 @@ namespace LootValue
         /// <summary>Draw value labels over items in the open stash panel.</summary>
         public bool ShowStashOverlay = true;
 
+        /// <summary>Draw the total value of the open stash tab at the bottom-right of the stash panel.</summary>
+        public bool ShowStashTabTotal = true;
+
+        /// <summary>Minimum tab total in exalted orbs. Zero disables the threshold.</summary>
+        public float MinStashTotalEx = 0f;
+
+        /// <summary>Abbreviate values of a thousand or more.</summary>
+        public bool CompactValues = true;
+
         /// <summary>Draw value labels over items in the open inventory panel.</summary>
         public bool ShowInventoryOverlay = false;
 
         /// <summary>Draw value labels over items in the open Ritual reward window.</summary>
         public bool ShowRitualOverlay = true;
+
+        /// <summary>Draw market values over shop offers.</summary>
+        public bool ShowShopOverlay = true;
 
         /// <summary>Draw owned-stack values in the Currency Exchange item list.</summary>
         public bool ShowCurrencyExchangeOverlay = true;

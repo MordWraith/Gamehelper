@@ -42,6 +42,7 @@
   "settings.show_currency_exchange_overlay": "Show owned-stack values in Currency Exchange",
   "settings.show_overlay": "Show value over ground items",
   "settings.show_stash_overlay": "Show value over stash items",
+  "settings.show_stash_tab_total": "Show total value of open stash tab",
   "settings.slot_diagnostics": "Item-panel slot diagnostics",
   "settings.slot_font_scale": "Stash/inventory font scale",
   "settings.slot_horizontal_offset": "Stash/inventory horizontal offset",
@@ -55,5 +56,9 @@
   "status.loading": "Loading...",
   "status.loading_provider": "Loading from {0}...",
   "status.switching_provider": "Switching to {0}...",
-  "status.automatic_fallback": "Automatic fallback active: {0}"
+  "status.automatic_fallback": "Automatic fallback active: {0}",
+  "settings.min_stash_total": "Minimum stash tab total (ex)",
+  "settings.compact_values": "Abbreviate thousands (1k)",
+  "diagnostics.slots.shop": "Shop items",
+  "settings.show_shop_overlay": "Show value over shop items"
 }
