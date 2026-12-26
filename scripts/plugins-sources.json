@@ -8,7 +8,6 @@
                        "SimpleBars":  "MordWraith/SimpleBars"
                    },
     "upstream":  {
-                     "SekhemaHelper":  "yokkenUA/SekhemaHelper",
-                     "StashUtility":  "AlexanderHel/StashUtility"
+                     "SekhemaHelper":  "yokkenUA/SekhemaHelper"
                  }
 }

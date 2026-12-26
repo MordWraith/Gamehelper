@@ -1,6 +1,13 @@
 ﻿{
     "releases":  [
                      {
+                         "version":  "1.5.26",
+                         "published":  "2026-12-26T16:12:19.9062028Z",
+                         "changelog":  [
+                                           "Gordin Sync"
+                                       ]
+                     },
+                     {
                          "version":  "1.5.25",
                          "published":  "2026-12-24T06:42:13.9240890Z",
                          "changelog":  [
