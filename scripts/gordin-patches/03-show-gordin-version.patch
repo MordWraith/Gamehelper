@@ -1,10 +1,10 @@
 diff --git a/GameHelper/Settings/SettingsWindow.cs b/GameHelper/Settings/SettingsWindow.cs
-index 6607b28..aa40ae7 100644
+index d86a72a..39b0b83 100644
 --- a/GameHelper/Settings/SettingsWindow.cs
 +++ b/GameHelper/Settings/SettingsWindow.cs
-@@ -73,7 +73,7 @@ namespace GameHelper.Settings
-             }
- 
+@@ -78,7 +78,7 @@ namespace GameHelper.Settings
+             ImGui.SameLine();
+ #endif
              ImGui.PushStyleColor(ImGuiCol.Text, ImGuiTheme.TextMuted);
 -            ImGui.Text($"GameHelper {Core.GetVersion()}");
 +            ImGui.Text($"GameHelper {Core.GetVersion()} (Gordin {typeof(Core).Assembly.GetName().Version?.ToString(3)})");

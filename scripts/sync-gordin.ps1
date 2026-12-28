@@ -164,9 +164,15 @@ if (Test-Path $patchDir) {
     foreach ($patch in (Get-ChildItem $patchDir -Filter "*.patch" | Sort-Object Name)) {
         & git -C $TargetRoot apply --check --reverse $patch.FullName 2>$null
         if ($LASTEXITCODE -eq 0) { Write-Host "Patch bereits enthalten: $($patch.Name)" -ForegroundColor DarkGray; continue }
-        & git -C $TargetRoot apply --check $patch.FullName 2>$null
-        if ($LASTEXITCODE -eq 0) {
-            & git -C $TargetRoot apply $patch.FullName
+        # Zweiter Versuch mit nur einer Zeile Umgebung: reicht, wenn Gordin nur daneben etwas geaendert hat.
+        $applied = $false
+        foreach ($options in @(@(), @("-C1"))) {
+            & git -C $TargetRoot apply --check @options $patch.FullName 2>$null
+            if ($LASTEXITCODE -ne 0) { continue }
+            & git -C $TargetRoot apply @options $patch.FullName 2>$null
+            if ($LASTEXITCODE -eq 0) { $applied = $true; break }
+        }
+        if ($applied) {
             Write-Host "Patch angewendet: $($patch.Name)" -ForegroundColor Cyan
         } else {
             $patchProblems += $patch.Name
@@ -183,6 +189,28 @@ try { $Ref | Set-Content (Join-Path $TargetRoot ".gordin-last-sync-tag") -Encodi
 
 Write-Host ""
 Write-Host "sync-gordin complete ($Mode, $Ref)." -ForegroundColor Green
-if ($patchProblems.Count -gt 0) {
-    Write-Host "ACHTUNG: Patches nicht angewendet: $($patchProblems -join ', ')" -ForegroundColor Yellow
+
+# Gordins GameHelper\Program.cs wird nie uebernommen. Aendert er sie, muss jemand schauen, ob bei uns etwas fehlt.
+# gordin-Program.cs.txt ist der zuletzt gepruefte Stand.
+$knownProgram = Join-Path $PSScriptRoot "gordin-Program.cs.txt"
+$upProgram = Join-Path $upstream "GameHelper\Program.cs"
+if ((Test-Path $knownProgram) -and (Test-Path $upProgram) -and
+    (((Get-Content $knownProgram -Raw) -replace "`r", "") -cne ((Get-Content $upProgram -Raw) -replace "`r", ""))) {
+    Write-Host ""
+    Write-Host "ACHTUNG: Gordin hat seine GameHelper\Program.cs geaendert. Unsere bleibt unveraendert." -ForegroundColor Red
+    Write-Host "Bitte pruefen (lassen), ob etwas davon in unsere muss. Seine Aenderungen:" -ForegroundColor Red
+    $ErrorActionPreference = "Continue"
+    & git --no-pager diff --no-index --ignore-space-at-eol -- $knownProgram $upProgram 2>$null | Write-Host
+    $ErrorActionPreference = "Stop"
+    $global:LASTEXITCODE = 0
+    Write-Host "Nach der Pruefung bestaetigen mit:" -ForegroundColor Red
+    Write-Host "Copy-Item `"$upProgram`" `"$knownProgram`""
 }
+
+# Solange ein Patch fehlt, verweigert publish.ps1 das Veroeffentlichen.
+$failedMarker = Join-Path $TargetRoot ".gordin-patch-failed"
+if ($patchProblems.Count -gt 0) {
+    $patchProblems -join ', ' | Set-Content $failedMarker -Encoding ASCII
+    throw "Gordin-Patches nicht angewendet: $($patchProblems -join ', '). Veroeffentlichen ist gesperrt, bis der Sync damit durchlaeuft."
+}
+if (Test-Path $failedMarker) { Remove-Item $failedMarker -Force }

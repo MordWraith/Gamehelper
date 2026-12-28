@@ -225,6 +225,7 @@
 
             ImGui.Separator();
             this.DrawSkillSettings(barIndex, bar);
+            this.DrawGlorySettings(barIndex, bar);
             ImGui.TextUnformatted(this.PluginText.T("section.watchlist", "Watchlist"));
             ImGui.TextWrapped(
                 this.PluginText.T("settings.watchlist_help", "One buff id substring per line. Not for charges/rage. Examples: puppet_master, refutation, archon_undeath."));
@@ -721,7 +722,13 @@
                 }
                 else if (entry.Cooldown is { } cooldown)
                 {
-                    this.DrawSkillCell(draw, new Vector2(x, y), iconSize, entry.WatchId, cooldown);
+                    this.DrawSkillCell(draw, new Vector2(x, y), iconSize, entry.WatchId, cooldown.ActiveSkillsRow,
+                        cooldown.Available, cooldown.Maximum, entry.IsActive, cooldown.NextUseSeconds);
+                }
+                else if (entry.Glory is { } glory)
+                {
+                    this.DrawSkillCell(draw, new Vector2(x, y), iconSize, entry.WatchId, glory.ActiveSkillsRow,
+                        glory.Current, glory.Required, entry.IsActive, null);
                 }
                 else
                 {
@@ -1148,6 +1155,25 @@
                 }
             }
 
+            // Only fall back for unmatched old dump IDs. A stripped ID must match the
+            // full buff name, or a shorter ID could pick up an unrelated effect.
+            foreach (var watchId in watchIds)
+            {
+                if (activeByWatchId.ContainsKey(watchId) || Buffs.GetLegacyBaseName(watchId) is not { } name)
+                {
+                    continue;
+                }
+
+                foreach (var kv in buffs.StatusEffects)
+                {
+                    if (string.Equals(kv.Key, name, StringComparison.OrdinalIgnoreCase))
+                    {
+                        activeByWatchId[watchId] = this.ToActiveBuffInfo(name, kv.Key, kv.Value);
+                        break;
+                    }
+                }
+            }
+
             return activeByWatchId;
         }
 
@@ -1170,7 +1196,7 @@
                     {
                         WatchId = trimmed,
                         IsActive = true,
-                        Display = this.FormatActiveLabel(trimmed, active),
+                        Display = this.FormatActiveLabel(active),
                         Stacks = active.Stacks,
                         TimeLeft = active.TimeLeft,
                         HasDuration = active.HasDuration,
@@ -1187,6 +1213,11 @@
                         ChargeCount = -1,
                     });
                 }
+            }
+
+            foreach (var id in bar.GlorySkills)
+            {
+                if (this.gloryEntries.TryGetValue(id, out var glory)) result.Add(glory);
             }
 
             foreach (var id in bar.CooldownSkills)
@@ -1216,9 +1247,9 @@
             };
         }
 
-        private string FormatActiveLabel(string watchId, ActiveBuffInfo info)
+        private string FormatActiveLabel(ActiveBuffInfo info)
         {
-            var label = PrettyName(watchId);
+            var label = PrettyName(info.WatchId);
             var parts = new List<string> { label };
 
             if (this.Settings.ShowStacks && info.Stacks > 1)
@@ -1235,7 +1266,7 @@
         }
 
         private string FormatInactiveLabel(string watchId) =>
-            this.PluginText.F("hud.inactive_suffix", "{0} - off", PrettyName(watchId));
+            this.PluginText.F("hud.inactive_suffix", "{0} - off", PrettyName(Buffs.GetLegacyBaseName(watchId) ?? watchId));
 
         private string BuildResourceLine(Stats? stats)
         {
@@ -1497,6 +1528,7 @@
         private sealed class BuffDisplayEntry
         {
             public Actor.SkillCooldown? Cooldown;
+            public Actor.SkillGlory? Glory;
             public bool IsTotem;
             public string WatchId = string.Empty;
             public bool IsActive;

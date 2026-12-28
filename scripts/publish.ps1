@@ -19,6 +19,13 @@ $DownloaderRemoteName = "GameHelperDownloader.exe"
 $ErrorActionPreference = "Stop"
 $Root = Split-Path $PSScriptRoot -Parent
 
+# >>> gordin-sperre
+$failedMarker = Join-Path $Root ".gordin-patch-failed"
+if (Test-Path $failedMarker) {
+    throw "Veroeffentlichen gesperrt: Gordin-Patches fehlen ($((Get-Content $failedMarker -Raw).Trim())). Erst muss der Gordin-Sync ohne Fehler durchlaufen."
+}
+# <<< gordin-sperre
+
 $configPath = Join-Path $Root "github.config.json"
 if (Test-Path $configPath) {
     $cfg = Get-Content $configPath -Raw | ConvertFrom-Json

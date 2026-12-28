@@ -76,6 +76,32 @@ local function renderMod(mod, implicit)
     return lines
 end
 
+-- PoB's Export/Scripts/bases.lua folds hidden conversion and flat damage
+-- stats into weapon Min/Max fields. Never render those again as added damage.
+local function includedInWeaponBase(weapon, mod)
+    if not weapon or not mod.hiddenStats or #mod.hiddenStats == 0 or #mod.hiddenStats ~= #mod.values then
+        return false
+    end
+    for i, stat in ipairs(mod.hiddenStats) do
+        local conversion = stat:match("^local_weapon_implicit_hidden_%%_base_damage_is_(%a+)$")
+        local bound, added = stat:match("^local_weapon_implicit_hidden_added_(%a+)_(%a+)_damage$")
+        local kind = conversion or added
+        if kind ~= "cold" and kind ~= "fire" and kind ~= "lightning" and kind ~= "chaos" then return false end
+        local damage = kind:gsub("^%l", string.upper)
+        local low, high = weapon[damage .. "Min"], weapon[damage .. "Max"]
+        if conversion then
+            if mod.values[i] <= 0 or not low or not high or high <= 0 then return false end
+        elseif bound == "minimum" then
+            if low ~= mod.values[i] then return false end
+        elseif bound == "maximum" then
+            if high ~= mod.values[i] then return false end
+        else
+            return false
+        end
+    end
+    return true
+end
+
 local function sameLines(existing, actual)
     if #existing ~= #actual then return false end
     local expected = {}
@@ -91,7 +117,8 @@ function gearText(raw, slotName)
     local gear = assert(require("dkjson").decode(raw))
     local tab = build.itemsTab
     local old = slotName and tab.items[tab.slots[slotName].selItemId]
-    local base = assert(build.data.itemBases[gear.metadata] or build.data.getItemBase(gear.baseName), "Unknown base " .. gear.baseName)
+    local exactBase = build.data.itemBases[gear.metadata]
+    local base = assert(exactBase or build.data.getItemBase(gear.baseName), "Unknown base " .. gear.baseName)
     gear.baseName = base.name
     local unique = gear.rarity == "Unique"
     if unique then
@@ -126,9 +153,22 @@ function gearText(raw, slotName)
     if not same and gear.quality > 0 and (base.type == "Ring" or base.type == "Amulet" or base.type == "Belt") then
         error("Hover jewellery to identify the catalyst", 0)
     end
+    local radius
     for _, mod in ipairs(gear.implicitMods) do
         if build.data.itemMods.Corruption[mod.id] then corrupted = true end
-        for _, line in ipairs(renderMod(mod, true)) do table.insert(implicit, line) end
+        if mod.id == "JewelRadiusImplicit" and base.subType == "Radius" then
+            -- Time-Lost jewels store their base radius as a distance. PoB
+            -- expects a property and handles radius upgrades separately.
+            for _, tier in ipairs(build.data.jewelRadius) do
+                if tier.inner == 0 and not tier.increased and tier.outer == mod.values[1] then
+                    radius = tier.label
+                    break
+                end
+            end
+            assert(radius, "Unknown jewel radius")
+        elseif not includedInWeaponBase(exactBase and exactBase.weapon, mod) then
+            for _, line in ipairs(renderMod(mod, true)) do table.insert(implicit, line) end
+        end
     end
     -- Display-only grants can have no roll at all. Never let PoB choose a default level.
     for grant in (base.implicit or ""):gmatch("Grants Skill: Level %([%d%-]+%) ([^\n]+)") do
@@ -161,8 +201,7 @@ function gearText(raw, slotName)
         assert(table.concat(explicit, "\n"):find("Only affects Passives in ", 1, true), "Missing jewel ring size")
         table.insert(result, "Radius: Variable")
     elseif base.type == "Jewel" and base.subType == "Radius" then
-        -- Radius upgrades are applied by PoB from the explicit modifiers.
-        table.insert(result, "Radius: Small")
+        table.insert(result, "Radius: " .. (radius or "Small"))
     end
     table.insert(result, "Quality: " .. gear.quality)
     local sockets = gear.socketCount or #gear.runes
@@ -176,7 +215,8 @@ function gearText(raw, slotName)
         end
     end
     -- Keep imported catalyst, defence rolls and crafting metadata on unchanged items.
-    if same and (old.itemSocketCount or 0) == sockets and sameLines(old.implicitModLines, implicit) then
+    if same and (not radius or old.jewelRadiusLabel == radius)
+        and (old.itemSocketCount or 0) == sockets and sameLines(old.implicitModLines, implicit) then
         return old.raw, gear.defences
     end
     table.insert(result, "Implicits: " .. (#implicit + #enchants))

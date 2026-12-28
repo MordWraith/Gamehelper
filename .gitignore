@@ -14,6 +14,7 @@ runtime-backup/
 .version-override
 .gordin-last-sync
 .gordin-last-sync-tag
+.gordin-patch-failed
 
 # Runtime / lokale Daten
 imgui.ini

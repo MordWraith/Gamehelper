@@ -128,11 +128,48 @@ namespace Radar
 
         private string StairsTgtPathName => Path.Join(this.DllDirectory, "stairs_tgt_files.txt");
 
+        // Include the individual menu gates so a controller report can distinguish
+        // a missing viewport from an unrelated HUD element suppressing Radar.
+        private string MapDiagnostics()
+        {
+            var ui = Core.States.InGameStateObject.GameUi;
+            static object Viewport(GameHelper.RemoteObjects.UiElement.MapUiElement map) =>
+                new { Found = map.Address != IntPtr.Zero, map.IsVisible, map.Zoom, Width = map.Size.X, Height = map.Size.Y };
+
+            return JsonConvert.SerializeObject(new
+            {
+                State = Core.States.GameCurrentState.ToString(),
+                Core.GHSettings.EnableControllerMode,
+                Large = Viewport(ui.LargeMap),
+                Mini = Viewport(ui.MiniMap),
+                ui.IsAnyLargePanelOpen,
+                Left = ui.LeftPanel.IsVisible,
+                Right = ui.RightPanel.IsVisible,
+                World = ui.WorldMapPanel.IsVisible,
+                AtlasSkills = ui.AtlasSkillsPanel.IsVisible,
+                Temple = ui.TempleConsole.IsVisible,
+                Exchange = ui.CurrencyExchangePanel.IsVisible,
+                Gems = ui.GemcuttingPanel.IsVisible,
+                SupportGems = ui.SupportGemcuttingPanel.IsVisible,
+                Trial = ui.SekhemasTrialMapPanel.IsVisible,
+                ui.IsPassiveSkillTreeOpen,
+                this.Settings.DrawWhenNotPaused,
+                this.Settings.DrawWhenForeground,
+                this.Settings.DrawWhenNotInHideoutOrTown,
+                this.Settings.DrawWalkableMap,
+            }, Formatting.Indented);
+        }
+
         /// <inheritdoc/>
         public override void DrawSettings()
         {
             ImGui.TextWrapped(this.PluginText.T("settings.intro", "If your mini/large map icon are not working/visible. Open this " +
                 "setting window, click anywhere on it and then hide this setting window. It will fix the issue."));
+            if (ImGui.Button(this.PluginText.Label("settings.copy_map_diagnostics", "Copy map diagnostics", "RadarCopyMapDiagnostics")))
+            {
+                ImGui.SetClipboardText(this.MapDiagnostics());
+            }
+
             ImGui.DragFloat(this.PluginText.Label("settings.large_map_fix", "Large Map Fix", "RadarLargeMapFix"), ref this.Settings.LargeMapScaleMultiplier, 0.001f, 0.1f, 2.0f);
             ImGuiHelper.ToolTip(this.PluginText.T("settings.large_map_fix.tooltip", "This slider is for fixing large map (icons) offset. " +
                 "You have to use it if you feel that LargeMap Icons " +
@@ -542,10 +579,7 @@ namespace Radar
 
             if (drawLargeMap)
             {
-                if (this.largeMapDiagonalLength <= 0)
-                {
-                    this.UpdateLargeMapDetails();
-                }
+                this.UpdateLargeMapDetails();
 
                 var largeMapRealCenter = largeMap.Center + largeMap.Shift + largeMap.DefaultShift;
                 // Calibrated biases baked in so LargeMapXOffset/LargeMapYOffset default to 0.
@@ -575,10 +609,7 @@ namespace Radar
 
             if (miniMap.IsVisible)
             {
-                if (this.miniMapDiagonalLength <= 0)
-                {
-                    this.UpdateMiniMapDetails();
-                }
+                this.UpdateMiniMapDetails();
 
                 Helper.DiagonalLength = this.miniMapDiagonalLength;
                 // Calibrated baseline baked in so MiniMapZoomMultiplier = 1.0 produces correct placement.
@@ -693,13 +724,6 @@ namespace Radar
                     this.Settings.ImportantTgts, Formatting.Indented);
                 File.WriteAllText(this.ImportantTgtPathName, tgtfiles);
                 this.importantTgtsEdited = false;
-            }
-
-            if (this.Settings.BossArenaTgts.Count > 0)
-            {
-                var bossfiles = JsonConvert.SerializeObject(
-                    this.Settings.BossArenaTgts, Formatting.Indented);
-                File.WriteAllText(this.BossArenaTgtPathName, bossfiles);
             }
 
             if (this.Settings.StairsTgts.Count > 0)
@@ -1672,7 +1696,8 @@ namespace Radar
                     continue;
                 }
 
-                if (node.Value.IconKey == "Abyss Crack" && this.IsAbyssNodeReached(node.Key, reachedCheckPos, gridPos))
+                if ((node.Value.IsEstimate || node.Value.IconKey == "Abyss Crack") &&
+                    this.IsAbyssNodeReached(node.Key, reachedCheckPos, gridPos))
                 {
                     continue;
                 }
@@ -2067,6 +2092,13 @@ namespace Radar
 
                 if (node.Value.IconKey == RadarSettings.AbyssPitKey)
                 {
+                    // A scatter ring can exist without a pit. Retire only the estimate so
+                    // a real pit discovered later at the same position remains routable.
+                    if (node.Value.IsEstimate && this.IsAbyssNodeReached(node.Key, pPos, gridPos))
+                    {
+                        continue;
+                    }
+
                     var distance = Vector2.DistanceSquared(pPos, gridPos);
                     if (distance < bestDistance ||
                         (distance == bestDistance && string.CompareOrdinal(node.Key, nearest?.key) < 0))
@@ -2516,7 +2548,7 @@ namespace Radar
 
             if (node.IsEstimate &&
                 this.trackedNodes.Any(pair => !pair.Value.IsEstimate && pair.Value.IconKey == RadarSettings.AbyssPitKey &&
-                    Vector2.DistanceSquared(pair.Value.GridPos, node.GridPos) <= 23f * 23f))
+                    AbyssScatter.IsSamePit(pair.Value.GridPos, node.GridPos)))
             {
                 return null;
             }
@@ -2532,9 +2564,10 @@ namespace Radar
 
         internal static string? SpiritIconKey(string path)
         {
-            // Match the base name before @level, excluding PossesedDaemon variants.
+            // RabbitSacred_ retains the underscore in preloads and before @level on entities.
+            // Match the remaining name exactly to exclude PossesedDaemon variants.
             var level = path.IndexOf('@');
-            var basePath = level < 0 ? path.AsSpan() : path.AsSpan(0, level);
+            var basePath = (level < 0 ? path.AsSpan() : path.AsSpan(0, level)).TrimEnd('_');
             foreach (var (spiritPath, key) in RadarSettings.AzmeriSpiritPathMap)
             {
                 if (basePath.SequenceEqual(spiritPath.AsSpan()))
@@ -2812,7 +2845,7 @@ namespace Radar
         }
 
         /// <summary>
-        /// Whether a cached Abyss crack has been reached. Abyss entities can disappear
+        /// Whether a cached Abyss crack or pit estimate has been reached. Abyss entities can disappear
         /// while their tracked nodes intentionally remain cached, so this uses the node's stable
         /// position key and the per-area reached set to keep both its icon and path retired after
         /// leaving and returning to the same map instance.
