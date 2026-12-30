@@ -1,4 +1,5 @@
 {
+  "Metadata/Terrain/Interlude/Part1/P1_5/Holten_Prison_Bossroom.tdtx:6-y:6": "Boss",
   "Metadata/Terrain/Maps/Bluff/Tiles/Feature/Beacon_01.tdtx:0-y:0": "Boss",
   "Metadata/Terrain/Maps/LostTowers/Tiles/PillarArena01.tdtx:0-y:0": "Boss",
   "Metadata/Terrain/Maps/Mesa/Tiles/Peak.tdtx:0-y:0": "Boss",
@@ -7,6 +8,7 @@
   "Metadata/Terrain/Dungeon/Machinarium/BossWall01.tdtx:4-y:0": "Boss",
   "Metadata/Terrain/Maps/UberDoryani/Tiles/Doryani_Arena_01.tdtx:7-y:7": "Boss",
   "Metadata/Terrain/Jungle/SnakePit/MapAugury/AuguryArena.tdtx:7-y:7": "Boss",
+  "Metadata/Terrain/Islands/Tiles/CoralDungeon/Thickwall/CoralSinkhole/Arena/YamaArena_01.tdtx:6-y:6": "Boss",
   "Metadata/Terrain/Maps/Spring/Tiles/SpringArena_01.tdtx:4-y:4": "Boss",
   "Metadata/Terrain/Maps/Steppe/Tiles/SteppeArena03.tdtx:12-y:12": "Boss",
   "Metadata/Terrain/Maps/SulphuricCaverns/Tiles/Features/SulphuricCaverns_Boss_01.tdtx:9-y:9": "Boss",
